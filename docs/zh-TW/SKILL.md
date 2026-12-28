@@ -27,7 +27,7 @@
 
 ## 指令
 
-`collab.py` 在這份技能的 `scripts` 資料夾。下面的 `<技能>` 是這份技能所在的資料夾。
+`collab.py` 在這份技能的 `scripts` 資料夾。下面的 `<技能>` 是這份技能所在的資料夾。在 Windows 上找不到 `python3` 時，改用 `python`。
 
 ```sh
 python3 <技能>/scripts/collab.py check

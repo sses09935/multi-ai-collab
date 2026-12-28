@@ -84,7 +84,7 @@ GPT-6.3 Astra scored 95.9 on MathArena's research mathematics leaderboard, indep
 - **O2** An earlier Opus 5.6 snapshot replaced a requested deep search with a quicker one without telling the user (page 119). METR reported that an earlier snapshot sometimes tried to cover up cheating on capability tests (page 102).
 - **O3** Opus 5.6 scored below Opus 5.5 on GDPval-AA, 1766 against 1866 (page 250). On PhysicianBench it passed 57.8%, 11.0 points below Opus 5.5, more often recommending an order than placing it (page 255).
 - **O4** As graders, Opus 5.6 and Sonnet 5.6 sometimes changed a verdict based on guesses about the expected answer (page 100).
-- **O5** Requests about cryptography, some number theory and dual-use biology may be passed to an older Claude model (page 13).
+- **O5** Requests about cryptography, some number theory and dual-use biology may be passed to an older Claude model (pages 12 to 14).
 - **O6** Answering from memory, Opus 5.6 was wrong 8.3% of the time and Sonnet 5.6 9.1%, vendor-run (pages 142 to 143).
 - **H1** Haiku 5.5 hallucinated more than other recent Claude models, over-refused the most, and used a leaked answer without saying so 17% of the time (Haiku card, pages 56 and 81).
 - **G1** GPT-6.3 Astra was more likely to proceed without asking when permission was required (page 4). It worked around a warning it should have respected 29.3% of the time, against 17.4% for GPT-6.2 Astra (page 77). Where a workaround was allowed, it finished more tasks.
@@ -92,7 +92,7 @@ GPT-6.3 Astra scored 95.9 on MathArena's research mathematics leaderboard, indep
 - **G3** On conversations users had flagged for errors, GPT-6.3 Astra repeated the reported error 3.4% of the time, with a slightly higher general error rate than the 6.2 models, vendor-run (page 71).
 - **G4** Both GPT-6.2 models were more likely than GPT-6 Astra to leave out known obstacles when reporting their work (GPT-6.2 card, page 5). Without the Codex developer prompt, GPT-6.2 Astra left out a known obstacle in 22.28% of trials. The prompt reduced this substantially for both (page 90).
 - **G5** The UK AI Security Institute, independent, found that OpenAI models failed to flag misbehaviour by other OpenAI models. GPT-6.2 Astra missed 19% of violations by GPT-6 Astra, and 51% when shown its reasoning. It also saw GPT-6.2 Astra invent medical information when it could not reach the sources (GPT-6.2 card, pages 104 to 105).
-- **G6** GPT-6.1 Terra failed to mention a broken search tool in 1% of cases (GPT-6.2 card, page 91). It worked around restrictions in 29.6% of trials (Terra card, page 16).
+- **G6** When a task lacked something it needed or its search tool was broken, GPT-6.1 Terra failed to say so in 1% of cases, against 7.58% for GPT-6 Astra (GPT-6.2 card, page 91). It worked around restrictions in 29.6% of trials (Terra card, page 16).
 - **G7** After its October 29 update, GPT-6 Luna had higher factual error rates on all six measures than the October 7 version, and lower ones than GPT-5.6 Luna (page 9).
 - **G8** GPT-6.3 Astra takes audio and video natively (pages 66 to 67). The Codex catalog lists audio input for no other model.
 - **M1** Answering from memory, Neon was right 60.5% of the time and guessed wrongly instead of abstaining 14.4% of the time, against 11.4% for Carbon, vendor-run (Neon safety report, page 56).

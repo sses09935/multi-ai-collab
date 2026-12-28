@@ -20,6 +20,18 @@ Twenty GitHub searches by keyword and topic returned 404 different repositories.
 | [agentskills/agentskills](https://github.com/agentskills/agentskills), specification and guides | 83021e2 | 28,467 | Apache-2.0 | Size limits, one default instead of a menu, and trigger tests that include near misses |
 | [zhjai/agent-arena](https://github.com/zhjai/agent-arena) | downloaded 2026-12-28 | 23 | MIT | Question how the problem is framed before comparing options |
 
+## Used to check and edit this project
+
+| Repository | Version | Stars | License | What it changed here |
+| --- | --- | ---: | --- | --- |
+| [jackypan1989/skills](https://github.com/jackypan1989/skills), `agent-cli` and `skill-eval` | 023b53f | 10 | MIT | "Nothing was sent" got an exit code of its own, so it cannot be mistaken for a review result. Instructions that said the same thing twice were cut |
+| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | 0.14.0 | 4,159 | MIT | The README starts with what the reader came for, and technical detail has its own page |
+| [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh), in a Traditional Chinese adaptation | f4518a8 | 25,768 | MIT | Checks for the wording of the Chinese README |
+
+The code was also checked with Ruff, Bandit, mypy, Vulture, codespell, detect-secrets, coverage.py, check-jsonschema and [zizmor](https://github.com/zizmorcore/zizmor). Because of zizmor, the automated tests now use fixed versions of the GitHub Actions they rely on. The skill was read through with the method of `check-skills` from OpenAI's Codex Security plugin, which looks at a skill from the side of the person installing it.
+
+On 2026-12-28 every file here was compared with 4,959 text files from the projects on this page. The only matches were standard Python and GitHub Actions lines, model names and an install path.
+
 ## Compared for structure only
 
 [anthropics/skills](https://github.com/anthropics/skills), [openai/skills](https://github.com/openai/skills), [blader/humanizer](https://github.com/blader/humanizer), [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill), [janestreet/agent_skills](https://github.com/janestreet/agent_skills), [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model), [WenyuChiou/agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills), [team-attention/agent-council](https://github.com/team-attention/agent-council), [yogirk/agent-council](https://github.com/yogirk/agent-council), [cathrynlavery/codex-skill](https://github.com/cathrynlavery/codex-skill), [ngmeyer/council-review](https://github.com/ngmeyer/council-review), [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council), [timharris707/skills](https://github.com/timharris707/skills), [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files).

@@ -12,7 +12,11 @@
 | Codex | ChatGPT Plus 以上，或 API 金鑰 | `npm install -g @openai/codex` | `codex login` | [命令列](https://learn.chatgpt.com/docs/codex/cli) |
 | Antigravity CLI | 預設型號要 Google AI Pro 以上。免費帳號可以用 `gemini-helium`，改 `scripts/peers.json` 裡的 `model` | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `agy login` | [Headless 模式](https://antigravity.google/docs/cli/headless/) |
 
+在 Windows 上，照官方說明頁的指令安裝。
+
 由使用者自己安裝和登入，或先明確同意。不要代替使用者登入，也不要把登入資訊搬到別的程式。
+
+程式會忽略 `ANTHROPIC_…` 和 `OPENAI_…` 開頭的環境變數，別的用途設的金鑰才不會被扣錢。想用多少付多少的人，要改用那種方式登入：`claude auth login --console` 或 `codex login --with-api-key`，之後每一題都要付錢。
 
 ## 出錯時
 

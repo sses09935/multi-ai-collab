@@ -32,7 +32,7 @@ Asked to work until nothing is wrong, review until it passes. Asked only to work
 
 ## Commands
 
-`collab.py` is in this skill's `scripts` folder. `<skill>` below means the folder this file is in.
+`collab.py` is in this skill's `scripts` folder. `<skill>` below means the folder this file is in. On Windows, use `python` if there is no `python3`.
 
 ```sh
 python3 <skill>/scripts/collab.py check

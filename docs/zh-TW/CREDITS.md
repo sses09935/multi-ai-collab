@@ -20,6 +20,18 @@
 | [agentskills/agentskills](https://github.com/agentskills/agentskills) 的規格和最佳做法 | 83021e2 | 28,467 | Apache-2.0 | 名稱 64 字內、說明 1,024 字內、主檔 500 行內。給預設做法，不給一排選項。觸發題庫要放「很像但不該觸發」的題目 |
 | [zhjai/agent-arena](https://github.com/zhjai/agent-arena) | 2026-12-28 下載 | 23 | MIT | 比較方案前，先檢查題目本身的問法有沒有問題 |
 
+## 用來檢查和修改這個專案的
+
+| 儲存庫 | 版本 | 星數 | 授權 | 這裡因此改了什麼 |
+| --- | --- | ---: | --- | --- |
+| [jackypan1989/skills](https://github.com/jackypan1989/skills) 的 `agent-cli`、`skill-eval` | 023b53f | 10 | MIT | 「什麼都沒送出」有自己的退出碼，不會被當成評核結果。同一件事講兩次的指示刪掉一次 |
+| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | 0.14.0 | 4,159 | MIT | 說明書先寫讀者想知道的事，技術細節另放一頁 |
+| [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) 的繁體中文改作版 | f4518a8 | 25,768 | MIT | 檢查中文說明書的用字 |
+
+程式另外用 Ruff、Bandit、mypy、Vulture、codespell、detect-secrets、coverage.py、check-jsonschema 和 [zizmor](https://github.com/zizmorcore/zizmor) 檢查過。因為 zizmor 的提醒，自動測試用到的 GitHub Actions 都固定了版本。技能本體也照 OpenAI 的 Codex Security 外掛裡 `check-skills` 的方法，從安裝者的角度讀過一遍。
+
+2026-12-28 把這裡的每個檔案和這一頁列出的專案逐段比對，共 4,959 個文字檔。相同的只有 Python 和 GitHub Actions 的慣用寫法、型號名稱和一個安裝路徑。
+
 ## 只比較結構的
 
 [anthropics/skills](https://github.com/anthropics/skills)、[openai/skills](https://github.com/openai/skills)、[blader/humanizer](https://github.com/blader/humanizer)、[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)、[janestreet/agent_skills](https://github.com/janestreet/agent_skills)、[google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model)、[WenyuChiou/agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills)、[team-attention/agent-council](https://github.com/team-attention/agent-council)、[yogirk/agent-council](https://github.com/yogirk/agent-council)、[cathrynlavery/codex-skill](https://github.com/cathrynlavery/codex-skill)、[ngmeyer/council-review](https://github.com/ngmeyer/council-review)、[aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council)、[timharris707/skills](https://github.com/timharris707/skills)、[OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files)。

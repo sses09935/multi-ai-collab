@@ -10,7 +10,11 @@ You need at least two. A desktop app and its command line tool usually sign in s
 | Codex | ChatGPT Plus or higher, or an API key | `npm install -g @openai/codex` | `codex login` | [CLI](https://learn.chatgpt.com/docs/codex/cli) |
 | Antigravity CLI | Google AI Pro or higher for the default model. A free account can use `gemini-helium`: change `model` in `scripts/peers.json` | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `agy login` | [Headless mode](https://antigravity.google/docs/cli/headless/) |
 
+On Windows, install with the command on the documentation page.
+
 The user installs and signs in, or clearly agrees first. Never sign in for them or move credentials into another program.
+
+The script ignores `ANTHROPIC_…` and `OPENAI_…` variables, so that a key set for something else is never billed. A user who wants to pay by use signs in that way instead, with `claude auth login --console` or `codex login --with-api-key`, and then every question costs money.
 
 ## When something goes wrong
 

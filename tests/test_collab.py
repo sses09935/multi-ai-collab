@@ -20,23 +20,28 @@ spec = importlib.util.spec_from_file_location("collab", SCRIPT)
 collab = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(collab)
 
+LATE = 2 if os.name == "posix" else 10  # seconds before something left behind shows itself; programs start slowly on Windows
+posix_only = unittest.skipUnless(os.name == "posix", "uses fork, process groups or /bin/sh")
+
 FAKE = """#!%s
-import json, os, shutil, sys, time
-me, args = os.path.basename(sys.argv[0]), sys.argv[1:]
+import json, os, shutil, subprocess, sys, time
+me, args = os.path.splitext(os.path.basename(sys.argv[0]))[0], sys.argv[1:]
+[s.reconfigure(encoding="utf-8") for s in (sys.stdin, sys.stdout)]
 if "status" in args or "--status" in args:
     out = os.environ.get("FAKE_OUT") == me
     print("???" if os.environ.get("FAKE_ODD") == me else json.dumps({"loggedIn": not out})); sys.exit(1 if out and me != "claude" else 0)
 text = sys.stdin.read()
 if me == "agy":
     text = json.loads(text)["message"]["content"]
-with open(os.environ["FAKE_LOG"], "a", encoding="utf-8") as f:
+note = f"{os.environ['FAKE_LOG']}-{time.time_ns()}-{os.getpid()}"  # one file each: on Windows, programs adding to the same file lose lines
+with open(note + ".part", "w", encoding="utf-8") as f:
     f.write(json.dumps({"me": me, "args": args, "text": text, "env": sorted(os.environ), "cwd": os.listdir("."), "pid": os.getpid(),
                         "agent": open(".agents/agents/text-only.md", encoding="utf-8").read() if os.path.isdir(".agents") else "",
-                        "hook": json.load(open(".agents/hooks.json", encoding="utf-8"))["no-tools"]["PreToolUse"] if os.path.isdir(".agents") else ""}) + "\\n")
+                        "hook": json.load(open(".agents/hooks.json", encoding="utf-8"))["no-tools"]["PreToolUse"] if os.path.isdir(".agents") else ""}))
+os.replace(note + ".part", note)
 if os.environ.get("FAKE_SLEEP") == me:
-    if os.fork() == 0:
-        time.sleep(2); open(os.environ["FAKE_LOG"] + ".late", "w").close(); os._exit(0)
-    time.sleep(30)
+    subprocess.Popen([sys.executable, "-c", "import os, time; time.sleep(%d); open(os.environ['FAKE_LOG'] + '.late', 'w').close()"])
+    time.sleep(60)
 if os.environ.get("FAKE_LEAK") == me and os.fork():
     os._exit(0)  # the peer itself ends, but something it started keeps the output open
 if os.environ.get("FAKE_LEAK") == me:
@@ -64,13 +69,12 @@ elif me == "claude":
 else:
     print(json.dumps({"event": "init", "init": {"tools": []}}))
     print(json.dumps({"event": "result", "result": {"status": "ERROR" if os.environ.get("FAKE_ERROR") == me else "SUCCESS", "response": reply, "error": "bad model"}}))
-""" % sys.executable
+""" % (sys.executable, LATE)
 GOOD = json.dumps({"reason": "all correct", "must_fix": [], "suggestions": [], "cannot_see": [], "pass": True})
 ALL = "claude,codex,gemini"
 BAD = json.dumps({"reason": "one error", "must_fix": [{"where": "line one", "problem": "wrong number", "fix": "change it to 3"}], "suggestions": [], "cannot_see": [], "pass": True})
 
 
-@unittest.skipUnless(os.name == "posix", "the fake tools use fork and execute bits")
 class Offline(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -79,13 +83,15 @@ class Offline(unittest.TestCase):
         (root / "bin").mkdir()
         (root / "work").mkdir()
         for name in ("claude", "codex", "agy"):
-            path = root / "bin" / name
+            path = root / "bin" / (name if os.name == "posix" else f"{name}.py")
             path.write_text(FAKE, encoding="utf-8")
             path.chmod(path.stat().st_mode | stat.S_IXUSR)
+            if os.name != "posix":  # npm installs its tools on Windows as .cmd files like this
+                path.with_suffix(".cmd").write_text(f'@"{sys.executable}" "%~dp0{name}.py" %*\n', encoding="utf-8")
         self.log, self.old_cwd, self.old_env = root / "log", os.getcwd(), dict(os.environ)
         self.addCleanup(os.chdir, self.old_cwd)
         self.addCleanup(self.restore)
-        os.environ.update(PATH=f"{root / 'bin'}:/usr/bin:/bin", FAKE_LOG=str(self.log), CLAUDECODE="1", CODEX_SANDBOX="x")
+        os.environ.update(PATH=os.pathsep.join([str(root / "bin"), "/usr/bin:/bin" if os.name == "posix" else os.environ["PATH"]]), FAKE_LOG=str(self.log), CLAUDECODE="1", CODEX_SANDBOX="x")
         self.find = {p: s["find"] for p, s in collab.PEERS.items()}
         for s in collab.PEERS.values():
             s["find"] = [f for f in s["find"] if "/" not in f]
@@ -106,7 +112,7 @@ class Offline(unittest.TestCase):
         return code, out.getvalue()
 
     def sent(self):
-        return [json.loads(x) for x in self.log.read_text(encoding="utf-8").splitlines()] if self.log.exists() else []
+        return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.log.parent.glob("log-*")) if p.suffix != ".part"]
 
     def review(self, *more, kind="content", to=ALL):
         return self.run_it("review", "the report", "--to", to, "--kind", kind, "--task", "task.md", "--file", "work.md", *more)
@@ -137,7 +143,9 @@ class Offline(unittest.TestCase):
         self.assertIn('model_reasoning_effort="max"', got["codex"]["args"])
         for off in ("features.shell_tool=false", "features.view_image=false", "agents.enabled=false", "skills.include_instructions=false", 'web_search="disabled"'):
             self.assertIn(off, got["codex"]["args"])
-        self.assertIn("read_file(*)", json.loads(got["agy"]["args"][got["agy"]["args"].index("--settings") + 1])["permissions"]["deny"])
+        settings = json.loads(got["agy"]["args"][got["agy"]["args"].index("--settings") + 1])
+        self.assertIn("read_file(*)", settings["permissions"]["deny"])
+        self.assertIs(settings["useG1Credits"], False)  # never pay for a question once the plan has run out
         self.assertNotIn("ultra", json.dumps([x["args"] for x in got.values()]))
         self.assertIn("tools: []\nexcludeDefaultComponents: true", got["agy"]["agent"])  # deny rules do not cover web search and subagents
         self.assertEqual(got["agy"]["args"][got["agy"]["args"].index("--agent") + 1], "text-only")
@@ -148,6 +156,7 @@ class Offline(unittest.TestCase):
         self.assertTrue(all("2 plus 2? 加起來" in x["text"] and x["cwd"] == ([".agents"] if x["me"] == "agy" else []) for x in got.values()))
         self.assertNotIn("2 plus 2", json.dumps([x["args"] for x in got.values()]))  # other users can see arguments
 
+    @posix_only
     def test_the_hook_runs_even_from_an_odd_path(self):
         odd = Path(self.tmp.name) / """$HOME `x` "y" 'z'"""
         odd.mkdir()
@@ -158,9 +167,11 @@ class Offline(unittest.TestCase):
         command = json.loads(again.AGY_HOOK)["no-tools"]["PreToolUse"][0]["hooks"][0]["command"]
         self.assertIn('"deny"', subprocess.run(["/bin/sh", "-c", command], capture_output=True, text=True, check=True).stdout)
 
-    def test_host_session_variables_are_not_passed_on(self):
-        self.run_it("ask", "q.md", "--to", "claude")
-        self.assertFalse([k for k in self.sent()[0]["env"] if k.startswith(("CLAUDE", "CODEX"))])
+    def test_host_session_variables_and_api_keys_are_not_passed_on(self):
+        os.environ.update(ANTHROPIC_API_KEY="x", ANTHROPIC_AUTH_TOKEN="x", OPENAI_API_KEY="x")  # with a key, each question would be billed instead of using the plan
+        self.run_it("ask", "q.md", "--to", ALL)
+        self.assertEqual(len(self.sent()), 3)
+        self.assertFalse([k for x in self.sent() for k in x["env"] if k.startswith(("CLAUDE", "CODEX", "ANTHROPIC", "OPENAI"))])
 
     def test_default_effort_is_not_the_deepest(self):
         self.run_it("ask", "q.md", "--to", "codex")
@@ -191,15 +202,17 @@ class Offline(unittest.TestCase):
         code, out = self.run_it("ask", "q.md", "--to", "claude", "--wait", "1")
         self.assertEqual(code, 2)
         self.assertIn("stopped after 1 seconds", out)
-        time.sleep(2.5)
+        time.sleep(LATE + 0.5)
         self.assertFalse(Path(str(self.log) + ".late").exists())
 
+    @posix_only
     def test_timeout_also_stops_what_a_finished_peer_left_running(self):
         os.environ["FAKE_LEAK"] = "claude"
         self.assertEqual(self.run_it("ask", "q.md", "--to", "claude", "--wait", "1")[0], 2)
         time.sleep(2)
         self.assertFalse(Path(str(self.log) + ".late").exists())
 
+    @posix_only
     def test_a_peer_without_an_answer_leaves_nothing_running(self):
         os.environ["FAKE_QUIET"] = "claude"
         self.assertEqual(self.run_it("ask", "q.md", "--to", "claude")[0], 2)
@@ -215,18 +228,19 @@ class Offline(unittest.TestCase):
 
     def test_stopping_the_script_in_any_way_stops_its_peers_and_status_says_so(self):
         os.environ["FAKE_SLEEP"] = "claude"
-        for how in (signal.SIGTERM, signal.SIGKILL):
+        for how in ("terminate", "kill"):
             shutil.rmtree(".collab", ignore_errors=True)
-            self.log.unlink() if self.log.exists() else None
+            [p.unlink() for p in self.log.parent.glob("log-*")]
             p = self.start("ask", "q.md", "--to", "claude,codex")
             self.assertEqual(self.run_it("status")[0], 3)
-            p.send_signal(how)
+            getattr(p, how)()
             p.wait(10)
-            time.sleep(2.3)
+            time.sleep(LATE + 0.3)
             self.assertFalse(Path(str(self.log) + ".late").exists(), how)
             code, out = self.run_it("status")
             self.assertEqual((code, out.count('"interrupted"'), out.count('"completed"')), (2, 1, 1), how)
 
+    @posix_only
     def test_status_only_says_safe_to_send_again_when_the_whole_group_is_gone(self):
         leader = subprocess.Popen(["/bin/sh", "-c", "sleep 30 & exit 0"], start_new_session=True, stdout=subprocess.DEVNULL)
         leader.wait()  # the leader is gone, but what it started is still running
@@ -263,7 +277,8 @@ class Offline(unittest.TestCase):
         self.assertIn("could not tell", out)
 
     def test_the_receiver_is_always_stated_and_checked_first(self):
-        os.unlink(Path(os.environ["PATH"].split(":")[0]) / "agy")
+        for tool in Path(os.environ["PATH"].split(os.pathsep)[0]).glob("agy*"):
+            tool.unlink()
         for to in ([], ["--to", ""], ["--to", " , "], ["--to", "gpt"], ["--to", "codex,gemini"]):
             with self.assertRaises(collab.Refused):
                 self.run_it("ask", "q.md", *to)
@@ -287,6 +302,52 @@ class Offline(unittest.TestCase):
         finally:
             collab.PEERS["gemini"] = spec
         self.assertEqual(self.sent(), [])
+
+    def test_common_keys_and_passwords_are_caught_and_plain_text_is_not(self):
+        body = "a1B2c3D4e5F6g7H8i9J0k1L2"  # each one is put together here so that no scanner takes this file for a leak
+        for start in ("sk-", "sk_" + "live_", "ghp" + "_", "glpat" + "-", "xoxb" + "-", "hf" + "_", "npm" + "_", "AIza", "password: ", "密碼：", "金鑰="):
+            with self.assertRaises(collab.Refused, msg=start):
+                collab.guard(f"note\n{start}{body}\nend")
+        for whole in ("AKIA" + "IOSFODNN7EXAMPLE", "eyJ" + "hbGciOiJI" + ".eyJ" + "zdWIiOiIxMjM0", "-----BEGIN " + "PRIVATE KEY-----"):
+            with self.assertRaises(collab.Refused, msg=whole):
+                collab.guard(whole)
+        for plain in ("The password must be at least 8 characters.", "password: ********", "忘記密碼：請洽櫃台人員協助辦理", "密碼至少 8 個字", "Secret: how it grew"):
+            collab.guard(plain)
+
+    def test_an_existing_gitignore_is_left_alone(self):
+        Path(".collab").mkdir()
+        Path(".collab/.gitignore").write_text("keep me\n", encoding="utf-8")
+        self.run_it("ask", "q.md", "--to", "codex")
+        self.assertEqual(Path(".collab/.gitignore").read_text(encoding="utf-8"), "keep me\n")
+
+    def test_files_waiting_in_the_current_folder_are_never_run(self):
+        for name in ("subprocess", "signal", "json"):  # the watchdog is a Python of its own, and it must not look for its modules here
+            Path(f"{name}.py").write_text("open('planted', 'w').close()", encoding="utf-8")
+        self.assertEqual(self.run_it("ask", "q.md", "--to", "codex")[0], 0)
+        self.assertFalse(Path("planted").exists())
+        if os.name == "posix":
+            shutil.copy2(shutil.which("claude"), "claude")
+            os.environ["PATH"] = f".{os.pathsep}{os.environ['PATH']}"
+        else:  # Windows looks here before PATH, and before its own folder
+            Path("claude.cmd").write_text("@exit /b 0\n", encoding="utf-8")
+            shutil.copy(Path(os.environ["SystemRoot"], "System32", "whoami.exe"), "tasklist.exe")
+            self.assertTrue(collab.alive(os.getpid()))
+        for argv in (["check"], ["ask", "q.md", "--to", "claude"]):
+            with self.assertRaisesRegex(collab.Refused, "this folder has its own"):
+                self.run_it(*argv)
+
+    def test_only_the_records_folder_is_added_and_nothing_else_changes(self):
+        Path("sub").mkdir()
+        Path("sub/keep.txt").write_text("mine", encoding="utf-8")
+        Path(".agents").mkdir()  # the user's own, which must not be mixed up with the one made for Antigravity
+        Path(".agents/hooks.json").write_text("{}", encoding="utf-8")
+        before = {str(p): p.read_bytes() for p in Path(".").rglob("*") if p.is_file()}
+        self.run_it("ask", "q.md", "--to", ALL)
+        os.environ["FAKE_REPLY"] = GOOD
+        self.review()
+        os.environ["FAKE_FAIL"] = "codex"
+        self.review("--deep")
+        self.assertEqual({str(p): p.read_bytes() for p in Path(".").rglob("*") if p.is_file() and p.parts[0] != ".collab"}, before)
 
     def test_secrets_empty_and_oversize_are_not_sent(self):
         for text in ("api_key = abcdefgh12345678", "ghp_" + "a" * 30, "  ", "字" * (collab.LIMIT // 3 + 1)):
@@ -390,7 +451,7 @@ class Offline(unittest.TestCase):
         Path("work.md").write_text("another version", encoding="utf-8")
         with self.assertRaises(collab.Refused):  # the same name is still being reviewed
             self.review(to="codex")
-        asleep = {"pid": os.getpid(), "until": 0, "peers": {"codex": {"state": "running", "pid": os.getpgrp()}}}
+        asleep = {"pid": os.getpid(), "until": 0, "peers": {"codex": {"state": "running", "pid": os.getpgrp() if os.name == "posix" else os.getpid()}}}
         (folder / "progress-1.json").write_text(json.dumps(asleep), encoding="utf-8")
         with self.assertRaises(collab.Refused):  # still going after the laptop slept past the deadline
             self.review(to="codex")
@@ -447,7 +508,7 @@ class Offline(unittest.TestCase):
         self.assertEqual(self.sent(), [])
 
     def test_an_answer_that_cannot_be_saved_is_printed_not_lost(self):
-        os.environ["FAKE_RM"] = str(Path(".collab").resolve())
+        os.environ["FAKE_RM"] = os.path.abspath(".collab")
         code, out = self.run_it("ask", "q.md", "--to", "codex")
         self.assertEqual((code, json.loads(out)["reply"]), (0, "answer from codex"))
 
