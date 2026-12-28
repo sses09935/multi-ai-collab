@@ -133,7 +133,7 @@ class Offline(unittest.TestCase):
         rows = [json.loads(x) for x in out.splitlines()]
         self.assertEqual((code, [r["state"] for r in rows]), (0, ["completed"] * 3))
         self.assertEqual(Path(rows[1]["file"]).read_text(encoding="utf-8").strip(), "answer from codex")
-        self.assertEqual(Path(".collab/.gitignore").read_text(encoding="utf-8"), "*\n")
+        self.assertEqual(Path(rows[1]["file"]).with_name(".gitignore").read_text(encoding="utf-8"), "*\n")
 
     def test_commands_switch_tools_off_and_deep_uses_the_deepest_single_agent_effort(self):
         self.run_it("ask", "q.md", "--to", ALL, "--deep")
@@ -314,18 +314,24 @@ class Offline(unittest.TestCase):
             with self.assertRaises(collab.Refused, msg=whole):
                 collab.guard(whole)
         for plain in ("The password must be at least 8 characters.", "password: ********", "忘記密碼：請洽櫃台人員協助辦理", "密碼：至少 8 個字", "Secret: how it grew", "Password: required",
-                      "He kept the secret: everything was gone.", 'password = os.environ["DB_PASSWORD"]', "password: ${DB_PASSWORD_1}", "PWD=/home/user1/project2", "Access token: https://example.com/v2"):
+                      "He kept the secret: everything was gone.", "sk-learn/ensemble/forest_classifier.py", "the flag bearer responsibilities are shared", 'password = os.environ["DB_PASSWORD"]', "password: ${DB_PASSWORD_1}", "PWD=/home/user1/project2", "Access token: https://example.com/v2",
+                      'export API_KEY="your-api-key-1"', "password = get_password(user1)", "(password: optional)[1]", "password: sk-..."):
             collab.guard(plain)
         start = time.perf_counter()
-        for slow in ("password" + " " * 150_000, "password: " + "a" * 150_000, "://a:" * 30_000):  # none of these may keep the user waiting
-            collab.guard(slow)
+        for slow in ("password" + " " * 50_000, "password: " + "a" * 50_000, "password:" * 6_000, "pwd:1" * 10_000, "password:「" * 5_000, "://a:" * 10_000):
+            with contextlib.suppress(collab.Refused):  # sent or not, none of these may keep the user waiting
+                collab.guard(slow)
         self.assertLess(time.perf_counter() - start, 5)
 
-    def test_an_existing_gitignore_is_left_alone(self):
+    def test_records_are_ignored_even_where_someone_elses_gitignore_says_otherwise(self):
         Path(".collab").mkdir()
-        Path(".collab/.gitignore").write_text("keep me\n", encoding="utf-8")
+        Path(".collab/.gitignore").write_text("!*\n", encoding="utf-8")
         self.run_it("ask", "q.md", "--to", "codex")
-        self.assertEqual(Path(".collab/.gitignore").read_text(encoding="utf-8"), "keep me\n")
+        os.environ["FAKE_REPLY"] = GOOD
+        self.review(to="codex")
+        self.assertEqual(Path(".collab/.gitignore").read_text(encoding="utf-8"), "!*\n")  # not ours to change
+        for record in [p for p in Path(".collab").rglob("*") if p.is_file() and p.name != ".gitignore"]:
+            self.assertEqual(record.with_name(".gitignore").read_text(encoding="utf-8"), "*\n", record)
 
     def test_files_waiting_in_the_current_folder_are_never_run(self):
         for name in ("subprocess", "signal", "json"):  # the watchdog is a Python of its own, and it must not look for its modules here

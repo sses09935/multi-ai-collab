@@ -66,10 +66,11 @@ AGY_SETTINGS = json.dumps({"useG1Credits": False, "permissions": {"deny": [f"{k}
 AGY_AGENT = "---\nname: text-only\ndescription: Answers from the text it is given, without tools.\ntools: []\nexcludeDefaultComponents: true\n---\n\n"
 AGY_HOOK = json.dumps({"no-tools": {"PreToolUse": [{"matcher": "*", "hooks": [{"command": (shlex.join if os.name == "posix" else subprocess.list2cmdline)(
     [sys.executable, "-I", "-c", "import json; print(json.dumps(dict(decision='deny', reason='Tools are off. Answer from the text.')))"])}]}]}})
-# What follows a name such as "password:" has to look like a secret: quoted, or with a digit or symbol in it and not a path, a link or code
-VALUE = (r"""(?:["'“「『][^\s"'”」』]{8,}["'”」』]"""
-         r"""|["'“「『]?(?!https?:|[/~.])(?=[^\s"',;]*[\d!@#%^&])[A-Za-z0-9_!#%&*+./:=?@^|~-]{6,}(?=[\s"'”」』,;。，]|$))""")
-SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:sk-|[sr]k_live_|gh[opsur]_|github_pat_|glpat-|xox[abeprs]-|AIza|GOCSPX-|(?i:Bearer)\s+)[A-Za-z0-9_.~+/-]{16,}"
+# What follows a name such as "password:" has to look like a secret: quoted, or with a digit or symbol in it. Paths, links, code and "your-api-key" do
+# not. Every repeat has an upper limit, because without one a long text could keep this busy for minutes
+VALUE = (r"""(?!["'“「『]?(?:(?i:your|example|xxx)|https?:|[/~.<$])|[^\s"']{0,80}\.\.\.)(?:["'“「『][^\s"'”」』]{8,200}["'”」』]"""
+         r"""|["'“「『]?(?=[A-Za-z_*+./:=?|~-]{0,200}[\d!@#%^&])[A-Za-z0-9_!#%&*+./:=?@^|~-]{6,500}(?![A-Za-z0-9_!#%&*+./:=?@^|~$(\[{<-]))""")
+SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:sk-|[sr]k_live_|gh[opsur]_|github_pat_|glpat-|xox[abeprs]-|AIza|GOCSPX-)[A-Za-z0-9_-]{16,}|\b(?i:Bearer)\s+(?=\S*\d)[A-Za-z0-9_.~+/-]{16,}"
                     r"|\b(?:hf_|npm_)[A-Za-z0-9]{24,}|\bA[KS]IA[A-Z0-9]{16}\b|\beyJ[\w-]{8,}\.eyJ[\w-]{8,}|\bSG\.[\w-]{16,}\.[\w-]{16,}|://[^\s/:@]+:[^\s/:@]{3,}@"
                     r"|(?:(?<![A-Za-z])(?i:api[-_ ]?key|pass(?:word|wd|phrase)|pwd|secret(?:[-_ ]access)?(?:[-_ ]key)?|(?:access|private)[-_ ]?key"
                     r"|(?:access|api|auth|bot|refresh|session)[-_ ]?token)(?![A-Za-z])[\"']?|密碼|金鑰|密码|密钥)\s*(?:[:：=]|is\b|是|為|为)\s*" + VALUE)
@@ -231,11 +232,10 @@ def guard(text):
 
 
 def private(folder):
-    """Records contain parts of the work and stay local. A .gitignore keeps them out of commits."""
+    """Records contain parts of the work and stay local. A .gitignore keeps them out of commits. It goes in this folder rather than in
+    .collab, which may be shared with something else that has its own."""
     folder.mkdir(parents=True, exist_ok=True)
-    ignore = STATE / ".gitignore"
-    if not ignore.exists():  # .collab may be a link to a folder that has its own
-        ignore.write_text("*\n", encoding="utf-8")
+    (folder / ".gitignore").write_text("*\n", encoding="utf-8")
     return folder
 
 
