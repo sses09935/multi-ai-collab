@@ -67,7 +67,7 @@ Your AI looks at what your computer is missing and asks before it installs anyth
 
 Start another new conversation in the same place and ask: "Show me which AIs can work together." It lists the ones that are ready.
 
-The skill stays at the version you installed. To get a newer one, come back to this page now and then and paste the text from step 2 again.
+The skill stays at the version you installed. To get a newer one, come back to this page now and then and paste the text from step 2 again. An update puts every setting back to how it came, so repeat any change you asked for, such as leaving one company out.
 
 From then on, this is where you ask for the others, for example: "Have another AI work out this bill too." To choose which one, name it, such as GPT or Gemini.
 

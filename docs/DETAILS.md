@@ -67,7 +67,7 @@ Or copy the whole `skills/multi-ai-collab` folder to these two places:
 
 ## Updating
 
-Both ways install one fixed version. To move to a newer one, do the same again with the version number from the [releases page](https://github.com/sses09935/multi-ai-collab/releases). `collab.py --version` says which one you have, and the [changelog](../CHANGELOG.md) lists what is new.
+Both ways install one fixed version. To move to a newer one, do the same again with the version number from the [releases page](https://github.com/sses09935/multi-ai-collab/releases). `collab.py --version` says which one you have, and the [changelog](../CHANGELOG.md) lists what is new. An update replaces the whole skill, so changes to `peers.json`, such as a vendor you removed or a lighter Gemini model, have to be made again.
 
 ## Removing by hand
 

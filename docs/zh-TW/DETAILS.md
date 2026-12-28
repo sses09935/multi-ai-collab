@@ -67,7 +67,7 @@ npx skills add https://github.com/sses09935/multi-ai-collab/tree/v0.2.0 -g -y -a
 
 ## 更新
 
-兩種裝法都固定在一個版本。要換新版，就把版本號改成[發佈頁](https://github.com/sses09935/multi-ai-collab/releases)上的，照原本的方法再做一次。`collab.py --version` 會說你裝的是哪一版，[更新紀錄](../../CHANGELOG.md)（英文）列出改了什麼。
+兩種裝法都固定在一個版本。要換新版，就把版本號改成[發佈頁](https://github.com/sses09935/multi-ai-collab/releases)上的，照原本的方法再做一次。`collab.py --version` 會說你裝的是哪一版，[更新紀錄](../../CHANGELOG.md)（英文）列出改了什麼。更新會換掉整份技能，在 `peers.json` 改過的，例如刪掉某一家或換成較輕量的 Gemini 型號，要再改一次。
 
 ## 自己動手移除
 
