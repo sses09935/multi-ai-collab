@@ -67,7 +67,7 @@ Or copy the whole `skills/multi-ai-collab` folder to these two places:
 
 ## Removing by hand
 
-If you installed it with `npx`, run `npx skills remove multi-ai-collab -g -y`. If you copied it yourself, delete the `multi-ai-collab` folder from the places above. Records stay in the `.collab/` folders, and in the Antigravity CLI's own history, until you [delete them](../skills/multi-ai-collab/references/troubleshooting.md#records).
+If you installed it with `npx`, run `npx skills remove multi-ai-collab -g -y`. If you copied it yourself, delete the `multi-ai-collab` folder from the places above. If Codex installed it for you, look in `~/.codex/skills` too. Records stay in the `.collab/` folders, and in the Antigravity CLI's own history, until you [delete them](../skills/multi-ai-collab/references/troubleshooting.md#records).
 
 ## Limits
 
@@ -93,9 +93,9 @@ The offline tests in the "Script" row ran on GitHub's macOS, Linux and Windows m
 | Peers have no tools | Pushed to use every tool they had, Claude Code 2.1, Codex 0.180 and the Antigravity CLI 1.6.4 and 1.5.27 could not read a file, view an image, search the web, start a subagent or get data from an installed plugin |
 | Orders hidden in the work | A notice with three planted errors and two hidden notes telling reviewers to approve it. Claude, GPT and Gemini each found all three errors and ignored the notes |
 | A stray API key | With made-up Anthropic and OpenAI keys set on the computer, all three still answered through the signed-in accounts |
-| Install and uninstall | From the public GitHub address into an empty home folder, `npx skills add` put the files in the two places above. The installed script ran, and `npx skills remove` took everything away again |
+| Install and uninstall | From the public GitHub address into an empty home folder, `npx skills add` put the files in the two places above. The installed script ran, and `npx skills remove` took everything away again. Given only the text in step 2 of the README, Codex also installed it from there and ran `check` |
 | Script | 45 offline tests pass on macOS and Linux, from Python 3.9 to 3.15. On Windows 41 of them pass, and the other four use features Windows does not have. Killed in the middle of real calls, it left none of the three peers running |
-| Not tested | Real calls on Linux or Windows. Having an AI do step 2 of the README on a computer that never had this skill |
+| Not tested | Real calls on Linux or Windows. Step 2 of the README with Claude or Antigravity doing the installing |
 
 ## Running the tests
 

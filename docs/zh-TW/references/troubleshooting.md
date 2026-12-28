@@ -48,7 +48,7 @@
 先把準備刪除的東西列給使用者看，問過再刪。
 
 - 用 `npx skills` 裝的，執行 `npx skills remove multi-ai-collab -g -y`。
-- 不是的話，刪掉 `~/.claude/skills` 和 `~/.agents/skills` 裡的 `multi-ai-collab` 資料夾。
+- 不是的話，刪掉 `~/.claude/skills`、`~/.agents/skills` 和 `~/.codex/skills` 裡的 `multi-ai-collab` 資料夾，有哪個就刪哪個。Codex 內建的安裝方式會放在最後那個位置。
 
 紀錄留著，除非使用者也要刪。命令列工具、App 和 Python 都不動，因為別的東西可能要用。
 
