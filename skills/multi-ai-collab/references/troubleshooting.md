@@ -45,7 +45,7 @@ If the user named a peer that stays unavailable, do the parts that do not need i
 
 Show the user what you are about to delete, and ask first.
 
-- If `npx skills` installed it, run `npx skills remove multi-ai-collab -g`.
+- If `npx skills` installed it, run `npx skills remove multi-ai-collab -g -y`.
 - Otherwise delete the `multi-ai-collab` folder in `~/.claude/skills` and in `~/.agents/skills`.
 
 Keep the records unless the user wants them gone too. Leave the command line tools, the apps and Python alone, because other things may need them.

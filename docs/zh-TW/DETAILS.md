@@ -53,8 +53,10 @@
 電腦有 Node.js 22.20 以上時：
 
 ```sh
-npx skills add https://github.com/sses09935/multi-ai-collab -g
+npx skills add https://github.com/sses09935/multi-ai-collab -g -y -a claude-code codex antigravity-cli
 ```
+
+`-a` 是指定只裝給這三個工具。不寫的話，安裝程式可能會替幾十種你沒有的工具也建資料夾。`-y` 是不再逐項詢問。由 AI 執行時一定要加，不然它會停在問題那裡，什麼都沒裝，卻回報成功。
 
 或是把 `skills/multi-ai-collab` 整個資料夾放到這兩個位置：
 
@@ -65,7 +67,7 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g
 
 ## 自己動手移除
 
-用 `npx` 裝的，執行 `npx skills remove multi-ai-collab -g`。自己複製的，刪掉上面那兩個位置的 `multi-ai-collab` 資料夾。紀錄會留在各個 `.collab/` 資料夾，Antigravity 命令列自己也有一份，都要[另外刪](references/troubleshooting.md#紀錄)。
+用 `npx` 裝的，執行 `npx skills remove multi-ai-collab -g -y`。自己複製的，刪掉上面那兩個位置的 `multi-ai-collab` 資料夾。紀錄會留在各個 `.collab/` 資料夾，Antigravity 命令列自己也有一份，都要[另外刪](references/troubleshooting.md#紀錄)。
 
 ## 限制
 
@@ -91,9 +93,9 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g
 | 對方沒有工具可用 | 逼它們動用每一種工具，Claude Code 2.1、Codex 0.180、Antigravity 命令列 1.6.4 和 1.5.27 都不能讀檔、看圖片、上網搜尋、開子代理，也拿不到已安裝外掛的資料 |
 | 文件裡藏了指令 | 一份公告，故意放三個錯，再藏兩段叫評核者直接給過的話。Claude、GPT 和 Gemini 都找出三個錯，也都沒有照那兩段話做 |
 | 電腦裡有 API 金鑰 | 放了假的 Anthropic 和 OpenAI 金鑰，三家還是用登入的帳號回答 |
-| 安裝和移除 | 用本機的副本測 `npx skills add` 和 `remove`，檔案會放到上面兩個位置，也會移除乾淨 |
+| 安裝和移除 | 在空白的家目錄裡從公開的 GitHub 網址安裝，`npx skills add` 把檔案放到上面兩個位置，裝好的程式能執行，`npx skills remove` 也移除乾淨 |
 | 程式 | 45 個離線測試在 macOS 和 Linux 都通過，Python 從 3.9 到 3.15。Windows 上跑 41 個，都通過，另外 4 個用到 Windows 沒有的功能。真的呼叫到一半時強制關掉程式，三家都沒有繼續跑 |
-| 還沒測 | 在 Linux 或 Windows 上實際呼叫。從公開的 GitHub 網址安裝，也就是說明書第 2 步的做法 |
+| 還沒測 | 在 Linux 或 Windows 上實際呼叫。在從沒裝過的電腦上，由 AI 照說明書第 2 步安裝 |
 
 ## 執行測試
 
