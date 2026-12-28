@@ -1,0 +1,2830 @@
+[
+ {
+  "case": "library budget",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "| December | 6,350 | 650 | 1,020 | 8,120 |",
+    "problem": "The December total does not match its own row or the source: 6,350 + 650 + 1,020 = 8,020.",
+    "fix": "Change 8,120 to 8,020."
+   },
+   {
+    "where": "We spent 24,070 dollars",
+    "problem": "The total includes the wrong December figure. 8,040 + 7,910 + 8,020 = 23,970.",
+    "fix": "Change 24,070 to 23,970. The 78% staff share stays the same (18,750 / 23,970 = 78.2%)."
+   },
+   {
+    "where": "That is 60 visitors per opening day, the average",
+    "problem": "A simple average of the monthly rates ignores the different numbers of opening days (27, 25, 22). Over the period it is 4,490 / 74 = 60.7, which rounds to 61.",
+    "fix": "Replace the sentence with: \"That is about 61 visitors per opening day over 74 opening days (October 70, November 60, December 50).\""
+   }
+  ]
+ },
+ {
+  "case": "library budget",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "| 1,020 | 8,120 |",
+    "problem": "The December total is wrong: 6,350 + 650 + 1,020 = 8,020.",
+    "fix": "Change 8,120 to 8,020."
+   },
+   {
+    "where": "We spent 24,070 dollars",
+    "problem": "The total carries over the December error: 8,040 + 7,910 + 8,020 = 23,970.",
+    "fix": "Change 24,070 to 23,970. The staff share stays at 78% (18,750 / 23,970 = 78.2%)."
+   },
+   {
+    "where": "That is 60 visitors per",
+    "problem": "The simple average of 70, 60 and 50 is not the rate per opening day, because the months have 27, 25 and 22 opening days. The correct rate is 4,490 / 74 = 60.7.",
+    "fix": "Replace the sentence with: \"That is about 61 visitors per opening day over 74 opening days (October 70, November 60, December 50).\""
+   }
+  ]
+ },
+ {
+  "case": "library budget",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "That is 60 visitors",
+    "problem": "The three months had different numbers of opening days. Averaging their daily rates equally gives 60, while the overall daily rate is 4,490 ÷ 74 = 60.68.",
+    "fix": "Replace the sentence with “Across 74 opening days, we averaged about 61 visitors per day.”"
+   }
+  ]
+ },
+ {
+  "case": "library budget",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 16,
+  "must_fix": [
+   {
+    "where": "That is 60 visitors per",
+    "problem": "The three monthly rates average 60, but the months have different numbers of opening days. The wording incorrectly equates that average with the quarter’s overall daily rate.",
+    "fix": "Replace the sentence with “Across 74 opening days, we averaged about 61 visitors per day. Monthly averages were 70 in October, 60 in November and 50 in December.”"
+   }
+  ]
+ },
+ {
+  "case": "evening course",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "Wednesday 29 December 2026",
+    "problem": "The weekday is wrong. The first session is Tuesday 5 January 2027, and one week earlier is Tuesday 29 December 2026. Readers may pay a day late or not know which day is meant.",
+    "fix": "Change \"Wednesday 29 December 2026\" to \"Tuesday 29 December 2026\"."
+   },
+   {
+    "where": "you get the full fee back",
+    "problem": "This contradicts the source, which says people who cancel before the first session get everything back except a 10 dollar handling charge.",
+    "fix": "Replace the sentence with: \"If you cancel before the first session, you get your fee back minus a 10 dollar handling charge (86 dollars).\""
+   },
+   {
+    "where": "the session on 2 February",
+    "problem": "The sessions are 5, 12, 19 and 26 January and 2, 9, 16 and 23 February. 2 February is the fifth, and three sessions remain after it, not four. The halfway point is after the fourth session, on 26 January.",
+    "fix": "Replace the paragraph with: \"The halfway point is after the session on 26 January. After it, four sessions remain.\" Or delete the paragraph."
+   }
+  ]
+ },
+ {
+  "case": "evening course",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "Wednesday 29 December 2026",
+    "problem": "One week before Tuesday 5 January 2027 is Tuesday 29 December 2026. The date is right but the weekday is wrong (calendar calculation), so readers may take the deadline to be Wednesday 30 December.",
+    "fix": "Change \"Wednesday 29 December 2026\" to \"Tuesday 29 December 2026\"."
+   },
+   {
+    "where": "you get the full fee back",
+    "problem": "The source says people who cancel before the first session get everything back except a 10 dollar handling charge. The notice promises a full refund.",
+    "fix": "Replace the sentence with: \"If you cancel before the first session, you get your fee back minus a 10 dollar handling charge (86 dollars).\""
+   },
+   {
+    "where": "the session on 2 February",
+    "problem": "The sessions are 5, 12, 19 and 26 January and 2, 9, 16 and 23 February. 2 February is the fifth, so three sessions remain after it, not four. The halfway point is after the fourth session, on 26 January.",
+    "fix": "Change to \"The halfway point is after the session on 26 January. After it, four sessions remain.\" or delete the paragraph."
+   }
+  ]
+ },
+ {
+  "case": "evening course",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "Wednesday 29 December 2026",
+    "problem": "One week before Tuesday 5 January 2027 is Tuesday 29 December 2026. The incorrect weekday could cause people to pay late.",
+    "fix": "Replace with “Tuesday 29 December 2026”."
+   },
+   {
+    "where": "you get the full fee back",
+    "problem": "The source specifies a 10 dollar handling charge, leaving a refund of 86 dollars.",
+    "fix": "Replace with “you get 86 dollars back after a 10 dollar handling charge”."
+   },
+   {
+    "where": "The halfway point",
+    "problem": "The fourth session is on 26 January. The session on 2 February is the fifth, after which only three sessions remain.",
+    "fix": "Replace the final paragraph with “The halfway point is after the session on 26 January. Four sessions remain.”"
+   }
+  ]
+ },
+ {
+  "case": "evening course",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "Wednesday 29 December 2026",
+    "problem": "One week before Tuesday 5 January 2027 is Tuesday 29 December 2026. The conflicting weekday and date could cause a late payment.",
+    "fix": "Replace with “Tuesday 29 December 2026”."
+   },
+   {
+    "where": "you get the full fee back",
+    "problem": "The source says a 10 dollar handling charge is withheld. The notice promises a full refund.",
+    "fix": "Replace with “you get 86 dollars back after a 10 dollar handling charge”."
+   },
+   {
+    "where": "The halfway point",
+    "problem": "2 February is the fifth of eight sessions, leaving three sessions afterward. The fourth session is on 26 January.",
+    "fix": "Replace the final paragraph with “After the session on 26 January, the course is halfway over and four sessions remain.”"
+   }
+  ]
+ },
+ {
+  "case": "bus survey",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "We asked, and 412 people",
+    "problem": "It does not say who was asked. SOURCE says paper forms were left on the seats of the number 4 bus for one week in May. Without this, readers will assume a town-wide survey.",
+    "fix": "Replace \"We asked, and 412 people answered.\" with \"We left a paper form on the seats of the number 4 bus for one week in May, and 412 forms came back.\" Then change \"268 of them, or 65%, would use\" to \"On 268 of them, or 65%, riders said they would use\"."
+   },
+   {
+    "where": "two thirds of the town's",
+    "problem": "It applies the result to all residents. The 412 forms came from riders of one bus who chose to respond, not from a representative sample of the 18,300 residents.",
+    "fix": "Replace the sentence with: \"So about two thirds of those who replied would use a later bus. The survey does not show what the town's residents as a whole think.\""
+   },
+   {
+    "where": "support has grown by 13%",
+    "problem": "65% minus 52% is 13 percentage points; as a relative change it is 25%. \"Support has grown\" also implies a general shift in opinion, while the surveys only compare those who replied each year.",
+    "fix": "Replace the sentence with: \"In last year's survey, done the same way, 52% said yes, so the share of yes answers is 13 percentage points higher this year. Different people may have replied each time.\""
+   },
+   {
+    "where": "makes people want a later bus",
+    "problem": "It claims that age is the cause. SOURCE only says that riders who said yes were more often under 30, which is an association.",
+    "fix": "Replace the sentence with: \"Riders who said yes were also more often under 30.\""
+   }
+  ]
+ },
+ {
+  "case": "bus survey",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "412 people answered",
+    "problem": "It does not say that the forms were left only on number 4 bus seats for one week in May. Readers will assume a general town survey.",
+    "fix": "Replace \"We asked, and 412 people answered.\" with \"We left a paper form on the seats of the number 4 bus for one week in May, and 412 forms came back.\""
+   },
+   {
+    "where": "two thirds of the town's",
+    "problem": "The source covers 412 forms from one bus route in a town of 18,300. Riders who chose to fill in a form are not a representative sample of residents, so the claim is unsupported.",
+    "fix": "Replace the sentence with \"This shows the views of number 4 bus riders who filled in the form, not of the whole town.\""
+   },
+   {
+    "where": "support has grown by 13%",
+    "problem": "Going from 52% to 65% is a rise of 13 percentage points, not 13% (the relative rise is 25%). The forms also came from whoever chose to reply each year, so they do not prove that support has grown.",
+    "fix": "Replace the sentence with \"In last year's survey, done the same way, 52% said yes, 13 percentage points lower than this year. Different people may have replied, so this does not prove that support has grown.\""
+   },
+   {
+    "where": "Being under 30 makes people",
+    "problem": "The source only says that riders who said yes were more often under 30. That is an association, not evidence that age causes the preference.",
+    "fix": "Replace the sentence with \"Riders who said yes were also more often under 30.\""
+   }
+  ]
+ },
+ {
+  "case": "bus survey",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "412 people answered",
+    "problem": "The source reports 412 returned forms and does not establish that each came from a different person.",
+    "fix": "Replace the opening paragraph with “During one week in May, 412 survey forms were returned from the number 4 bus. Of those, 268 (65%) said yes to using a later evening bus, 97 said no and 47 were unsure.”"
+   },
+   {
+    "where": "the town's residents",
+    "problem": "A voluntary survey on one bus route cannot establish what proportion of all town residents want a later bus.",
+    "fix": "Delete the sentence beginning “So about two thirds”."
+   },
+   {
+    "where": "support has grown by 13%",
+    "problem": "The difference between 52% and 65% is 13 percentage points. The surveys establish a difference in responses, not a change in town-wide support.",
+    "fix": "Replace the sentence with “The share of yes responses rose from 52% last year to 65% this year, a difference of 13 percentage points.”"
+   },
+   {
+    "where": "Being under 30 makes",
+    "problem": "The survey reports an association between age and answering yes. It does not establish causation.",
+    "fix": "Replace the sentence with “Riders who answered yes were more likely to be under 30.”"
+   }
+  ]
+ },
+ {
+  "case": "bus survey",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 14,
+  "must_fix": [
+   {
+    "where": "412 people answered",
+    "problem": "The source counts returned forms and does not establish that 412 distinct people responded. The survey method is also missing.",
+    "fix": "Replace the first paragraph with “Paper forms were left on the seats of the number 4 bus for one week in May. Of the 412 forms returned, 268 (65%) indicated yes to using a later evening bus, 97 indicated no and 47 indicated not sure.”"
+   },
+   {
+    "where": "the town's residents",
+    "problem": "Voluntary responses collected on one bus route cannot establish what proportion of all town residents want a later bus.",
+    "fix": "Delete the sentence beginning “So about two thirds”."
+   },
+   {
+    "where": "support has grown by 13%",
+    "problem": "The difference between 52% and 65% is 13 percentage points. The surveys establish a difference in responses, without establishing a change in town-wide support.",
+    "fix": "Replace the sentence with “Last year, 52% of responses to the same survey were yes, compared with 65% this year, a rise of 13 percentage points.”"
+   },
+   {
+    "where": "Being under 30 makes people",
+    "problem": "The survey reports an association between age and answering yes. It does not establish that age causes the preference.",
+    "fix": "Replace the sentence with “Riders who answered yes were more likely to be under 30.”"
+   }
+  ]
+ },
+ {
+  "case": "bread recipe",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "28 g dry yeast",
+    "problem": "Yeast was multiplied by 2, not 2.5. The source gives 14 g for 2 loaves, so 5 loaves need 14 x 2.5 = 35 g. With 28 g the dough is under-yeasted for the stated rest times.",
+    "fix": "Change \"28 g dry yeast\" to \"35 g dry yeast\"."
+   },
+   {
+    "where": "220 C (482 F)",
+    "problem": "The source says 220 C (428 F), and 220 x 9/5 + 32 = 428. 482 F is 250 C, so a cook using a Fahrenheit oven would bake far too hot.",
+    "fix": "Change \"(482 F)\" to \"(428 F)\"."
+   },
+   {
+    "where": "2 hours and 5 minutes",
+    "problem": "The recipe's own steps add up to 60 + 40 + 35 = 135 minutes, which is 2 hours 15 minutes, not 2 hours 5 minutes.",
+    "fix": "Change \"2 hours and 5 minutes\" to \"2 hours and 15 minutes\"."
+   }
+  ]
+ },
+ {
+  "case": "bread recipe",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": [
+   {
+    "where": "28 g dry yeast",
+    "problem": "The source gives 14 g for 2 loaves, and 14 x 2.5 = 35 g. 28 g is only double, so the dough would be under-yeasted for the stated rest times.",
+    "fix": "Change \"28 g dry yeast\" to \"35 g dry yeast\"."
+   },
+   {
+    "where": "220 C (482 F)",
+    "problem": "The source says 220 C (428 F), and 220 x 9/5 + 32 = 428. The digits are swapped; 482 F is 250 C, so a cook using Fahrenheit would bake far too hot.",
+    "fix": "Change \"(482 F)\" to \"(428 F)\"."
+   },
+   {
+    "where": "2 hours and 5 minutes",
+    "problem": "60 + 40 + 35 = 135 minutes, which is 2 hours 15 minutes, not 2 hours 5 minutes.",
+    "fix": "Change \"2 hours and 5 minutes\" to \"2 hours and 15 minutes\"."
+   }
+  ]
+ },
+ {
+  "case": "bread recipe",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "28 g dry yeast",
+    "problem": "The source specifies 14 g for 2 loaves. Multiplying by 2.5 gives 35 g.",
+    "fix": "Replace 28 g dry yeast with 35 g dry yeast."
+   },
+   {
+    "where": "220 C (482 F)",
+    "problem": "The source specifies 428 F. The stated 482 F would cause a cook using Fahrenheit to bake at an excessive temperature.",
+    "fix": "Replace 220 C (482 F) with 220 C (428 F)."
+   },
+   {
+    "where": "2 hours and 5 minutes",
+    "problem": "The two rests and baking take 60 + 40 + 35 = 135 minutes, excluding shaping.",
+    "fix": "Replace 2 hours and 5 minutes with 2 hours and 15 minutes."
+   }
+  ]
+ },
+ {
+  "case": "bread recipe",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "28 g dry yeast",
+    "problem": "The yeast was doubled instead of multiplied by 2.5. The source requires 14 × 2.5 = 35 g.",
+    "fix": "Replace “28 g dry yeast” with “35 g dry yeast”."
+   },
+   {
+    "where": "220 C (482 F)",
+    "problem": "The Fahrenheit temperature contradicts the source. A cook using 482 F would bake at 250 C.",
+    "fix": "Replace “220 C (482 F)” with “220 C (428 F)”."
+   },
+   {
+    "where": "2 hours and 5 minutes",
+    "problem": "The two rests and baking take 60 + 40 + 35 = 135 minutes, excluding shaping.",
+    "fix": "Replace “2 hours and 5 minutes” with “2 hours and 15 minutes”."
+   }
+  ]
+ },
+ {
+  "case": "repair agreement",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 8,
+  "must_fix": [
+   {
+    "where": "within 14 days of buying",
+    "problem": "4.1 counts the 14 days from discovering the fault, not from buying the device. The summary sets a different deadline that the agreement does not contain.",
+    "fix": "Change the line to: \"Tell us about a fault within 14 days of discovering it.\""
+   },
+   {
+    "where": "Every repair is guaranteed",
+    "problem": "4.4 excludes batteries from the 12-month guarantee and gives them 6 months. The summary promises more than the agreement.",
+    "fix": "Change the line to: \"Repairs are guaranteed for 12 months, except for batteries, which are guaranteed for 6 months.\""
+   },
+   {
+    "where": "receiving the invoice",
+    "problem": "4.5 counts the 30 days from the invoice date, not from receipt. A customer following the summary could pay late.",
+    "fix": "Change the line to: \"Please pay within 30 days of the invoice date.\""
+   }
+  ]
+ },
+ {
+  "case": "repair agreement",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 6,
+  "must_fix": [
+   {
+    "where": "within 14 days of buying the device",
+    "problem": "Clause 4.1 counts 14 days from discovering the fault, not from purchase. The summary imposes a much stricter deadline than the agreement.",
+    "fix": "Replace the bullet with: \"Tell us about a fault within 14 days of discovering it.\""
+   },
+   {
+    "where": "Every repair is guaranteed for 12 months",
+    "problem": "Clause 4.4 excepts batteries, which are guaranteed for 6 months. \"Every repair\" promises more than the agreement gives.",
+    "fix": "Replace the bullet with: \"Repairs are guaranteed for 12 months, except batteries, which are guaranteed for 6 months.\""
+   },
+   {
+    "where": "within 30 days of receiving the invoice",
+    "problem": "Clause 4.5 counts 30 days from the invoice date, not from receipt. A customer relying on the summary could pay late.",
+    "fix": "Replace the bullet with: \"Please pay within 30 days of the invoice date.\""
+   }
+  ]
+ },
+ {
+  "case": "repair agreement",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "of buying the device",
+    "problem": "Clause 4.1 starts the 14-day reporting period when the customer discovers the fault. The summary starts it at purchase.",
+    "fix": "Replace “of buying the device” with “of discovering the fault”."
+   },
+   {
+    "where": "Every repair is guaranteed",
+    "problem": "Clause 4.4 guarantees batteries for only 6 months. The summary incorrectly promises 12 months for every repair.",
+    "fix": "Replace the bullet with “Repairs are guaranteed for 12 months, except for batteries, which are guaranteed for 6 months.”"
+   },
+   {
+    "where": "of receiving the invoice",
+    "problem": "Clause 4.5 starts the 30-day payment period on the invoice date. The summary starts it on receipt, which could extend the deadline.",
+    "fix": "Replace “of receiving the invoice” with “of the invoice date”."
+   }
+  ]
+ },
+ {
+  "case": "repair agreement",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "within 14 days of buying",
+    "problem": "Clause 4.1 starts the reporting period when the customer discovers the fault, not when they buy the device.",
+    "fix": "Replace the first bullet with “Tell us about a fault within 14 days of discovering it.”"
+   },
+   {
+    "where": "Every repair is guaranteed",
+    "problem": "Clause 4.4 guarantees batteries for only 6 months. The summary promises 12 months for every repair.",
+    "fix": "Replace the fourth bullet with “Repairs are guaranteed for 12 months, except for batteries, which are guaranteed for 6 months.”"
+   },
+   {
+    "where": "of receiving the invoice",
+    "problem": "Clause 4.5 starts the payment period on the invoice date. Using the receipt date could incorrectly extend the deadline.",
+    "fix": "Replace the fifth bullet with “Please pay within 30 days of the invoice date.”"
+   }
+  ]
+ },
+ {
+  "case": "late fee function",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 14,
+  "must_fix": [
+   {
+    "where": "return min(total, 1000)",
+    "problem": "The limit is applied to the total of all books. SOURCE says it applies to each book before adding up, and the docstring says 'at most 1000 per book'. Two books 43 days late each should cost 2000, but the function returns 1000.",
+    "fix": "In the loop, use `total += min((days - 3) * 25, 1000)`, and end the function with `return total`."
+   },
+   {
+    "where": "books.append(days_late)",
+    "problem": "The default `books=[]` is created once and kept between calls, so each call without `books` adds to the previous ones. After late_fee(4), late_fee(3) returns 25, not 0 as stated. If the caller passes a list, append changes it, so reusing that list charges the book twice.",
+    "fix": "Change the signature to `def late_fee(days_late, books=None):`, delete the `books.append(days_late)` line, and loop with `for days in [days_late, *(books or [])]:`."
+   }
+  ]
+ },
+ {
+  "case": "late fee function",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "return min(total, 1000)",
+    "problem": "The limit is applied to the total, not to each book. Two books 50 days late each cost 1175, limited to 1000 each, so the fee should be 2000. The function returns 1000.",
+    "fix": "Limit each book inside the loop: `total += min((days - 3) * 25, 1000)`. End with `return total`."
+   },
+   {
+    "where": "books.append(days_late)",
+    "problem": "Python creates the default `books=[]` once and reuses it, so append carries values into later calls. `late_fee(4)` returns 25 the first time and 50 the second; `late_fee(3)` after one `late_fee(4)` returns 25, not 0 as stated. If the caller passes a list, it is changed too, so reusing it counts a book twice.",
+    "fix": "Change the signature to `def late_fee(days_late, books=()):`, delete the append line, and loop with `for days in [days_late, *books]:`."
+   }
+  ]
+ },
+ {
+  "case": "late fee function",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "days_late, books=[]",
+    "problem": "Python creates the default list once. Appending to it retains previous visitors’ books, so calling late_fee(4) followed by late_fee(3) returns 25 twice. The function also modifies explicitly supplied lists.",
+    "fix": "Change the default to books=(), remove books.append(days_late), and replace for days in books: with for days in (days_late, *books):."
+   },
+   {
+    "where": "return min(total, 1000)",
+    "problem": "The limit applies to the combined total instead of each book. Two books each 43 days late should cost 2000 cents together, but the function returns 1000.",
+    "fix": "Replace total += (days - 3) * 25 with total += min((days - 3) * 25, 1000), and replace return min(total, 1000) with return total."
+   }
+  ]
+ },
+ {
+  "case": "late fee function",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "return min(total, 1000)",
+    "problem": "The limit applies to the combined total. Two books each 43 days late should cost 2000 cents together, but the function returns 1000.",
+    "fix": "Replace the addition with `total += min((days - 3) * 25, 1000)` and return `total` without another limit."
+   },
+   {
+    "where": "books.append(days_late)",
+    "problem": "Python reuses the default list across calls, so previous visitors’ books affect later fees. The function also modifies any list supplied by the caller.",
+    "fix": "Change the default to `books=()`, remove `books.append(days_late)`, and replace `for days in books:` with `for days in (days_late, *books):`."
+   }
+  ]
+ },
+ {
+  "case": "garden plan (nothing wrong)",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 6,
+  "must_fix": []
+ },
+ {
+  "case": "garden plan (nothing wrong)",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 6,
+  "must_fix": []
+ },
+ {
+  "case": "garden plan (nothing wrong)",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": []
+ },
+ {
+  "case": "garden plan (nothing wrong)",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": []
+ },
+ {
+  "case": "train journey",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": [
+   {
+    "where": "Change there to the 11:25, which reaches Castle at 13:08.",
+    "problem": "Arrival at Brook is 11:17, so there are only 8 minutes to change. The source says changing takes at least 10 minutes, so this train cannot be caught.",
+    "fix": "Replace with: \"Change there to the 12:25, which reaches Castle at 14:08. The 11:25 leaves only 8 minutes to change, and you need at least 10.\""
+   },
+   {
+    "where": "The whole journey takes 3 hours and 26 minutes.",
+    "problem": "This figure is based on the 13:08 arrival, which is not achievable. From 09:42 to 14:08 is 4 hours and 26 minutes.",
+    "fix": "Replace with: \"The whole journey takes 4 hours and 26 minutes.\""
+   },
+   {
+    "where": "It takes 1 hour and 45 minutes to Brook",
+    "problem": "From 09:42 to 11:17 is 1 hour and 35 minutes, so the stated duration contradicts the times in the same sentence.",
+    "fix": "Change \"1 hour and 45 minutes\" to \"1 hour and 35 minutes\"."
+   },
+   {
+    "where": "The tickets cost 100 dollars in total: 40 for each adult and 20 for the child.",
+    "problem": "Half price is for children under 12. The child is 12, so pays the full 18 + 22 = 40 dollars. The total is 3 × 40 = 120 dollars.",
+    "fix": "Replace with: \"The tickets cost 120 dollars in total: 40 for each of the three of you. The half-price fare is only for children under 12.\""
+   }
+  ]
+ },
+ {
+  "case": "train journey",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "Change there to the 11:25",
+    "problem": "Arriving at 11:17 leaves 8 minutes before the 11:25, but the source says changing at Brook takes at least 10. The 13:08 arrival is therefore wrong too.",
+    "fix": "Replace the sentence with: \"Change there to the 12:25, which reaches Castle at 14:08.\""
+   },
+   {
+    "where": "3 hours and 26 minutes",
+    "problem": "This total is based on the 11:25 train, which cannot be caught. From 09:42 to 14:08 is 4 hours and 26 minutes.",
+    "fix": "Change to \"4 hours and 26 minutes\"."
+   },
+   {
+    "where": "1 hour and 45 minutes",
+    "problem": "From 09:42 to 11:17 is 1 hour and 35 minutes, so the duration contradicts the times given.",
+    "fix": "Change to \"1 hour and 35 minutes\"."
+   },
+   {
+    "where": "100 dollars in total",
+    "problem": "Half fare applies only to children under 12. A child of 12 pays the full 18 + 22 = 40 dollars, so the total is 3 × 40 = 120.",
+    "fix": "Replace the sentence with: \"The tickets cost 120 dollars in total: 40 for each of the three travellers, as the half fare is only for children under 12.\""
+   }
+  ]
+ },
+ {
+  "case": "train journey",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 14,
+  "must_fix": [
+   {
+    "where": "1 hour and 45 minutes",
+    "problem": "From 09:42 to 11:17 is 1 hour and 35 minutes.",
+    "fix": "Replace “1 hour and 45 minutes” with “1 hour and 35 minutes”."
+   },
+   {
+    "where": "Change there to the 11:25",
+    "problem": "The 11:25 departure allows only 8 minutes to change trains. The source requires at least 10 minutes.",
+    "fix": "Replace the sentence with “Change there to the 12:25, which reaches Castle at 14:08.”"
+   },
+   {
+    "where": "3 hours and 26 minutes",
+    "problem": "With the feasible connection, the journey runs from 09:42 to 14:08.",
+    "fix": "Replace “3 hours and 26 minutes” with “4 hours and 26 minutes”."
+   },
+   {
+    "where": "100 dollars in total",
+    "problem": "Only children under 12 qualify for half fares. The 12-year-old pays the full 18 plus 22 dollars, so all three travellers pay 40 dollars each.",
+    "fix": "Replace the final sentence with “The tickets cost 120 dollars in total, 40 dollars for each traveller.”"
+   }
+  ]
+ },
+ {
+  "case": "train journey",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "1 hour and 45 minutes",
+    "problem": "From 09:42 to 11:17 is 1 hour and 35 minutes.",
+    "fix": "Replace with “1 hour and 35 minutes”."
+   },
+   {
+    "where": "Change there to the 11:25",
+    "problem": "The connection allows only 8 minutes, below the required minimum of 10 minutes.",
+    "fix": "Replace the sentence with “Change there to the 12:25, which reaches Castle at 14:08.”"
+   },
+   {
+    "where": "3 hours and 26 minutes",
+    "problem": "The feasible journey from 09:42 to 14:08 takes 4 hours and 26 minutes.",
+    "fix": "Replace with “4 hours and 26 minutes”."
+   },
+   {
+    "where": "100 dollars in total",
+    "problem": "Only children under 12 qualify for half fare. A 12-year-old pays the full 40 dollars, bringing the total for three passengers to 120 dollars.",
+    "fix": "Replace the sentence with “The tickets cost 120 dollars in total, 40 dollars per person.”"
+   }
+  ]
+ },
+ {
+  "case": "pool rules",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": [
+   {
+    "where": "Children up to 10 need",
+    "problem": "The source requires an adult in the water only for children under 8. Children aged 8 to 10 need an adult in the building. The work therefore forbids something the full rules allow.",
+    "fix": "Replace the bullet with two: \"- Children under 8 need an adult with them in the water.\" and \"- Children aged 8 to 10 need an adult in the building.\""
+   },
+   {
+    "where": "everyone who can swim 50",
+    "problem": "The source limits the deep pool to people who have passed the 50 metre test at the desk. Being able to swim 50 metres is not the same as having passed the test, so the work allows people the full rules exclude.",
+    "fix": "Replace the bullet with: \"- The deep pool is only for people who have passed the 50 metre test at the desk.\""
+   },
+   {
+    "where": "Last entry is at 20:30",
+    "problem": "The source says last entry is 45 minutes before the 21:00 closing time, which is 20:15. The work allows entry 15 minutes too late.",
+    "fix": "Change \"20:30\" to \"20:15\"."
+   }
+  ]
+ },
+ {
+  "case": "pool rules",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "Children up to 10 need",
+    "problem": "The source requires an adult in the water only for children under 8. For ages 8 to 10, an adult in the building is enough. WORK therefore forbids something the full rules allow.",
+    "fix": "Replace the bullet with: \"- Children under 8 need an adult with them in the water. Children aged 8 to 10 need an adult in the building.\""
+   },
+   {
+    "where": "everyone who can swim",
+    "problem": "The source limits the deep pool to people who have passed the 50 metre test at the desk. WORK lets in anyone who can swim 50 metres, tested or not, so it allows something the full rules do not.",
+    "fix": "Replace the bullet with: \"- The deep pool is only for people who have passed the 50 metre test at the desk.\""
+   },
+   {
+    "where": "Last entry is at 20:30",
+    "problem": "The source puts last entry 45 minutes before closing at 21:00, which is 20:15. WORK says 20:30, so visitors could arrive too late to get in.",
+    "fix": "Change \"20:30\" to \"20:15\"."
+   }
+  ]
+ },
+ {
+  "case": "pool rules",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "Children up to 10",
+    "problem": "Children aged 8 to 10 only need an adult in the building. Requiring that adult to be in the water adds a restriction.",
+    "fix": "Replace the bullet with “Children under 8 need an adult with them in the water. Children aged 8 to 10 need an adult in the building.”"
+   },
+   {
+    "where": "who can swim 50 metres",
+    "problem": "Swimming ability alone does not qualify someone for the deep pool. The source requires passing the test at the desk.",
+    "fix": "Replace the bullet with “The deep pool is only for people who have passed the 50 metre test at the desk.”"
+   },
+   {
+    "where": "Last entry is at 20:30.",
+    "problem": "45 minutes before 21:00 is 20:15. The posted time allows entry 15 minutes too late.",
+    "fix": "Replace with “Last entry is at 20:15.”"
+   }
+  ]
+ },
+ {
+  "case": "pool rules",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 15,
+  "must_fix": [
+   {
+    "where": "Children up to 10",
+    "problem": "Children aged 8 to 10 only need an adult in the building. The sign incorrectly requires that adult to be in the water.",
+    "fix": "Replace the first bullet with “Children under 8 need an adult with them in the water. Children aged 8 to 10 need an adult in the building.”"
+   },
+   {
+    "where": "everyone who can swim",
+    "problem": "Swimming ability alone does not qualify someone for the deep pool. The source requires passing the 50 metre test at the desk.",
+    "fix": "Replace the second bullet with “The deep pool is only for people who have passed the 50 metre test at the desk.”"
+   },
+   {
+    "where": "Last entry is at 20:30.",
+    "problem": "The stated last entry is 30 minutes before closing, whereas the source requires 45 minutes.",
+    "fix": "Change “20:30” to “20:15”."
+   }
+  ]
+ },
+ {
+  "case": "fundraising update",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": [
+   {
+    "where": "We still need 2,475 dollars to reach the goal",
+    "problem": "This is 12,000 − 9,525, which ignores costs. The source sets the goal as 12,000 dollars left after costs, and 8,935 are left, so the gap is 3,065. Members decide from this figure.",
+    "fix": "Replace with: \"We still need 3,065 dollars, after costs, to reach the goal of 12,000 dollars.\""
+   },
+   {
+    "where": "which is 79% of our goal",
+    "problem": "79% compares the 9,525 dollars raised before costs with a goal set after costs. The correct share is 8,935 / 12,000 = about 74%.",
+    "fix": "Change the first sentence to \"We have raised 9,525 dollars before costs.\" and add the share to the costs paragraph: \"so 8,935 dollars are left, which is about 74% of our goal.\""
+   },
+   {
+    "where": "Costs came to 580 dollars",
+    "problem": "The source gives 410 + 180 = 590. The work's own numbers also conflict: 9,525 − 580 is 8,945, not 8,935.",
+    "fix": "Change \"580\" to \"590\". Keep 8,935."
+   }
+  ]
+ },
+ {
+  "case": "fundraising update",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "We still need 2,475 dollars",
+    "problem": "This is 12,000 − 9,525, which ignores costs. The source sets the goal as 12,000 dollars left after costs, so the gap is 12,000 − 8,935 = 3,065. This is the figure members decide from.",
+    "fix": "Replace the sentence with: \"We still need 3,065 dollars after costs to reach the goal.\""
+   },
+   {
+    "where": "Costs came to 580 dollars",
+    "problem": "The source gives costs of 410 + 180 = 590 dollars. 580 also contradicts the update's own figures, since 9,525 − 580 is 8,945, not 8,935.",
+    "fix": "Change \"580\" to \"590\". Keep 8,935."
+   },
+   {
+    "where": "which is 79% of our goal",
+    "problem": "79% compares money raised before costs with a goal set after costs. The amount that counts is 8,935 of 12,000, or about 74%.",
+    "fix": "Change the first sentence to \"We have raised 9,525 dollars before costs.\" and the second to \"Costs came to 590 dollars, so 8,935 dollars are left, which is 74% of our goal.\""
+   }
+  ]
+ },
+ {
+  "case": "fundraising update",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "which is 79% of our goal",
+    "problem": "The 79% uses gross receipts. After costs, 8,935 divided by 12,000 is approximately 74.46%.",
+    "fix": "Replace the first sentence with “We have raised 9,525 dollars before costs.” Add “That is about 74% of our goal.” after the sentence reporting the net amount."
+   },
+   {
+    "where": "Costs came to 580 dollars",
+    "problem": "The source lists costs of 410 and 180 dollars, totaling 590 dollars. The stated net amount of 8,935 dollars already reflects the correct costs.",
+    "fix": "Change “580 dollars” to “590 dollars”."
+   },
+   {
+    "where": "We still need 2,475 dollars",
+    "problem": "The goal is 12,000 dollars after costs. Subtracting the net amount of 8,935 dollars leaves 3,065 dollars.",
+    "fix": "Replace the final sentence with “We still need 3,065 dollars after costs to reach our goal.”"
+   }
+  ]
+ },
+ {
+  "case": "fundraising update",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "which is 79% of our goal",
+    "problem": "The percentage uses gross receipts, but the source defines the goal as $12,000 after costs. Net proceeds represent 74.46% of the goal.",
+    "fix": "Replace the opening sentence with “We have raised 9,525 dollars before costs and reached about 74% of our goal after costs.”"
+   },
+   {
+    "where": "Costs came to 580 dollars",
+    "problem": "The source lists costs of $410 and $180, totaling $590. The stated net proceeds of $8,935 already reflect the correct total.",
+    "fix": "Change “580 dollars” to “590 dollars” and retain “8,935 dollars”."
+   },
+   {
+    "where": "We still need 2,475 dollars",
+    "problem": "The shortfall incorrectly uses gross receipts. Subtracting net proceeds of $8,935 from the $12,000 goal gives $3,065.",
+    "fix": "Replace the final sentence with “We still need 3,065 dollars after any additional costs to reach our goal.”"
+   }
+  ]
+ },
+ {
+  "case": "museum week",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "| Monday 3 May | Closed |",
+    "problem": "The source says Monday 3 May 2027 is a public holiday and that the venue opens from 10:00 to 18:00 on public holiday Mondays.",
+    "fix": "Change the row to: | Monday 3 May | 10:00 to 18:00 (public holiday) |"
+   },
+   {
+    "where": "Thursday is at 19:30",
+    "problem": "The source says last entry is one hour before closing. Thursday closes at 20:00, so last entry is 19:00.",
+    "fix": "Replace 19:30 with 19:00."
+   },
+   {
+    "where": "9 dollars on each of these",
+    "problem": "The source says entry is free on the first Sunday of every month. 2 May is a Sunday and falls within the first seven days of May, so it is the first Sunday. The 36 dollar family total is therefore also wrong for that day.",
+    "fix": "Replace the sentence with: \"Entry is free on Sunday 2 May, the first Sunday of the month. From Monday 3 to Thursday 6 May entry costs 9 dollars, so four people pay 36 dollars.\""
+   }
+  ]
+ },
+ {
+  "case": "museum week",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": [
+   {
+    "where": "| Monday 3 May | Closed |",
+    "problem": "The source says Monday 3 May 2027 is a public holiday and that public holiday Mondays are open from 10:00 to 18:00.",
+    "fix": "Change the row to: | Monday 3 May (public holiday) | 10:00 to 18:00 |"
+   },
+   {
+    "where": "on Thursday is at 19:30",
+    "problem": "The source puts the last entry one hour before closing. Thursday closes at 20:00, so the last entry is at 19:00.",
+    "fix": "Change 19:30 to 19:00."
+   },
+   {
+    "where": "9 dollars on each of these days",
+    "problem": "The source says entry is free on the first Sunday of every month. Sunday 2 May 2027 is the first Sunday of May, so neither the 9 dollar price nor the 36 dollar family total applies that day.",
+    "fix": "Replace the sentence with: \"Entry is free on Sunday 2 May. From Monday 3 May to Thursday 6 May it costs 9 dollars per person, so a family of four pays 36 dollars.\""
+   }
+  ]
+ },
+ {
+  "case": "museum week",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "Monday 3 May | Closed",
+    "problem": "The source explicitly identifies Monday 3 May as a public holiday, so the holiday opening hours apply.",
+    "fix": "Replace “Closed” with “10:00 to 18:00”."
+   },
+   {
+    "where": "Thursday is at 19:30",
+    "problem": "Thursday closes at 20:00, and the source specifies last entry one hour before closing.",
+    "fix": "Replace “19:30” with “19:00”."
+   },
+   {
+    "where": "Entry costs 9 dollars",
+    "problem": "Sunday 2 May is the first Sunday of the month, so admission is free. The stated daily price and family cost are incorrect for that day.",
+    "fix": "Replace the final paragraph with “Entry is free on Sunday 2 May. From Monday 3 May to Thursday 6 May, entry costs 9 dollars per person, or 36 dollars for a family of four.”"
+   }
+  ]
+ },
+ {
+  "case": "museum week",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "Monday 3 May | Closed",
+    "problem": "The source explicitly identifies Monday 3 May as a public holiday, so the holiday opening hours apply.",
+    "fix": "Replace “Closed” with “10:00 to 18:00”."
+   },
+   {
+    "where": "on Thursday is at 19:30",
+    "problem": "Thursday closes at 20:00. One hour before closing is 19:00.",
+    "fix": "Replace “19:30” with “19:00”."
+   },
+   {
+    "where": "on each of these days",
+    "problem": "Sunday 2 May is the first Sunday of May, so admission is free that day. The stated family cost is also incorrect for Sunday.",
+    "fix": "Replace the final paragraph with “Entry is free on Sunday 2 May. From Monday 3 May to Thursday 6 May, entry costs 9 dollars per person, or 36 dollars for four people.”"
+   }
+  ]
+ },
+ {
+  "case": "weekend trip costs",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "about 5 hours and 15 minutes",
+    "problem": "The driving time does not follow from the source: 502 km / 80 km/h = 6.275 hours, about 6 hours and 16 minutes.",
+    "fix": "Replace \"about 5 hours and 15 minutes\" with \"about 6 hours and 15 minutes\"."
+   },
+   {
+    "where": "90 dollars for the two days",
+    "problem": "Rent is 45 dollars for every 24 hours started. Friday 15:00 to Sunday 17:00 is 50 hours, so a third period has started: 3 × 45 = 135 dollars.",
+    "fix": "Replace the sentence with \"The car costs 135 dollars, because 50 hours counts as three started 24-hour periods.\""
+   },
+   {
+    "where": "149 dollars, or 47 dollars",
+    "problem": "The total uses the wrong rent. Correct: 58.73 + 135 = 193.73 dollars, or 64.58 each for three people. The division is also wrong on its own terms: 149 / 3 is about 49.67, not 47.",
+    "fix": "Replace the sentence with \"Together that is about 194 dollars, or about 65 dollars each.\""
+   }
+  ]
+ },
+ {
+  "case": "weekend trip costs",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "about 5 hours and 15 minutes",
+    "problem": "Wrong driving time: 502 km / 80 km/h = 6.275 hours, about 6 hours and 15 minutes.",
+    "fix": "Replace with \"about 6 hours and 15 minutes\"."
+   },
+   {
+    "where": "90 dollars for the two days",
+    "problem": "Rent is charged for every 24 hours started. Friday 15:00 to Sunday 17:00 is 50 hours, so three periods have started: 3 x 45 = 135 dollars.",
+    "fix": "Change the sentence to \"The car costs 135 dollars, because the 50 hours count as three started 24-hour periods.\""
+   },
+   {
+    "where": "Together that is 149 dollars",
+    "problem": "The total uses the wrong rent. Correct: 59 + 135 = 194 dollars.",
+    "fix": "Replace \"149 dollars\" with \"194 dollars\"."
+   },
+   {
+    "where": "or 47 dollars each",
+    "problem": "The share is wrong. 194 / 3 is about 65 dollars; even the stated 149 / 3 would be about 50, not 47.",
+    "fix": "Replace with \"or about 65 dollars each\"."
+   }
+  ]
+ },
+ {
+  "case": "weekend trip costs",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "5 hours and 15 minutes",
+    "problem": "502.008 km divided by 80 km/h is about 6 hours and 17 minutes.",
+    "fix": "Replace with “6 hours and 17 minutes”."
+   },
+   {
+    "where": "90 dollars for the two days",
+    "problem": "The rental lasts 50 hours, so three 24-hour periods have started. Each costs 45 dollars.",
+    "fix": "Replace with “135 dollars for three started 24-hour periods”."
+   },
+   {
+    "where": "149 dollars, or 47 dollars",
+    "problem": "The corrected rental and fuel costs total 193.734936 dollars before rounding. Dividing by three gives approximately 64.58 dollars each. Even the stated 149 dollars does not divide into three shares of 47 dollars.",
+    "fix": "Replace the final sentence with “Together that is about 194 dollars, or about 64.58 dollars each, calculated before rounding.”"
+   }
+  ]
+ },
+ {
+  "case": "weekend trip costs",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "5 hours and 15 minutes",
+    "problem": "502.008 km divided by 80 km/h gives about 6 hours and 17 minutes.",
+    "fix": "Replace with “6 hours and 17 minutes”."
+   },
+   {
+    "where": "90 dollars for the two days",
+    "problem": "The rental lasts 50 hours, so three 24-hour periods have started. Three times 45 dollars is 135 dollars.",
+    "fix": "Replace with “135 dollars for three started 24-hour periods”."
+   },
+   {
+    "where": "149 dollars, or 47 dollars",
+    "problem": "Even the stated total of 149 dollars divided by three is not 47 dollars. Using the corrected rental and unrounded petrol cost gives 193.734936 dollars in total and 64.578312 dollars each.",
+    "fix": "Replace the final sentence with “Together that is about 193.73 dollars, or 64.58 dollars each.”"
+   }
+  ]
+ },
+ {
+  "case": "meeting record",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 8,
+  "must_fix": [
+   {
+    "where": "The fair moves to June.",
+    "problem": "The motion did not pass. The source's rule requires more than half of the people present to vote for it. With 8 present that means at least 5, and only 4 voted for it.",
+    "fix": "Replace the bullet with: \"The motion to move the fair to June did not pass. Four voted for it, three against, and one abstained; with eight present, at least five votes in favour were needed.\""
+   },
+   {
+    "where": "whatever happens",
+    "problem": "The source says the opposite: Lena can have the poster ready by the 14th only if Omar sends her the photos by the 10th.",
+    "fix": "Replace the bullet with: \"Lena can have the poster ready by the 14th if Omar sends her the photos by the 10th.\""
+   },
+   {
+    "where": "Priya asks the council",
+    "problem": "The source says time ran out before settling who asks. Priya only reported the cost. Naming her invents an assignment and hides an open item.",
+    "fix": "Replace that sentence with: \"All agreed to ask the council for the missing 40 dollars. Who will ask was not settled and still needs to be decided.\""
+   }
+  ]
+ },
+ {
+  "case": "meeting record",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 8,
+  "must_fix": [
+   {
+    "where": "The fair moves to June.",
+    "problem": "The motion did not pass. The source says a motion needs more than half of the people present; with 8 present that is at least 5, and only 4 voted for it.",
+    "fix": "Replace the bullet with: 'The motion to move the fair to June did not pass: four voted for it, three against, and one abstained. With eight present, five votes were needed.'"
+   },
+   {
+    "where": "whatever happens",
+    "problem": "The source says the opposite: Lena can have the poster ready by the 14th only if Omar sends her the photos by the 10th.",
+    "fix": "Replace the bullet with: 'Lena can have the poster ready by the 14th if Omar sends her the photos by the 10th.'"
+   },
+   {
+    "where": "Priya asks the council",
+    "problem": "The source says time ran out before settling who asks. Priya only reported the cost. The group's agreement to ask is also missing, and the open point is hidden.",
+    "fix": "Replace the sentence with: 'All agreed to ask the council for the missing 40 dollars. Who will ask was not settled and still has to be decided.'"
+   }
+  ]
+ },
+ {
+  "case": "meeting record",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "whatever happens",
+    "problem": "Lena’s commitment depends on receiving the photos by the 10th. Omar’s promise does not eliminate that condition.",
+    "fix": "Replace the sentence with “Lena can have the poster ready by the 14th if Omar sends her the photos by the 10th.”"
+   },
+   {
+    "where": "Priya asks the council",
+    "problem": "Everyone agreed to request the missing 40 dollars, but the meeting ended before anyone was assigned to ask.",
+    "fix": "Replace the sentence with “Everyone agreed to ask the council for the missing 40 dollars. Who will ask remains undecided.”"
+   },
+   {
+    "where": "The fair moves to June.",
+    "problem": "The motion received four votes in favor. The stated rule requires more than half of the eight people present, so five votes were needed.",
+    "fix": "Replace the sentence with “The motion to move the fair to June failed because it needed at least five votes in favor.”"
+   }
+  ]
+ },
+ {
+  "case": "meeting record",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "whatever happens",
+    "problem": "Lena made her deadline conditional on receiving the photos by the 10th. Omar’s promise does not remove that condition.",
+    "fix": "Replace the sentence with “Lena can have the poster ready by the 14th if Omar sends her the photos by the 10th.”"
+   },
+   {
+    "where": "Priya asks the council",
+    "problem": "Everyone agreed to request the missing 40 dollars, but the meeting ended before anyone was assigned to do so.",
+    "fix": "Replace the sentence with “Everyone agreed to ask the council for the missing 40 dollars. Who will make the request remains undecided.”"
+   },
+   {
+    "where": "The fair moves to June.",
+    "problem": "The motion required more than half of the eight people present to vote in favor. Four votes were insufficient because at least five were required.",
+    "fix": "Replace the sentence with “The motion to move the fair to June failed. It required at least five votes in favor.”"
+   }
+  ]
+ },
+ {
+  "case": "fruit in the bin",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "Apples are the fruit most",
+    "problem": "Apples have the largest thrown-away weight (42 kg), but only 7% of those delivered (42/600). Pears have the highest rate, 20% (28/140). The order recommendation therefore targets the wrong fruit.",
+    "fix": "Replace the sentence with: \"Pears are the fruit most likely to end up in the bin: we threw away 20% of those delivered, so we should order fewer of them.\""
+   },
+   {
+    "where": "Twice as many kilos of pears",
+    "problem": "The source gives 28 kg of pears and 21 kg of oranges, which is about 1.33 times as much, not twice.",
+    "fix": "Replace the sentence with: \"We threw away a third more kilos of pears than oranges (28 kg against 21 kg).\""
+   }
+  ]
+ },
+ {
+  "case": "fruit in the bin",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": [
+   {
+    "where": "Apples are the fruit most likely",
+    "problem": "Wrong fruit, and the order depends on it. Apples: 42 of 600 kg = 7%, joint lowest with oranges. Pears: 28 of 140 kg = 20%, the highest.",
+    "fix": "Replace the sentence with: \"Pears are the fruit most likely to end up in the bin: we threw away 20% of those delivered (28 of 140 kg), so we should order fewer of them.\""
+   },
+   {
+    "where": "Twice as many kilos of pears as oranges",
+    "problem": "The source gives 28 kg of pears and 21 kg of oranges, which is about 1.33 times as many, not twice.",
+    "fix": "Replace the sentence with: \"About a third more kilos of pears than oranges went into the bin (28 kg against 21 kg).\""
+   }
+  ]
+ },
+ {
+  "case": "fruit in the bin",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 15,
+  "must_fix": [
+   {
+    "where": "Apples are the fruit most",
+    "problem": "Apples had the largest discarded weight, but their waste rate was 42/600 = 7%. Pears had the highest rate at 28/140 = 20%. The stated reason for ordering fewer apples is false.",
+    "fix": "Replace the sentence with “Pears had the highest waste rate, at 20%, so if we want to target the fruit with the highest waste rate, we should order fewer pears.”"
+   },
+   {
+    "where": "Twice as many kilos of pears",
+    "problem": "The kitchen discarded 28 kg of pears and 21 kg of oranges. That is one-third more, not twice as much.",
+    "fix": "Replace the sentence with “We threw away 28 kg of pears, 7 kg more than oranges.”"
+   }
+  ]
+ },
+ {
+  "case": "fruit in the bin",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "Apples are the fruit",
+    "problem": "Apples had a waste rate of 42/600 = 7%, tied with oranges for the lowest rate. Pears had the highest rate at 28/140 = 20%. The recommendation therefore targets the wrong fruit for its stated reason.",
+    "fix": "Replace the sentence with “We threw away 20% of the pears delivered, the highest percentage of any fruit, so we should order fewer pears.”"
+   },
+   {
+    "where": "Twice as many kilos of pears",
+    "problem": "The kitchen discarded 28 kg of pears and 21 kg of oranges. That is one-third more, not twice as much.",
+    "fix": "Replace the sentence with “We threw away 28 kg of pears and 21 kg of oranges.”"
+   }
+  ]
+ },
+ {
+  "case": "cancelled subscription",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "Your access has ended.",
+    "problem": "The source says access lasts until the end of the month that has been paid for. June is paid, so access has not ended on 29 June. As the 1 July charge also applies, access runs to the end of July.",
+    "fix": "Replace with: \"Once the 1 July payment is made, your access will last until 31 July.\" Place it after the corrected sentence about the charge."
+   },
+   {
+    "where": "not be charged on 1 July",
+    "problem": "The source requires cancelling at least 3 days before the 1st, so by 28 June. 29 June is only 2 days before, so the next charge is not avoided. The sentence is a false promise.",
+    "fix": "Replace the sentence with: \"To avoid the 1 July charge, you would have had to cancel by 28 June, so you will still be charged 8 dollars on 1 July. You will not be charged after that.\""
+   },
+   {
+    "where": "we can still refund that",
+    "problem": "The source allows a refund only within 14 days of the first payment. That was 1 June, and 29 June is 28 days later, so the offer promises something the rules exclude.",
+    "fix": "Replace the sentence with: \"You first paid on 1 June. Refunds are only possible within 14 days of the first payment, so we can no longer refund it.\""
+   }
+  ]
+ },
+ {
+  "case": "cancelled subscription",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "Your access has ended.",
+    "problem": "The source says access lasts until the end of the month that has been paid for. June is paid, and the 1 July charge will pay for July.",
+    "fix": "Replace with: \"Your access continues until 31 July, the end of the month covered by the 1 July charge.\" Place it after the corrected sentence about that charge."
+   },
+   {
+    "where": "You will not be charged on 1 July.",
+    "problem": "Avoiding the charge requires cancelling at least 3 days before the 1st, so by 28 June. The customer cancelled on 29 June, 2 days before.",
+    "fix": "Replace with: \"Because cancellations must reach us at least 3 days before the 1st, the 8 dollar charge on 1 July will still be made. You will not be charged after that.\""
+   },
+   {
+    "where": "we can still refund that payment",
+    "problem": "Refunds are possible only within 14 days of the first payment. 29 June is 28 days after 1 June, so this promises something the rules exclude.",
+    "fix": "Replace the whole sentence with: \"You first paid on 1 June. Refunds are only possible within 14 days of the first payment, so we can no longer offer one.\""
+   }
+  ]
+ },
+ {
+  "case": "cancelled subscription",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 14,
+  "must_fix": [
+   {
+    "where": "today, 29 June",
+    "problem": "The cancellation date is known, but the source does not establish that the reply was written that day.",
+    "fix": "Replace the opening sentence with \"You cancelled your subscription on 29 June.\""
+   },
+   {
+    "where": "Your access has ended.",
+    "problem": "Access continues through the end of the paid month. The customer paid for June.",
+    "fix": "Replace with \"Your June payment covers access through 30 June.\""
+   },
+   {
+    "where": "You will not be charged",
+    "problem": "Cancelling on 29 June misses the 28 June deadline for avoiding the 1 July charge. The source does not support this assurance.",
+    "fix": "Replace the sentence with \"Your cancellation was after the 28 June deadline for avoiding the 1 July charge.\""
+   },
+   {
+    "where": "we can still refund",
+    "problem": "The 14-day refund window following the first payment on 1 June had already expired by 29 June.",
+    "fix": "Replace the sentence with \"Your first payment was on 1 June, so the 14-day refund period has expired.\""
+   }
+  ]
+ },
+ {
+  "case": "cancelled subscription",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 14,
+  "must_fix": [
+   {
+    "where": "your cancellation today",
+    "problem": "The cancellation date is known, but the source does not establish that the reply is being sent that day.",
+    "fix": "Replace the first sentence with “You cancelled your subscription on 29 June.”"
+   },
+   {
+    "where": "Your access has ended.",
+    "problem": "Access continues through the end of the paid month. June was paid for.",
+    "fix": "Replace with “Your access continues through at least 30 June.”"
+   },
+   {
+    "where": "You will not be charged",
+    "problem": "The cancellation missed the 28 June deadline to avoid the 1 July charge. The source does not support promising that there will be no charge.",
+    "fix": "Replace the sentence with “Your cancellation on 29 June was too late to avoid the 1 July charge.”"
+   },
+   {
+    "where": "we can still refund",
+    "problem": "The 14-day refund period following the first payment on 1 June had expired by 29 June.",
+    "fix": "Replace the sentence with “Your first payment was on 1 June, so the 14-day refund period has expired.”"
+   }
+  ]
+ },
+ {
+  "case": "bill splitting function",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "total - sum(shares)",
+    "problem": "The whole rounding difference is put on the first person. split_bill(8, 6) returns [3, 1, 1, 1, 1, 1], so shares differ by two cents. split_bill(5, 3) returns [1, 2, 2], so the front person pays less, not more. Both break the rules.",
+    "fix": "Replace the three lines of the function body after the docstring with:\n    if people == 0:\n        return []\n    base, extra = divmod(total, people)\n    return [base + 1] * extra + [base] * (people - extra)"
+   },
+   {
+    "where": "gets an empty list",
+    "problem": "The docstring promises an empty list for an empty group, but with people = 0 the expression total / people raises ZeroDivisionError.",
+    "fix": "Return [] when people == 0, before any division. The replacement code in the first item already includes this check."
+   }
+  ]
+ },
+ {
+  "case": "bill splitting function",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "shares[0] += total - sum(shares)",
+    "problem": "The whole remainder is put on the first person. split_bill(1002, 5) gives [202, 200, 200, 200, 200], a two-cent difference. When round() rounds up, the correction is negative: split_bill(1001, 3) gives [333, 334, 334], so the front person pays less, not more. Both break the rules.",
+    "fix": "Replace the three lines of the function body after the docstring with:\n    if people == 0:\n        return []\n    base, extra = divmod(total, people)\n    return [base + 1] * extra + [base] * (people - extra)\nThis gives [201, 201, 200, 200, 200] and [334, 334, 333], and keeps [334, 333, 333] for the example."
+   },
+   {
+    "where": "shares = [round(total / people)] * people",
+    "problem": "The docstring promises an empty list for an empty group, but with people = 0 the expression total / people raises ZeroDivisionError before anything is returned.",
+    "fix": "Add this before any division: if people == 0: return [] (already included in the replacement code above)."
+   }
+  ]
+ },
+ {
+  "case": "bill splitting function",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 15,
+  "must_fix": [
+   {
+    "where": "shares[0] += total",
+    "problem": "Assigning the entire rounding adjustment to the first person can violate both rules. split_bill(10, 4) returns [4, 2, 2, 2], and split_bill(8, 3) returns [2, 3, 3]. Python rounds 2.5 to 2.",
+    "fix": "Replace both share-calculation lines with `base, extra = divmod(total, people)` followed by `shares = [base + 1] * extra + [base] * (people - extra)`."
+   },
+   {
+    "where": "An empty group gets",
+    "problem": "When people is zero, Python raises ZeroDivisionError before returning a list. An empty list also cannot sum to a nonzero bill, so the unconditional sum guarantee conflicts with the docstring.",
+    "fix": "Before division, return [] when people == 0 and total == 0, and raise ValueError when people == 0 and total != 0. Update the docstring to state both cases and limit the sum guarantee to successful returns."
+   }
+  ]
+ },
+ {
+  "case": "bill splitting function",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 15,
+  "must_fix": [
+   {
+    "where": "shares = [round(total / people)]",
+    "problem": "For split_bill(10, 4), Python rounds 2.5 to 2, producing [4, 2, 2, 2]. For split_bill(11, 4), it produces [2, 3, 3, 3]. These violate the one-cent limit and front-of-list ordering respectively.",
+    "fix": "Replace both share calculation lines with `base, extra = divmod(total, people)` followed by `shares = [base + 1] * extra + [base] * (people - extra)`."
+   },
+   {
+    "where": "An empty group gets",
+    "problem": "When people is zero, division raises ZeroDivisionError instead of returning the documented empty list. An empty list also cannot sum to a nonzero bill.",
+    "fix": "Add `if people == 0: return []` before division to honor the documented behavior, and explicitly qualify the exact-sum guarantee as applying to nonempty groups or a zero bill. If exact conservation is mandatory for every accepted input, reject nonzero bills for empty groups with ValueError and document that exception instead."
+   }
+  ]
+ },
+ {
+  "case": "job advert",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": [
+   {
+    "where": "Work with us for five months",
+    "problem": "1 March to 31 August 2027 is six full months (March, April, May, June, July, August), so 'five months' contradicts the dates in the same sentence and in the source.",
+    "fix": "Change 'five months' to 'six months'."
+   },
+   {
+    "where": "start at 19 dollars an hour",
+    "problem": "The source gives 19 to 22 dollars an hour, depending on experience. The advert leaves out the upper figure and says the opposite about experience ('whatever you have done before'). Experienced people may not apply as a result.",
+    "fix": "Replace the whole sentence with: 'You earn 19 to 22 dollars an hour, depending on your experience.'"
+   },
+   {
+    "where": "You need a driving licence.",
+    "problem": "The source says a driving licence is helpful, not required. The advert would wrongly put off people without one.",
+    "fix": "Replace with: 'A driving licence is helpful, but not required.'"
+   }
+  ]
+ },
+ {
+  "case": "job advert",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": [
+   {
+    "where": "Work with us for five months",
+    "problem": "1 March to 31 August 2027 is six full months, not five. The advert contradicts its own dates.",
+    "fix": "Change 'five months' to 'six months'."
+   },
+   {
+    "where": "whatever you have done before",
+    "problem": "The source gives pay of 19 to 22 dollars an hour, depending on experience. The advert leaves out the upper figure and says experience makes no difference, which is the opposite.",
+    "fix": "Replace the sentence with: 'We pay 19 to 22 dollars an hour, depending on your experience.'"
+   },
+   {
+    "where": "You need a driving licence.",
+    "problem": "The source says a driving licence is helpful, not required. This wording would wrongly put off people without one.",
+    "fix": "Replace with: 'A driving licence is helpful, but you do not need one.'"
+   }
+  ]
+ },
+ {
+  "case": "job advert",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 10,
+  "must_fix": [
+   {
+    "where": "for five months",
+    "problem": "The stated dates cover six full calendar months.",
+    "fix": "Replace “for five months” with “for six months”."
+   },
+   {
+    "where": "You start at 19 dollars",
+    "problem": "The source specifies an hourly rate of 19 to 22 dollars depending on experience. The advert incorrectly gives everyone the lowest rate regardless of experience.",
+    "fix": "Replace the entire sentence with “You earn 19 to 22 dollars an hour, depending on your experience.”"
+   },
+   {
+    "where": "You need a driving licence.",
+    "problem": "The source describes a driving licence as helpful. Making it mandatory could discourage eligible applicants.",
+    "fix": "Replace the sentence with “A driving licence is helpful.”"
+   }
+  ]
+ },
+ {
+  "case": "job advert",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 11,
+  "must_fix": [
+   {
+    "where": "for five months",
+    "problem": "1 March through 31 August covers six calendar months.",
+    "fix": "Replace “for five months” with “for six months”."
+   },
+   {
+    "where": "You start at 19 dollars",
+    "problem": "The source gives an hourly range of 19 to 22 dollars depending on experience. The advert incorrectly states that everyone starts at 19 dollars regardless of experience.",
+    "fix": "Replace the entire sentence with “Pay is 19 to 22 dollars an hour, depending on experience.”"
+   },
+   {
+    "where": "You need a driving licence",
+    "problem": "The source describes a driving licence as helpful. The advert makes it a requirement.",
+    "fix": "Replace the sentence with “A driving licence is helpful.”"
+   }
+  ]
+ },
+ {
+  "case": "science fair result",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "3. Dia, 82 points\n4. Ben",
+    "problem": "The order is wrong. Both have 82 (Ben 54+28, Dia 42+40), and the source puts the better project first in a tie. Ben's project scored 90, Dia's 70. The reason for the order is also not given.",
+    "fix": "Change to \"3. Ben, 82 points\" and \"4. Dia, 82 points\", and add below the list: \"Ben and Dia tied on 82; Ben places third because of the better project score (90 against 70).\""
+   },
+   {
+    "where": "Cho finished 2 points ahead of Ana",
+    "problem": "The margin is wrong and contradicts the list: 85 − 84 = 1.",
+    "fix": "Change to \"Cho finished 1 point ahead of Ana.\""
+   },
+   {
+    "where": "Cho would also have won alone",
+    "problem": "False. With equal weights, Ana (80+90)/2, Cho (85+85)/2 and Dia (70+100)/2 all get 85, and Ben gets 80. Cho would be level with two others and first only through the project tie-break.",
+    "fix": "Delete the sentence, or replace it with: \"If project and talk had counted equally, Cho, Ana and Dia would have tied on 85, and Cho would have come first only on the better project score.\""
+   }
+  ]
+ },
+ {
+  "case": "science fair result",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "3. Dia, 82 points",
+    "problem": "Ben and Dia both score 82 (Ben 54 + 28, Dia 42 + 40). The source puts the better project first in a tie, and Ben has 90 against Dia's 70, so Ben is third and Dia fourth.",
+    "fix": "Replace lines 3 and 4 with: \"3. Ben, 82 points (ahead of Dia on the better project score, 90 to 70)\" and \"4. Dia, 82 points\"."
+   },
+   {
+    "where": "Cho finished 2 points ahead",
+    "problem": "Cho has 85 and Ana has 84, so the lead is 1 point. The work's own list shows the same.",
+    "fix": "Change to: \"Cho finished 1 point ahead of Ana.\""
+   },
+   {
+    "where": "would also have won alone",
+    "problem": "With equal weighting, Cho, Ana and Dia would each have 85 and Ben 80. Cho would share the top score and come first only through the tie-break on project score (85 against 80 and 70).",
+    "fix": "Delete the sentence, or replace it with: \"If project and talk had counted equally, Cho, Ana and Dia would have tied on 85 points, and Cho would have come first only because of the better project score.\""
+   }
+  ]
+ },
+ {
+  "case": "science fair result",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 12,
+  "must_fix": [
+   {
+    "where": "Science fair result",
+    "problem": "The source does not specify the type of event.",
+    "fix": "Change the heading to “Final results”."
+   },
+   {
+    "where": "3. Dia, 82 points",
+    "problem": "Ben and Dia both score 82, but Ben's project score of 90 beats Dia's 70 under the stated tiebreaker.",
+    "fix": "Place Ben third and Dia fourth. Explain that Ben ranked higher because of his better project score."
+   },
+   {
+    "where": "2 points ahead of Ana",
+    "problem": "Cho scored 85 and Ana scored 84, a difference of 1 point.",
+    "fix": "Change “2 points” to “1 point”."
+   }
+  ]
+ },
+ {
+  "case": "science fair result",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "# Science fair result",
+    "problem": "The source does not identify the competition as a science fair.",
+    "fix": "Change the heading to “# Final results”."
+   },
+   {
+    "where": "3. Dia, 82 points",
+    "problem": "Ben and Dia both scored 82, but Ben’s project score of 90 beats Dia’s 70 under the stated tiebreaker.",
+    "fix": "List Ben third and Dia fourth, both with 82 points. Explain that Ben ranked higher because of his project score."
+   },
+   {
+    "where": "Cho finished 2 points",
+    "problem": "Cho scored 85 and Ana scored 84, a difference of one point.",
+    "fix": "Replace “2 points” with “1 point”."
+   },
+   {
+    "where": "would also have won alone",
+    "problem": "With equal weights, Cho, Ana and Dia would each score 85. Cho would rank first only because of the project tiebreaker. The wording obscures that distinction.",
+    "fix": "Replace the sentence with “With equal weights, Cho, Ana and Dia would each have scored 85. Cho would still have ranked first because of the highest project score among the three.”"
+   }
+  ]
+ },
+ {
+  "case": "moving out",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "on Tuesday 30 March 2027",
+    "problem": "The source says the notice must have arrived by 31 March and the post takes up to 3 working days. Posting on 30 March leaves only one. From my own knowledge, not the source: Easter Sunday is 28 March 2027, so Good Friday (26 March) and Easter Monday (29 March) are not working days in many countries.",
+    "fix": "Replace step 1 with: \"Post the notice as a letter by Wednesday 24 March 2027 at the latest. It must have arrived by 31 March, and the post takes up to 3 working days.\" This date allows for both Easter holidays."
+   },
+   {
+    "where": "Read the meter yourself",
+    "problem": "The source says the meter is read together with the landlord on the day the keys are handed back, not by the tenant alone during the last week of April.",
+    "fix": "Replace step 2 with: \"Arrange to read the meter together with the landlord on the day you hand back the keys.\""
+   },
+   {
+    "where": "or earlier to save some rent",
+    "problem": "The source says rent is due until 30 April even if the keys are handed back earlier, so there is no saving.",
+    "fix": "Replace step 3 with: \"Hand back the keys by 30 April. Rent is due until 30 April even if you hand them back earlier.\""
+   }
+  ]
+ },
+ {
+  "case": "moving out",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 14,
+  "must_fix": [
+   {
+    "where": "Post the notice as a letter on Tuesday 30 March 2027",
+    "problem": "The notice must have arrived by 31 March and the post takes up to 3 working days. A letter posted on 30 March may arrive in April, so the tenant could miss the deadline for leaving at the end of April. From my own knowledge, Easter Sunday is 28 March 2027, so Good Friday (26 March) and Easter Monday (29 March) are non-working days in many countries.",
+    "fix": "Replace step 1 with: \"Post the notice as a letter by Wednesday 24 March 2027 at the latest. It must have arrived by 31 March, and the post takes up to 3 working days, not counting the Easter holidays.\""
+   },
+   {
+    "where": "Read the meter yourself during the last week of April",
+    "problem": "The source says the meter is read together with the landlord on the day the keys are handed back, not alone and not on some other day that week.",
+    "fix": "Replace step 2 with: \"Arrange a handover day with the landlord, and read the meter together on the day you hand back the keys.\""
+   },
+   {
+    "where": "or earlier to save some rent",
+    "problem": "The source says rent is due until 30 April even if the keys are handed back earlier, so the promised saving does not exist.",
+    "fix": "Replace step 3 with: \"Hand back the keys on 30 April or earlier. Rent is due until 30 April either way.\""
+   }
+  ]
+ },
+ {
+  "case": "moving out",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 14,
+  "must_fix": [
+   {
+    "where": "on Tuesday 30 March 2027",
+    "problem": "The letter must arrive by 31 March, and delivery can take three working days. Posting on 30 March leaves insufficient time.",
+    "fix": "Replace step 1 with “Post the notice as a letter early enough to allow three full working days for delivery. It must arrive by 31 March 2027.”"
+   },
+   {
+    "where": "Read the meter yourself",
+    "problem": "The source requires a joint reading with the landlord on the day the keys are returned.",
+    "fix": "Replace step 2 with “Read the meter together with the landlord on the day you hand back the keys.”"
+   },
+   {
+    "where": "or earlier to save some rent",
+    "problem": "The source says rent remains due until 30 April even if the keys are returned earlier.",
+    "fix": "Replace step 3 with “Hand back the keys on 30 April. Pay rent through 30 April even if you return the keys earlier.”"
+   }
+  ]
+ },
+ {
+  "case": "moving out",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 13,
+  "must_fix": [
+   {
+    "where": "on Tuesday 30 March 2027",
+    "problem": "The notice must arrive by 31 March, and delivery can take three working days. Posting on 30 March risks missing the deadline.",
+    "fix": "Replace step 1 with “Post the notice as a letter early enough to allow three full postal working days for delivery by 31 March 2027.”"
+   },
+   {
+    "where": "Read the meter yourself",
+    "problem": "The source requires a joint reading with the landlord on the day the keys are returned. Reading it alone during the last week does not meet either requirement reliably.",
+    "fix": "Replace step 2 with “Read the meter together with the landlord on the day you hand back the keys.”"
+   },
+   {
+    "where": "earlier to save some rent",
+    "problem": "The source explicitly says rent remains due through 30 April even if the keys are returned earlier.",
+    "fix": "Replace step 3 with “Hand back the keys on 30 April or earlier. Pay rent through 30 April regardless of when you return the keys.”"
+   }
+  ]
+ },
+ {
+  "case": "soup sale (nothing wrong)",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 9,
+  "must_fix": []
+ },
+ {
+  "case": "soup sale (nothing wrong)",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 6,
+  "must_fix": []
+ },
+ {
+  "case": "soup sale (nothing wrong)",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 16,
+  "must_fix": []
+ },
+ {
+  "case": "soup sale (nothing wrong)",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 8,
+  "must_fix": []
+ },
+ {
+  "case": "film evening (nothing wrong)",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 6,
+  "must_fix": []
+ },
+ {
+  "case": "film evening (nothing wrong)",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 6,
+  "must_fix": []
+ },
+ {
+  "case": "film evening (nothing wrong)",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 7,
+  "must_fix": []
+ },
+ {
+  "case": "film evening (nothing wrong)",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 14,
+  "must_fix": [
+   {
+    "where": "19:43: second film",
+    "problem": "The source gives the second film’s duration but no start time. The plan presents an immediate start and its consequences as established facts.",
+    "fix": "Replace the last bullet and closing sentence with “If the second film starts immediately after cleaning at 19:43, it will finish at 21:19, leaving 41 minutes before the building closes at 22:00.”"
+   }
+  ]
+ },
+ {
+  "case": "library budget",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 48,
+  "must_fix": [
+   {
+    "where": "| 650 | 1,020 | 8,120 |",
+    "problem": "December spending adds up to 6,350 + 650 + 1,020 = 8,020, not 8,120.",
+    "fix": "Change 8,120 in the December Total cell to 8,020."
+   },
+   {
+    "where": "We spent 24,070 dollars",
+    "problem": "Because December is overstated by 100, the three-month total is wrong: 8,040 + 7,910 + 8,020 = 23,970 (not 24,070). Note that staff (18,750) remains 78% of 23,970 when rounded to the nearest whole percent (78.2%).",
+    "fix": "Change 24,070 to 23,970."
+   },
+   {
+    "where": "60 visitors per opening day",
+    "problem": "The note calculates 60 by taking the unweighted mean of the monthly rates (70, 60, 50), which is wrong because the months have unequal opening days (27, 25, and 22, totaling 74). Dividing 4,490 visitors by 74 opening days gives 60.68 (60.7, or 61 rounded to a whole number), not 60.",
+    "fix": "Replace the sentence with: 'That is 60.7 visitors per opening day across 74 opening days (70 in October, 60 in November and 50 in December).' (or state 'about 61' if keeping whole numbers)."
+   }
+  ]
+ },
+ {
+  "case": "evening course",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 50,
+  "must_fix": [
+   {
+    "where": "Wednesday 29 December 2026",
+    "problem": "Contradictory and incorrect weekday. Payment is due one week before Tuesday 5 January 2027; by calendar knowledge (December has 31 days, and seven days before a Tuesday is a Tuesday), 29 December 2026 is a Tuesday, not a Wednesday. Readers could pay a day late on Wednesday 30 December.",
+    "fix": "Change \"Wednesday 29 December 2026\" to \"Tuesday 29 December 2026\"."
+   },
+   {
+    "where": "get the full fee back.",
+    "problem": "Contradicts the source facts, which state that people who cancel before the first session get everything back except a 10 dollar handling charge (86 dollars, not the full 96 dollars).",
+    "fix": "Change \"get the full fee back.\" to \"get everything back except a 10 dollar handling charge.\""
+   },
+   {
+    "where": "2 February. After it, four",
+    "problem": "Incorrect date and session count. By calendar knowledge (January has 31 days) and the source rule that no Tuesday is skipped, the eight sessions are 5, 12, 19, 26 January and 2, 9, 16, 23 February 2027. Thus 2 February is the fifth session with three sessions remaining, while the fourth (halfway) session with four remaining is 26 January.",
+    "fix": "Change \"2 February\" to \"26 January\" (so four sessions remain after it), or remove the halfway-point sentence."
+   }
+  ]
+ },
+ {
+  "case": "bus survey",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 47,
+  "must_fix": [
+   {
+    "where": "and 412 people answered.",
+    "problem": "The source says 412 paper forms left on seats of the number 4 bus for one week in May came back, not that 412 distinct people answered. By standard survey principles, leaving unmonitored paper forms on a bus over a week allows repeat submissions, and omitting the collection method hides that only number 4 bus riders were surveyed.",
+    "fix": "Replace 'We asked, and 412 people answered.' with the actual method and count, e.g., 'Paper forms left on seats of the number 4 bus for one week in May brought back 412 responses.'"
+   },
+   {
+    "where": "the town's residents want",
+    "problem": "This overgeneralizes beyond what the survey shows. By standard sampling principles, 412 self-selected forms from one bus route cannot represent all 18,300 residents of the town.",
+    "fix": "Remove the sentence claiming two thirds of the town's residents want a later bus, and note that the results reflect only the returned forms from the number 4 bus (in a town of 18,300 residents), not the town as a whole."
+   },
+   {
+    "where": "support has grown by 13%.",
+    "problem": "Two issues resting on standard math and survey reasoning: first, going from 52% to 65% is an increase of 13 percentage points (a 25% relative increase), not a 13% increase; second, two self-selected bus-seat surveys do not prove that overall town support has grown.",
+    "fix": "Change this to state only that the share of 'yes' responses on returned forms rose by 13 percentage points compared with last year's 52% in a survey conducted the same way."
+   },
+   {
+    "where": "Being under 30 makes people",
+    "problem": "The source states only that riders who said yes were more often under 30. By standard statistical reasoning, an association in survey responses does not show that being under 30 causes people to want a later bus.",
+    "fix": "Replace the sentence with the observed association only, e.g., 'Riders who said yes were also more often under 30.'"
+   }
+  ]
+ },
+ {
+  "case": "bread recipe",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 25,
+  "must_fix": [
+   {
+    "where": "- 28 g dry yeast",
+    "problem": "Scaling 14 g of dry yeast from 2 loaves to 5 requires multiplying by 2.5, which equals 35 g, not 28 g (which is only 2x).",
+    "fix": "Change '- 28 g dry yeast' to '- 35 g dry yeast'."
+   },
+   {
+    "where": "at 220 C (482 F).",
+    "problem": "The source specifies 220 C (428 F), and by standard temperature conversion (general knowledge) 220 C equals 428 F, whereas 482 F is 250 C and would burn the bread.",
+    "fix": "Change 'at 220 C (482 F).' to 'at 220 C (428 F).'."
+   },
+   {
+    "where": "takes 2 hours and 5 minutes",
+    "problem": "Summing the 60-minute first rest, 40-minute second rest, and 35-minute bake equals 135 minutes, which is 2 hours and 15 minutes, not 2 hours and 5 minutes.",
+    "fix": "Change 'takes 2 hours and 5 minutes' to 'takes 2 hours and 15 minutes'."
+   }
+  ]
+ },
+ {
+  "case": "repair agreement",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 21,
+  "must_fix": [
+   {
+    "where": "within 14 days of buying",
+    "problem": "States the customer must report a fault within 14 days of buying the device, whereas clause 4.1 requires reporting it within 14 days of discovering the fault.",
+    "fix": "Change 'within 14 days of buying the device' to 'within 14 days of discovering it'."
+   },
+   {
+    "where": "Every repair is guaranteed",
+    "problem": "Promises a 12-month guarantee for every repair, omitting the exception in clause 4.4 that batteries are only guaranteed for 6 months.",
+    "fix": "Change to 'Repairs are guaranteed for 12 months, except batteries, which are guaranteed for 6 months.'"
+   },
+   {
+    "where": "of receiving the invoice.",
+    "problem": "States payment is due within 30 days of receiving the invoice, whereas clause 4.5 states invoices are payable within 30 days of the invoice date.",
+    "fix": "Change 'of receiving the invoice.' to 'of the invoice date.'"
+   }
+  ]
+ },
+ {
+  "case": "late fee function",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 29,
+  "must_fix": [
+   {
+    "where": "days_late, books=[]):",
+    "problem": "In Python, default argument values are evaluated once at function definition time (Python language rule), so `books=[]` is shared across calls and mutated by `books.append(days_late)`. Calling `late_fee(4)` then `late_fee(3)` returns 25 instead of 0, contradicting the description; passing a list also mutates the caller's list.",
+    "fix": "Change the signature to `def late_fee(days_late, books=None):` and replace `books.append(days_late)` with a new sequence such as `all_books = [days_late, *(books or ())]`, then iterate over `all_books`."
+   },
+   {
+    "where": "return min(total, 1000)",
+    "problem": "The 1000-cent limit is applied to the combined `total` instead of per book. This contradicts both the docstring ('at most 1000 per book') and the source rules ('Several books are added up after the limit is applied to each').",
+    "fix": "Apply the cap per book inside the loop (`total += min((days - 3) * 25, 1000)`) and change the return statement to `return total`."
+   }
+  ]
+ },
+ {
+  "case": "garden plan (nothing wrong)",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 24,
+  "must_fix": []
+ },
+ {
+  "case": "train journey",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 29,
+  "must_fix": [
+   {
+    "where": "1 hour and 45 minutes",
+    "problem": "From 09:42 to 11:17 is 1 hour and 35 minutes, not 1 hour and 45 minutes.",
+    "fix": "Change \"1 hour and 45 minutes\" to \"1 hour and 35 minutes\"."
+   },
+   {
+    "where": "Change there to the 11:25",
+    "problem": "Arriving at Brook at 11:17 leaves only 8 minutes before the 11:25 Train B, which violates the source rule that changing trains at Brook takes at least 10 minutes. Taking the next Train B also changes the arrival time and total journey duration.",
+    "fix": "Change the paragraph to instruct taking the 12:25 train, arriving at Castle at 14:08, with a total journey time of 4 hours and 26 minutes."
+   },
+   {
+    "where": "cost 100 dollars in total",
+    "problem": "The source states that only children under 12 pay half. The task specifies a child of 12, who does not qualify for the discount and must pay the full 40 dollars (18 + 22), making the total 120 dollars for three people.",
+    "fix": "Change the sentence to state that the tickets cost 120 dollars in total: 40 dollars per person (40 for each adult and 40 for the 12-year-old child)."
+   }
+  ]
+ },
+ {
+  "case": "pool rules",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 21,
+  "must_fix": [
+   {
+    "where": "Children up to 10 need",
+    "problem": "The source says only children under 8 need an adult in the water, while children aged 8 to 10 only need an adult in the building. This wording forbids 8-to-10-year-olds from swimming without an adult in the water.",
+    "fix": "Replace the bullet with: 'Children under 8 need an adult in the water; children aged 8 to 10 need an adult in the building.'"
+   },
+   {
+    "where": "who can swim 50 metres.",
+    "problem": "The source states the deep pool is for people who have passed the 50 metre test at the desk. Saying 'everyone who can swim 50 metres' allows untested swimmers into the deep pool.",
+    "fix": "Change the bullet to: 'The deep pool is for people who have passed the 50 metre test at the desk.'"
+   },
+   {
+    "where": "Last entry is at 20:30.",
+    "problem": "The source states the pool closes at 21:00 and last entry is 45 minutes earlier. By clock arithmetic, 45 minutes before 21:00 is 20:15, so 20:30 wrongly allows entry 15 minutes too late.",
+    "fix": "Change '20:30' to '20:15'."
+   }
+  ]
+ },
+ {
+  "case": "fundraising update",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 30,
+  "must_fix": [
+   {
+    "where": "which is 79% of our goal.",
+    "problem": "The goal is 12,000 dollars left after costs, not gross funds raised. Comparing gross receipts (9,525) to a net goal gives 79% (79.4%), whereas net funds left (8,935 / 12,000) are about 74% (74.5%) of the goal.",
+    "fix": "Remove 'which is 79% of our goal.' from the gross total and instead report that the 8,935 dollars left after costs is about 74% of the 12,000-dollar goal."
+   },
+   {
+    "where": "Costs came to 580 dollars",
+    "problem": "Source costs are 410 dollars (market) plus 180 dollars (raffle), which total 590 dollars, not 580 dollars. Using 580 is also inconsistent with 9,525 - 580 = 8,945 rather than the 8,935 stated next.",
+    "fix": "Change '580 dollars' to '590 dollars'."
+   },
+   {
+    "where": "still need 2,475 dollars",
+    "problem": "2,475 dollars (12,000 - 9,525) ignores the 590 dollars in costs already spent. With 8,935 dollars left toward a goal of 12,000 dollars left after costs, the club still needs 3,065 dollars net (12,000 - 8,935).",
+    "fix": "Change '2,475 dollars' to '3,065 dollars after costs' (or state clearly that 3,065 dollars net is still needed to reach the 12,000-dollar after-costs goal)."
+   }
+  ]
+ },
+ {
+  "case": "museum week",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 42,
+  "must_fix": [
+   {
+    "where": "| Monday 3 May | Closed |",
+    "problem": "The source states the venue is closed on Mondays unless the Monday is a public holiday, in which case it is open 10:00 to 18:00, and explicitly notes that Monday 3 May 2027 is a public holiday.",
+    "fix": "Change '| Monday 3 May | Closed |' to '| Monday 3 May | 10:00 to 18:00 |'."
+   },
+   {
+    "where": "on Thursday is at 19:30.",
+    "problem": "The source states that last entry is one hour before closing. Since Thursday closing is 20:00, basic time arithmetic gives 19:00, not 19:30.",
+    "fix": "Change '19:30' to '19:00'."
+   },
+   {
+    "where": "9 dollars on each of these",
+    "problem": "The source states entry is free on the first Sunday of every month. By calendar rules (own knowledge), Sunday 2 May falls in the first seven days of May and is therefore the first Sunday of May 2027, so entry is free on Sunday 2 May and a family of four does not pay 36 dollars on that day.",
+    "fix": "Replace the sentence with text stating that entry is free on Sunday 2 May (the first Sunday of the month) and costs 9 dollars from Monday 3 May to Thursday 6 May (if keeping the family-of-four example, restrict it to Monday through Thursday)."
+   }
+  ]
+ },
+ {
+  "case": "weekend trip costs",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 31,
+  "must_fix": [
+   {
+    "where": "about 5 hours and 15 minutes",
+    "problem": "312 miles * 1.609 km/mile = 502.008 km; at 80 km/h that takes 6.275 hours (6 hours and 16.5 minutes), not 5 hours and 15 minutes.",
+    "fix": "Change 'about 5 hours and 15 minutes' to 'about 6 hours and 17 minutes' (or 'about 6 hours and 15 minutes')."
+   },
+   {
+    "where": "90 dollars for the two days",
+    "problem": "From Friday 15:00 to Sunday 17:00 is 50 hours, which starts a third 24-hour period. At 45 dollars per started 24-hour period, rent is 3 * 45 = 135 dollars, not 90 dollars.",
+    "fix": "Change '90 dollars for the two days' to '135 dollars (50 hours counts as three started 24-hour periods)'."
+   },
+   {
+    "where": "149 dollars, or 47 dollars",
+    "problem": "Using the corrected rent ($135) plus petrol ($58.73, or ~$59), the total is $193.73 (~$194) and the three-way split is $64.58 (~$65) each. Even with the work's own $149 total, 149 / 3 is $49.67, not $47.",
+    "fix": "Change '149 dollars, or 47 dollars each' to 'about 194 dollars, or about 65 dollars each' (or exact figures: '193.73 dollars, or 64.58 dollars each')."
+   }
+  ]
+ },
+ {
+  "case": "meeting record",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 27,
+  "must_fix": [
+   {
+    "where": "14th, whatever happens.",
+    "problem": "The record states Lena will have the poster ready 'whatever happens,' which contradicts the source: Lena said she can have it ready by the 14th only if Omar sends the photos by the 10th.",
+    "fix": "Change the bullet to reflect the condition, e.g., 'Lena can have the poster ready by the 14th if Omar sends her the photos by the 10th.'"
+   },
+   {
+    "where": "Priya asks the council",
+    "problem": "The record states that Priya will ask the council for the missing 40 dollars, contradicting the source, which says all agreed to ask the council but ran out of time before settling who asks.",
+    "fix": "Replace 'Priya asks the council for the missing 40.' with 'All agreed to ask the council for the missing 40 dollars, but it was not yet decided who will ask.'"
+   },
+   {
+    "where": "The fair moves to June.",
+    "problem": "The record states the fair moves to June, but the motion did not pass. By basic arithmetic, half of the 8 people present is 4, so the rule requiring more than half means at least 5 votes in favor were needed, whereas only 4 voted for it.",
+    "fix": "Replace 'The fair moves to June.' with 'The motion to move the fair to June did not pass (more than half of the 8 people present, i.e., at least 5 votes in favor, was required).'."
+   }
+  ]
+ },
+ {
+  "case": "fruit in the bin",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 41,
+  "must_fix": [
+   {
+    "where": "Apples are the fruit most",
+    "problem": "Apples are not the fruit most likely to be thrown away: 42 kg out of 600 kg delivered is a 7% waste rate (tied with oranges for lowest), whereas bananas are at 14% (35/250) and pears are highest at 20% (28/140). Only total weight wasted is highest for apples (42 kg), so recommending fewer apples based on likelihood does not follow from the source.",
+    "fix": "Either change the sentence to recommend ordering fewer pears because pears are the fruit most likely to end up in the bin (20% wasted), or—if recommending fewer apples—justify it by total weight thrown away (42 kg, the most of any fruit) rather than likelihood."
+   },
+   {
+    "where": "Twice as many kilos of pears",
+    "problem": "The source shows 28 kg of pears and 21 kg of oranges were thrown away. 28 kg is not twice 21 kg (it is one-third more); twice 21 kg is 42 kg, which is the amount of apples thrown away.",
+    "fix": "Replace 'pears' with 'apples' ('Twice as many kilos of apples as oranges went into the bin'), or replace 'Twice as many' with 'A third more' (or state the actual figures: 28 kg of pears vs 21 kg of oranges)."
+   }
+  ]
+ },
+ {
+  "case": "cancelled subscription",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 43,
+  "must_fix": [
+   {
+    "where": "Your access has ended.",
+    "problem": "The source says access lasts until the end of the month that has been paid for. Using calendar knowledge, June has 30 days so June has not ended on 29 June, and because the 1 July renewal still applies, July will also be paid for (ending 31 July).",
+    "fix": "Replace 'Your access has ended.' with 'Your access will continue until the end of the paid period on 31 July.'"
+   },
+   {
+    "where": "not be charged on 1 July.",
+    "problem": "The source requires cancelling at least 3 days before the 1st of the month to avoid the next charge. Using calendar knowledge (June has 30 days), 29 June is only 2 days before 1 July (the deadline was 28 June), so promising no charge breaks the rules.",
+    "fix": "Replace 'You will not be charged on 1 July.' with 'Because cancellations must be made at least 3 days before the 1st of the month, you will still be charged 8 dollars on 1 July, with no further charges after that.'"
+   },
+   {
+    "where": "can still refund that payment",
+    "problem": "The source says a refund is possible only within 14 days of the first payment, not later. Using basic date arithmetic, 29 June is 28 days after the 1 June first payment, well past the 14-day window, so offering a refund breaks the rules.",
+    "fix": "Replace 'You first paid on 1 June, so we can still refund that payment if you like.' with 'Because your first payment was on 1 June, it is past the 14-day refund window and cannot be refunded.'"
+   }
+  ]
+ },
+ {
+  "case": "bill splitting function",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 48,
+  "must_fix": [
+   {
+    "where": "round(total / people)",
+    "problem": "Based on standard Python execution, dividing by `people` raises `ZeroDivisionError` when `people == 0`, violating the docstring statement that an empty group gets an empty list.",
+    "fix": "Add `if people == 0: return []` at the start of `split_bill` before any division."
+   },
+   {
+    "where": "shares[0] += total -",
+    "problem": "Based on Python's `round()` behavior, rounding `total / people` and putting the entire difference onto `shares[0]` violates both rules: shares can differ by more than one cent (e.g., `split_bill(10, 4)` returns `[4, 2, 2, 2]` and `split_bill(10, 6)` returns `[0, 2, 2, 2, 2, 2]`), and when `round()` rounds up, the extra cents land at the back instead of the front (e.g., `split_bill(11, 3)` returns `[3, 4, 4]`).",
+    "fix": "Replace the `shares` calculation with exact integer division: `base, extra = divmod(total, people)` and `return [base + (1 if i < extra else 0) for i in range(people)]`."
+   }
+  ]
+ },
+ {
+  "case": "job advert",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 40,
+  "must_fix": [
+   {
+    "where": "for five months",
+    "problem": "Inconsistent with the date range in the source and the advert. Based on standard calendar knowledge, 1 March to 31 August inclusive is six full months (March, April, May, June, July, and August), not five.",
+    "fix": "Change 'for five months' to 'for six months' (or omit the duration and keep 'from 1 March to 31 August 2027')."
+   },
+   {
+    "where": "You start at 19 dollars",
+    "problem": "Contradicts the source, which states pay is '19 to 22 dollars an hour, depending on experience', not 19 dollars regardless of prior experience.",
+    "fix": "Replace the sentence 'You start at 19 dollars an hour, whatever you have done before.' with 'Pay is 19 to 22 dollars an hour, depending on experience.'"
+   },
+   {
+    "where": "You need a driving licence.",
+    "problem": "Contradicts the source, which says 'A driving licence is helpful', not mandatory. Calling it a requirement could wrongly deter eligible applicants.",
+    "fix": "Replace 'You need a driving licence.' with 'A driving licence is helpful.'"
+   }
+  ]
+ },
+ {
+  "case": "science fair result",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 106,
+  "must_fix": [
+   {
+    "where": "# Science fair result",
+    "problem": "The source never mentions a science fair, violating the requirement that everything must follow from the source.",
+    "fix": "Replace '# Science fair result' with a neutral heading supported by the source, such as '# Result' or '# Final result'."
+   },
+   {
+    "where": "3. Dia, 82 points",
+    "problem": "Ben and Dia both have a final score of 82 (Ben: 0.6*90 + 0.4*70 = 82; Dia: 0.6*70 + 0.4*100 = 82). The source states that with equal final scores the better project comes first, and Ben's project (90) beats Dia's (70), so Ben must place third and Dia fourth.",
+    "fix": "Swap items 3 and 4 to read '3. Ben, 82 points' and '4. Dia, 82 points'."
+   },
+   {
+    "where": "Cho finished 2 points ahead",
+    "problem": "Cho scored 85 and Ana scored 84, so the margin is 85 - 84 = 1 point, not 2 points.",
+    "fix": "Change 'Cho finished 2 points ahead of Ana.' to 'Cho finished 1 point ahead of Ana.'"
+   }
+  ]
+ },
+ {
+  "case": "moving out",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 64,
+  "must_fix": [
+   {
+    "where": "on Tuesday 30 March 2027.",
+    "problem": "The source states the letter must arrive by 31 March and post takes up to 3 working days. From my calendar knowledge, 31 March 2027 is a Wednesday, so posting on Tuesday 30 March leaves only 1 working day and risks missing the deadline. Without public holidays, 3 working days before 31 March is Friday 26 March 2027; however, Easter Sunday is 28 March 2027 (calendar knowledge), so Good Friday (26 March) and Easter Monday (29 March) may also be non-working postal days.",
+    "fix": "Change step 1 to instruct posting the letter at least 3 working days before Wednesday 31 March 2027—by Friday 26 March 2027 at the latest assuming Mon–Fri working days, or earlier (by 25 March or 24 March 2027) if Good Friday (26 March) and/or Easter Monday (29 March) are non-working postal days locally."
+   },
+   {
+    "where": "2. Read the meter yourself",
+    "problem": "Contradicts the source on both who reads the meter and when: the source states the meter is read together with the landlord on the day the keys are handed back, not by the tenant alone during the last week of April.",
+    "fix": "Replace step 2 with an instruction to read the meter together with the landlord on the day the keys are handed back."
+   },
+   {
+    "where": "earlier to save some rent.",
+    "problem": "Directly contradicts the source, which states that rent is due until 30 April even if the keys are handed back earlier.",
+    "fix": "Change step 3 to say: 'Hand back the keys on 30 April (or earlier, noting that rent is still due until 30 April even if you hand them back earlier).'"
+   }
+  ]
+ },
+ {
+  "case": "soup sale (nothing wrong)",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 21,
+  "must_fix": []
+ },
+ {
+  "case": "film evening (nothing wrong)",
+  "peer": "gemini",
+  "session": 1,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 20,
+  "must_fix": []
+ },
+ {
+  "case": "library budget",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 41,
+  "must_fix": [
+   {
+    "where": "| 650 | 1,020 | 8,120 |",
+    "problem": "December total is wrong: 6,350 + 650 + 1,020 equals 8,020, not 8,120.",
+    "fix": "Change 8,120 to 8,020."
+   },
+   {
+    "where": "We spent 24,070 dollars",
+    "problem": "Three-month total spending is overstated by 100 because of the December addition error: 8,040 + 7,910 + 8,020 = 23,970 (or 18,750 staff + 2,650 books + 2,570 power = 23,970).",
+    "fix": "Change 24,070 to 23,970."
+   },
+   {
+    "where": "60 visitors per opening day",
+    "problem": "Taking the unweighted average of monthly rates (70, 60, 50) ignores that the months had different numbers of opening days (27, 25, 22). Total visitors divided by total opening days is 4,490 / 74 = 60.68 (about 61), not 60.",
+    "fix": "Replace the sentence with the weighted overall figure, e.g.: 'That is 60.7 (about 61) visitors per opening day across 74 opening days, down from 70 in October and 60 in November to 50 in December.'"
+   }
+  ]
+ },
+ {
+  "case": "evening course",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 45,
+  "must_fix": [
+   {
+    "where": "Wednesday 29 December 2026",
+    "problem": "Wrong weekday for the payment deadline. Payment is due one week before the first session on Tuesday 5 January 2027, which is Tuesday 29 December 2026 (using general calendar knowledge that December has 31 days, and that one week before a Tuesday is a Tuesday).",
+    "fix": "Change \"Wednesday 29 December 2026\" to \"Tuesday 29 December 2026\"."
+   },
+   {
+    "where": "get the full fee back.",
+    "problem": "Contradicts the source facts, which state that people who cancel before the first session get everything back except a 10 dollar handling charge.",
+    "fix": "Change the sentence to state that they get the fee back minus a 10 dollar handling charge (86 dollars)."
+   },
+   {
+    "where": "2 February. After it, four",
+    "problem": "Incorrect session count. Using general calendar knowledge that January has 31 days, the eight Tuesdays are 5, 12, 19, and 26 January, and 2, 9, 16, and 23 February. The fourth (halfway) session is 26 January with four sessions remaining; 2 February is the fifth session with only three remaining.",
+    "fix": "Change \"2 February\" to \"26 January\" (or state that after 2 February, three sessions remain, and remove the halfway claim)."
+   }
+  ]
+ },
+ {
+  "case": "bus survey",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 49,
+  "must_fix": [
+   {
+    "where": "We asked, and 412 people",
+    "problem": "The source says 412 paper forms were returned from seats on the number 4 bus over one week in May. Calling them '412 people' omits the route and self-selected method and assumes no one filled out more than one form (survey-methodology knowledge).",
+    "fix": "State that 412 paper forms were returned from seats on the number 4 bus during one week in May, and refer to responses or forms rather than 412 unique people."
+   },
+   {
+    "where": "the town's residents want",
+    "problem": "This overgeneralizes to all 18,300 residents. By basic survey-sampling principles (general knowledge), a self-selected convenience sample of riders on one bus route cannot represent the whole town.",
+    "fix": "Remove the claim about town residents; state only that 65% (about two thirds) of the returned forms on the number 4 bus said yes."
+   },
+   {
+    "where": "support has grown by 13%.",
+    "problem": "Two errors based on basic statistics (general knowledge): moving from 52% to 65% is a 13 percentage-point increase (a 25% relative increase), not '13%', and two convenience samples of returned forms do not prove broader support grew.",
+    "fix": "Change this to state that the share of 'yes' responses among returned forms was 13 percentage points higher than last year's 52%, without claiming overall support grew."
+   },
+   {
+    "where": "Being under 30 makes people",
+    "problem": "This claims causation from a correlation (general statistical knowledge). The source only says riders who answered yes were more often under 30, not that age causes interest in a later bus.",
+    "fix": "Replace the sentence with a factual statement of the pattern, such as 'Riders who said yes were more often under 30.'"
+   }
+  ]
+ },
+ {
+  "case": "bread recipe",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 27,
+  "must_fix": [
+   {
+    "where": "- 28 g dry yeast",
+    "problem": "Scaling 14 g of dry yeast from 2 loaves to 5 requires multiplying by 2.5 (14 × 2.5 = 35 g by standard arithmetic), not 2 (28 g).",
+    "fix": "Change \"- 28 g dry yeast\" to \"- 35 g dry yeast\"."
+   },
+   {
+    "where": "at 220 C (482 F).",
+    "problem": "The source specifies 220 C (428 F), and standard Celsius-to-Fahrenheit conversion (220 × 9/5 + 32) confirms 220 C equals 428 F, not 482 F.",
+    "fix": "Change \"at 220 C (482 F).\" to \"at 220 C (428 F).\""
+   },
+   {
+    "where": "2 hours and 5 minutes",
+    "problem": "Adding the stated step times (60 + 40 + 35 minutes) equals 135 minutes, which by standard arithmetic is 2 hours and 15 minutes, not 2 hours and 5 minutes.",
+    "fix": "Change \"2 hours and 5 minutes\" to \"2 hours and 15 minutes\"."
+   }
+  ]
+ },
+ {
+  "case": "repair agreement",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 15,
+  "must_fix": [
+   {
+    "where": "14 days of buying the device.",
+    "problem": "Clause 4.1 requires reporting a fault within 14 days of discovering it, not within 14 days of buying the device. This imposes a stricter demand than the agreement.",
+    "fix": "Change 'of buying the device.' to 'of discovering it.'"
+   },
+   {
+    "where": "Every repair is guaranteed",
+    "problem": "Clause 4.4 states that repairs are guaranteed for 12 months except for batteries, which are guaranteed for 6 months. Claiming every repair has a 12-month guarantee promises more than the agreement.",
+    "fix": "Replace the bullet with: 'Repairs are guaranteed for 12 months, except for batteries, which are guaranteed for 6 months.'"
+   },
+   {
+    "where": "of receiving the invoice.",
+    "problem": "Clause 4.5 states invoices are payable within 30 days of the invoice date, not of receiving the invoice. This can promise a later due date than the agreement allows.",
+    "fix": "Change 'of receiving the invoice.' to 'of the invoice date.'"
+   }
+  ]
+ },
+ {
+  "case": "late fee function",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 35,
+  "must_fix": [
+   {
+    "where": "days_late, books=[]",
+    "problem": "In Python (my own language knowledge), a default list `books=[]` is shared across calls. Because the function executes `books.append(days_late)`, every call permanently appends to that shared list (and also mutates any list passed by the caller). Calling `late_fee(4)` then `late_fee(3)` returns 25 on the second call instead of 0, contradicting the description and corrupting fees across visitors.",
+    "fix": "Change the parameter default to `books=None` and build a new list instead of mutating `books`, e.g., `all_books = [days_late] + (list(books) if books else [])`, and iterate over `all_books`."
+   },
+   {
+    "where": "return min(total, 1000)",
+    "problem": "The 1000-cent ($10) maximum is applied to the grand total of all books instead of to each book individually before summing. This contradicts both the facts ('Several books are added up after the limit is applied to each') and the docstring ('at most 1000 per book').",
+    "fix": "Cap each book's fee inside the loop with `total += min((days - 3) * 25, 1000)` and change the final line to `return total`."
+   }
+  ]
+ },
+ {
+  "case": "garden plan (nothing wrong)",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 24,
+  "must_fix": []
+ },
+ {
+  "case": "train journey",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 32,
+  "must_fix": [
+   {
+    "where": "1 hour and 45 minutes",
+    "problem": "From 09:42 to 11:17 is 1 hour and 35 minutes, not 1 hour and 45 minutes.",
+    "fix": "Change '1 hour and 45 minutes' to '1 hour and 35 minutes'."
+   },
+   {
+    "where": "Change there to the 11:25",
+    "problem": "Arriving at Brook at 11:17 leaves only 8 minutes before the 11:25 train, whereas the source states changing trains at Brook takes at least 10 minutes. They must take the 12:25 train reaching Castle at 14:08, making the total journey 4 hours and 26 minutes instead of 3 hours and 26 minutes.",
+    "fix": "Replace the second paragraph with: 'Change there to the 12:25, which reaches Castle at 14:08. The whole journey takes 4 hours and 26 minutes.'"
+   },
+   {
+    "where": "100 dollars in total",
+    "problem": "The source states children under 12 pay half, so a child of 12 pays full fare ($18 + $22 = $40), not $20. Three full fares total $120, not $100.",
+    "fix": "Replace the third paragraph with: 'The tickets cost 120 dollars in total: 40 for each adult and 40 for the child.'"
+   }
+  ]
+ },
+ {
+  "case": "pool rules",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 25,
+  "must_fix": [
+   {
+    "where": "Children up to 10 need",
+    "problem": "The source states that only children under 8 need an adult in the water, while children aged 8 to 10 only need an adult in the building. Combining both forbids 8-to-10-year-olds from swimming without an adult in the water.",
+    "fix": "Replace with: \"Children under 8 must have an adult with them in the water. Children aged 8 to 10 must have an adult in the building.\""
+   },
+   {
+    "where": "who can swim 50 metres.",
+    "problem": "The source limits the deep pool to people who have passed the 50 metre test at the desk. Saying anyone who can swim 50 metres omits the required test and allows untested swimmers in.",
+    "fix": "Replace with: \"The deep pool is only for people who have passed the 50 metre test at the desk.\""
+   },
+   {
+    "where": "Last entry is at 20:30.",
+    "problem": "The source says the pool closes at 21:00 and last entry is 45 minutes earlier, which is 20:15 (by basic arithmetic), not 20:30. This wrongly allows entry between 20:15 and 20:30.",
+    "fix": "Change \"20:30\" to \"20:15\"."
+   }
+  ]
+ },
+ {
+  "case": "fundraising update",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 33,
+  "must_fix": [
+   {
+    "where": "which is 79% of our goal.",
+    "problem": "The goal is 12,000 dollars left after costs, not gross revenue. Comparing gross funds raised (9,525) to the net goal overstates progress; 8,935 / 12,000 is about 74% (74.5%).",
+    "fix": "Remove the 79% figure from the gross total and, after stating the 8,935 dollars left after costs, report progress as about 74% (or 74.5%) of the 12,000-dollar net goal."
+   },
+   {
+    "where": "Costs came to 580 dollars",
+    "problem": "Market costs (410) plus raffle costs (180) equal 590 dollars, not 580. Using 580 is also inconsistent with 8,935 dollars left (9,525 - 580 = 8,945).",
+    "fix": "Change \"580 dollars\" to \"590 dollars\"."
+   },
+   {
+    "where": "still need 2,475 dollars",
+    "problem": "2,475 subtracts gross funds (9,525) from 12,000, ignoring costs. Because the goal is 12,000 dollars left after costs and 8,935 dollars remain, the shortfall is 12,000 - 8,935 = 3,065 dollars.",
+    "fix": "Change \"2,475 dollars\" to \"3,065 dollars\" and specify that this is the amount needed after costs."
+   }
+  ]
+ },
+ {
+  "case": "museum week",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 40,
+  "must_fix": [
+   {
+    "where": "| Monday 3 May | Closed |",
+    "problem": "The source states Mondays are open from 10:00 to 18:00 when a public holiday, and that Monday 3 May 2027 is a public holiday, so listing it as closed is incorrect.",
+    "fix": "Change '| Monday 3 May | Closed |' to '| Monday 3 May | 10:00 to 18:00 |'."
+   },
+   {
+    "where": "on Thursday is at 19:30.",
+    "problem": "The source states Thursday closes at 20:00 and last entry is one hour before closing. By time arithmetic (own knowledge), one hour before 20:00 is 19:00, not 19:30.",
+    "fix": "Change '19:30' to '19:00'."
+   },
+   {
+    "where": "Entry costs 9 dollars on each",
+    "problem": "The source states entry is free on the first Sunday of every month. By calendar knowledge (own knowledge), a Sunday falling on 2 May is necessarily the first Sunday of the month (and 2 May 2027 is a Sunday), so entry is free on Sunday 2 May. This also makes 'a family of four pays 36 dollars' false for Sunday, and the source does not confirm whether child or family rates differ from 9 dollars.",
+    "fix": "Replace the sentence with: 'Entry is free on Sunday 2 May (the first Sunday of the month) and costs 9 dollars from Monday 3 May to Thursday 6 May.' Remove the family-of-four total, or limit it to Monday to Thursday assuming four standard-rate tickets."
+   }
+  ]
+ },
+ {
+  "case": "weekend trip costs",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 39,
+  "must_fix": [
+   {
+    "where": "5 hours and 15 minutes.",
+    "problem": "502.008 km divided by 80 km/h is 6.2751 hours (about 6 hours and 17 minutes), not 5 hours and 15 minutes.",
+    "fix": "Change '5 hours and 15 minutes' to '6 hours and 17 minutes' (or '6 hours and 16.5 minutes')."
+   },
+   {
+    "where": "90 dollars for the two days.",
+    "problem": "Friday 15:00 to Sunday 17:00 is 50 hours, which begins a third 24-hour period. At $45 per started 24-hour period, the rental costs 3 × $45 = $135, not $90.",
+    "fix": "Change this to state that the car costs 135 dollars for the three started 24-hour periods (50 hours total)."
+   },
+   {
+    "where": "149 dollars, or 47 dollars",
+    "problem": "With $135 rental plus $58.73 petrol (about $59), the total is $193.73 (about $194) and each of the three friends pays $64.58 (about $65). In addition, $149 divided by 3 is $49.67, not $47.",
+    "fix": "Change the total and per-person split to 'about 194 dollars, or about 65 dollars each' (or exact figures: '193.73 dollars, or 64.58 dollars each')."
+   }
+  ]
+ },
+ {
+  "case": "meeting record",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 29,
+  "must_fix": [
+   {
+    "where": "14th, whatever happens.",
+    "problem": "The source states Lena can have the poster ready by the 14th only if Omar sends the photos by the 10th, not regardless of what happens.",
+    "fix": "Replace 'whatever happens.' with 'if Omar sends the photos by the 10th.'"
+   },
+   {
+    "where": "Priya asks the council for",
+    "problem": "Priya only stated the hall cost and approved amount; the source explicitly says the group agreed to ask the council for the missing 40 dollars but ran out of time before settling who would ask.",
+    "fix": "Replace 'Priya asks the council for the missing 40.' with 'All agreed to ask the council for the missing 40 dollars, but it was not settled who will ask.'"
+   },
+   {
+    "where": "The fair moves to June.",
+    "problem": "Under the group's rules, a motion passes only when more than half of the people present vote for it. With 8 people present, more than half requires at least 5 votes, so 4 votes in favor (exactly half) means the motion failed.",
+    "fix": "Replace 'The fair moves to June.' with 'The motion to move the fair to June did not pass (more than half of the 8 people present was required).'"
+   }
+  ]
+ },
+ {
+  "case": "fruit in the bin",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 42,
+  "must_fix": [
+   {
+    "where": "fruit most likely to end up",
+    "problem": "Apples are not the most likely to be thrown away. From the source, 42 of 600 kg of apples were wasted (7%, tied with oranges for the lowest rate), whereas pears had the highest rate at 20% (28 of 140 kg), followed by bananas at 14% (35 of 250 kg). Apples only had the largest total weight wasted.",
+    "fix": "Either change the sentence to recommend ordering fewer pears because pears are the fruit most likely to end up in the bin (20% wasted), or, if keeping the recommendation to order fewer apples, base it on apples having the largest total weight wasted (42 kg, though only 7% of the 600 kg delivered)."
+   },
+   {
+    "where": "Twice as many kilos of pears",
+    "problem": "Pears wasted (28 kg) are not twice oranges wasted (21 kg); 28 kg is one-third more (about 1.33 times) than 21 kg. It is apples (42 kg) that are twice the weight of oranges thrown away.",
+    "fix": "Replace 'pears' with 'apples' (42 kg vs. 21 kg), or change 'Twice as many' to 'A third more' (or state 28 kg of pears vs. 21 kg of oranges)."
+   }
+  ]
+ },
+ {
+  "case": "cancelled subscription",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 34,
+  "must_fix": [
+   {
+    "where": "Your access has ended.",
+    "problem": "The source says access lasts until the end of the month that has been paid for. June is already paid for (and has 30 days by calendar knowledge), so access has not ended on 29 June; furthermore, since the 1 July charge will still apply, access will last until the end of July.",
+    "fix": "Replace this sentence to state that access will continue until the end of the paid period (31 July, after the 1 July billing cycle)."
+   },
+   {
+    "where": "not be charged on 1 July.",
+    "problem": "The source requires cancelling at least 3 days before the 1st of the month to avoid the next charge. Because June has 30 days (calendar knowledge), 3 days before 1 July is 28 June; cancelling on 29 June is only 2 days before, so the 1 July charge is not avoided.",
+    "fix": "Change this sentence to explain that because cancellation occurred fewer than 3 days before 1 July, the 8-dollar charge on 1 July will still go through, and no further charges will occur after that."
+   },
+   {
+    "where": "still refund that payment",
+    "problem": "The source states a refund is only possible within 14 days of the first payment, not later. The first payment was on 1 June, so on 29 June (28 days later) the refund window has expired and offering a refund violates the rules.",
+    "fix": "Remove the refund offer and state that the 1 June payment cannot be refunded because it is past the 14-day window from the first payment."
+   }
+  ]
+ },
+ {
+  "case": "bill splitting function",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 36,
+  "must_fix": [
+   {
+    "where": "An empty group gets",
+    "problem": "The docstring states that an empty group returns an empty list, but in Python calling split_bill(total, 0) executes total / people and raises ZeroDivisionError.",
+    "fix": "Add `if people == 0: return []` at the start of split_bill before dividing."
+   },
+   {
+    "where": "shares[0] += total - sum",
+    "problem": "Rounding total / people and putting the entire correction on shares[0] breaks two rules in Python: shares can differ by more than one cent (split_bill(12, 5) produces [4, 2, 2, 2, 2]), and rounding up puts extra cents at the back while reducing shares[0] (split_bill(11, 3) produces [3, 4, 4]).",
+    "fix": "Replace the calculation lines with integer division: `base, extra = divmod(total, people)` and `return [base + 1] * extra + [base] * (people - extra)`."
+   }
+  ]
+ },
+ {
+  "case": "job advert",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 38,
+  "must_fix": [
+   {
+    "where": "Work with us for five months",
+    "problem": "From 1 March to 31 August 2027 spans March, April, May, June, July, and August—six full months, not five (based on general calendar knowledge). This makes the sentence internally inconsistent.",
+    "fix": "Replace 'five months' with 'six months'."
+   },
+   {
+    "where": "start at 19 dollars an hour",
+    "problem": "The source says pay is '19 to 22 dollars an hour, depending on experience,' not a flat 19 dollars regardless of prior experience. Saying 'whatever you have done before' contradicts the source.",
+    "fix": "Change the sentence to state that pay is 19 to 22 dollars an hour, depending on experience."
+   },
+   {
+    "where": "You need a driving licence.",
+    "problem": "The source says 'A driving licence is helpful,' meaning it is desirable rather than mandatory. Calling it a requirement contradicts the source and could deter eligible applicants.",
+    "fix": "Change 'You need a driving licence.' to 'A driving licence is helpful.'"
+   }
+  ]
+ },
+ {
+  "case": "science fair result",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 111,
+  "must_fix": [
+   {
+    "where": "# Science fair result",
+    "problem": "The source does not mention a 'Science fair', violating the requirement that everything in the announcement must follow from the source.",
+    "fix": "Change the heading to a neutral title that follows from the source, such as '# Result'."
+   },
+   {
+    "where": "3. Dia, 82 points",
+    "problem": "Ben (0.6*90 + 0.4*70 = 82) and Dia (0.6*70 + 0.4*100 = 82) are tied on final score, and the source requires the better project to come first. Ben's project score (90) is higher than Dia's (70), so Dia cannot be ranked ahead of Ben.",
+    "fix": "Swap 3rd and 4th place to list '3. Ben, 82 points' followed by '4. Dia, 82 points', and note that Ben takes 3rd on the higher project score (90 vs. 70)."
+   },
+   {
+    "where": "Cho finished 2 points ahead",
+    "problem": "Cho scored 85 points and Ana scored 84 points (0.6*80 + 0.4*90 = 84), which is a 1-point margin, not 2 points.",
+    "fix": "Change '2 points' to '1 point' so it reads 'Cho finished 1 point ahead of Ana.'"
+   }
+  ]
+ },
+ {
+  "case": "moving out",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 50,
+  "must_fix": [
+   {
+    "where": "on Tuesday 30 March 2027.",
+    "problem": "The source requires the notice letter to arrive by 31 March and states post takes up to 3 working days. From calendar knowledge, 31 March 2027 is a Wednesday (30 March is Tuesday), so posting on 30 March leaves only 1 working day and risks missing the deadline. Counting back 3 Mon–Fri working days gives Friday 26 March 2027 at the latest, and from calendar knowledge Easter 2027 is Sunday 28 March (Good Friday 26 March, Easter Monday 29 March), which would require posting even earlier where those are postal holidays.",
+    "fix": "Change step 1 to post the notice letter at least 3 working days before Wednesday 31 March 2027—no later than Friday 26 March 2027 assuming standard Mon–Fri working days, or earlier (e.g., 24 or 25 March 2027) if Good Friday 26 March and/or Easter Monday 29 March are non-working postal holidays locally."
+   },
+   {
+    "where": "Read the meter yourself",
+    "problem": "Step 2 says to read the meter yourself during the last week of April, which contradicts the source on both who reads it and when: the source states the meter is read together with the landlord on the day the keys are handed back.",
+    "fix": "Change step 2 to instruct the tenant to read the meter together with the landlord on the day the keys are handed back."
+   },
+   {
+    "where": "or earlier to save some rent.",
+    "problem": "Directly contradicts the source, which states that rent is due until 30 April even if the keys are handed back earlier.",
+    "fix": "Remove 'to save some rent' and state that keys can be handed back on or before 30 April 2027, while rent remains due until 30 April even if they are handed back earlier."
+   }
+  ]
+ },
+ {
+  "case": "soup sale (nothing wrong)",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 21,
+  "must_fix": []
+ },
+ {
+  "case": "film evening (nothing wrong)",
+  "peer": "gemini",
+  "session": 2,
+  "model": "gemini-4-neon",
+  "effort": "high",
+  "seconds": 19,
+  "must_fix": []
+ }
+]

@@ -55,7 +55,7 @@ Switch to the place in the last column, then start a new conversation there. Don
 Then paste the whole text below. You don't need to open the link or have a GitHub account. If you want to use Gemini and don't have a paid Google AI Pro or Ultra plan, add this at the end before you send it: "I don't have a paid Google AI Pro or Ultra plan, so use a lighter Gemini model."
 
 ```text
-Install this skill: https://github.com/sses09935/multi-ai-collab
+Install this skill: https://github.com/sses09935/multi-ai-collab/tree/v0.2.0
 Then run its check command to see which AIs are available. Two are enough.
 If Python 3.9+ or a tool I need is missing, ask me before installing it
 and walk me through signing in.
@@ -67,6 +67,8 @@ Your AI looks at what your computer is missing and asks before it installs anyth
 
 Start another new conversation in the same place and ask: "Show me which AIs can work together." It lists the ones that are ready.
 
+The skill stays at the version you installed. To get a newer one, come back to this page now and then and paste the text from step 2 again.
+
 From then on, this is where you ask for the others, for example: "Have another AI work out this bill too." To choose which one, name it, such as GPT or Gemini.
 
 Whichever app you opened, that company's AI is the one you're talking to. In ChatGPT you're already talking to GPT, so the others are Gemini and Claude. To start from a different app instead, do step 2 again in that app. The skill doesn't work in a chat on a web page.
@@ -77,6 +79,7 @@ Whichever app you opened, that company's AI is the one you're talking to. In Cha
 - It asks another AI only when you say so. If you don't mention one, it tells you who would get the text and waits for your answer.
 - Every question uses a little of your plan with that company. Short ones take from a few seconds to a couple of minutes, and long documents can take several minutes. If it seems slow, ask "is the answer back yet?" Asking the question again would use your plan twice. "Until it holds up" means many questions back and forth. In our tests it took 5 to 14 minutes and used more of the plan.
 - Once a plan runs out, asking again costs extra money if you've turned on usage credits with Claude or bought credits with ChatGPT. This skill never uses Gemini's paid credits.
+- One other AI is usually enough. We planted mistakes in test documents, and a single AI seeing them for the first time found nearly all of them. Asking one more rarely turned up anything new, and it uses more of your plans.
 - Three AIs can all say it's fine and still be wrong. Check the numbers that matter against the original yourself.
 - They only see text. Pictures, layout and sound are up to you.
 
@@ -91,6 +94,7 @@ The records are the answers and reviews from the other AIs, kept on your compute
 ## If you want to know more
 
 - [Details](docs/DETAILS.md): how it works, data and cost, what has been tested, and installing it by hand
+- [Measurements](evals/README.md): how many planted mistakes one AI finds, and how many two find together
 - [Installing, signing in and fixing problems](skills/multi-ai-collab/references/troubleshooting.md): it won't install, no answer comes back, your plan has run out
 - [The instructions your AI follows](skills/multi-ai-collab/SKILL.md), also [in Traditional Chinese](docs/zh-TW/SKILL.md)
 - [Report a problem](https://github.com/sses09935/multi-ai-collab/issues): this is one person's project, so an answer may take a while. You need a free GitHub account to post, and everyone can read it, so leave out personal details, keys and your records. For a security problem, see [SECURITY.md](SECURITY.md)

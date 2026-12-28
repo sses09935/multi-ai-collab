@@ -36,8 +36,9 @@ python3 <技能>/scripts/collab.py status
 python3 <技能>/scripts/collab.py review "報告 內容" --to codex,gemini --kind content --task 任務.md --file 成品.md --source 依據.md
 ```
 
-- **`--to`** 可以寫 `claude`、`codex`、`gemini`，用逗號分開。`ask` 和 `review` 一定要寫。`check`、`status` 和 `review … --show` 不送出任何東西，不用寫。只列這次要求涵蓋的那幾家。
+- **`--to`** 可以寫 `claude`、`codex`、`gemini`，用逗號分開。`ask`、`review` 和 `selftest` 一定要寫。`check`、`status` 和 `review … --show` 不送出任何東西，不用寫。只列這次要求涵蓋的那幾家。
 - **第一次用先跑 `check`。** 它列出哪些工具裝好了、有沒有登入，不送出任何東西。登入的少於兩家時退出碼是 1，但只要有一家別的廠商就能問問題。常見的位置它都看過了，不用再到電腦裡找。說明少了誰，用現有的幾家繼續做。要加裝，或要移除這份技能時，看 [references/troubleshooting.md](references/troubleshooting.md)。
+- **`check` 或送件時警告沒有人驗過這個版本，** 先告訴使用者，再跑 `selftest --to codex`，或換成那一家的名稱。它用一題短的請對方讀寫檔案，這件事必須失敗。退出碼是 1 時，不要送任何東西給那一家。
 - **每次都是新對話，對方只有文字。** 程式會關掉或鎖住對方的工具，並在空的暫存資料夾裡執行。答案和紀錄留在目前資料夾的 `.collab/`。Antigravity 命令列還會[自己多留一份](references/troubleshooting.md#紀錄)。
 - **預設等級是 `high`。** 工作很難、錯了代價高，或使用者要求想得最深時，加 `--deep`。它對每一家送固定的等級，所以用 Gemini 4 Carbon 時還要加 `--effort gemini=high`。找誰、開多深寫在 [references/models.md](references/models.md)。
 - **可能要等幾分鐘。** 短題從幾秒到一兩分鐘。長文件和 `--deep` 可能要好幾分鐘。每一家最多等 1,800 秒，用 `--wait` 改。你的指令工具有時間上限時，放到背景執行。Claude Code 的 Bash 預設兩分鐘就停。

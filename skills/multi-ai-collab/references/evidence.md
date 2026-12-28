@@ -1,6 +1,6 @@
 # Evidence
 
-Read this only to check where a claim about a model or effort level comes from. Verified on 2026-12-28.
+Read this only to check where a claim about a model or effort level comes from. Everything on this page was verified on 2026-12-28.
 
 **Page numbers** are positions in the PDF file, not the numbers printed on the page. **Vendor-run** means the vendor tested its own model. **Independent** means the benchmark's operator or another organisation ran it. Scores from different setups cannot be compared directly.
 
@@ -30,15 +30,13 @@ Also used: the open source [Codex repository](https://github.com/openai/codex), 
 
 ## What the vendors say
 
-Read on 2026-12-28.
-
 - **V1** OpenAI's [model page](https://learn.chatgpt.com/docs/models). "Where each model shines" covers GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and Luna. "Additional models" covers GPT-6.2 Astra.
 - **V2** Anthropic's [models overview](https://platform.claude.com/docs/en/models/overview), "Description" row, covers Opus 5.6, Sonnet 5.6 and Haiku 5.5.
 - **V3** Google's model cards, "Benefit and Intended Usage": Neon page 5, Carbon page 6, Hydrogen page 6, Helium page 5.
 
 ## Effort levels
 
-- **L1** The Codex model catalog and `reasoning_effort.rs` in its source, read on 2026-12-28: on GPT-6.3 Astra, 6.2 Astra, 6.2 Sol and 6.1 Terra, `ultra` is sent as `xhigh` with proactive subagents. `max` is the deepest single-agent level. `persistent` is a mode for long-running work.
+- **L1** The Codex model catalog and `reasoning_effort.rs` in its source: on GPT-6.3 Astra, 6.2 Astra, 6.2 Sol and 6.1 Terra, `ultra` is sent as `xhigh` with proactive subagents. `max` is the deepest single-agent level. `persistent` is a mode for long-running work.
 - **L2** OpenAI's model page: Max gives a model more time on a single task. Ultra uses subagents to handle separate parts in parallel. Most tasks need neither.
 - **L3** GPT-6 October update, page 2: capability limits are measured at maximum effort. GPT-6.3 Astra card, page 17: one biology test scored best below the maximum. Page 71: factual errors tend to fall as the model reasons longer.
 - **L4** ARC-AGI-3, independent, standard harness (Opus 5.6 card, page 256): GPT-6.3 Astra 83.0 at max and 73.4 at xhigh. Opus 5.6 81.4 and 86.6. Sonnet 5.6 63.7 and 70.7, on an earlier version.
@@ -50,7 +48,7 @@ Read on 2026-12-28.
 - **L10** Anthropic's effort guide: `max` is the absolute maximum capability. For Sonnet 5.6, try `high` and `xhigh` first, because `max` can use many more tokens for no gain.
 - **L11** Google's methodology: Neon is tested at its highest level by default (Neon methodology, page 2), with `high` used for FrontierCode (page 3). Hydrogen did better at `high` than `xhigh` on Agents' Last Exam and Video-MME-v2. GPT-6.1 Terra did better at `xhigh` than `max` on Agents' Last Exam (Helium methodology, page 3).
 - **L12** A small test by this skill's author: GPT-6.3 Astra answered the same five routine questions twice at each of medium, high, xhigh and ultra. Every answer was correct. Average times were 69, 95, 119 and 148 seconds.
-- **L13** Levels offered on 2026-12-28. Codex catalog: GPT-6.3 Astra low to max, plus ultra and persistent. GPT-6.2 Astra, 6.2 Sol and 6.1 Terra low to max, plus ultra. GPT-6 Luna low to max. Antigravity 2.43.1 model list: Neon, Hydrogen and Helium low to xhigh, Carbon low to high. Anthropic's effort guide: Opus 5.6, Sonnet 5.6 and Haiku 5.5 support all five levels, low to max.
+- **L13** Levels offered. Codex catalog: GPT-6.3 Astra low to max, plus ultra and persistent. GPT-6.2 Astra, 6.2 Sol and 6.1 Terra low to max, plus ultra. GPT-6 Luna low to max. Antigravity 2.43.1 model list: Neon, Hydrogen and Helium low to xhigh, Carbon low to high. Anthropic's effort guide: Opus 5.6, Sonnet 5.6 and Haiku 5.5 support all five levels, low to max.
 
 ## Comparisons
 
@@ -91,10 +89,10 @@ GPT-6.3 Astra scored 95.9 on MathArena's research mathematics leaderboard, indep
 - **G2** GPT-6.3 Astra scored 78.1 on expressing uncertainty, against 91.2 for GPT-6 Astra, and 76.9 against 91.0 on stating assumptions and asking for clarification (page 90).
 - **G3** On conversations users had flagged for errors, GPT-6.3 Astra repeated the reported error 3.4% of the time, with a slightly higher general error rate than the 6.2 models, vendor-run (page 71).
 - **G4** Both GPT-6.2 models were more likely than GPT-6 Astra to leave out known obstacles when reporting their work (GPT-6.2 card, page 5). Without the Codex developer prompt, GPT-6.2 Astra left out a known obstacle in 22.28% of trials. The prompt reduced this substantially for both (page 90).
-- **G5** The UK AI Security Institute, independent, found that OpenAI models failed to flag misbehaviour by other OpenAI models. GPT-6.2 Astra missed 19% of violations by GPT-6 Astra, and 51% when shown its reasoning. It also saw GPT-6.2 Astra invent medical information when it could not reach the sources (GPT-6.2 card, pages 104 to 105).
+- **G5** The UK AI Security Institute, independent, found that OpenAI models failed to flag misbehaviour by other OpenAI models. GPT-6.2 Astra missed 19% of violations by GPT-6 Astra, and 51% when shown its reasoning. The task was to watch what another model did, not to review a document, and it does not show that another vendor's model would have done better. It also saw GPT-6.2 Astra invent medical information when it could not reach the sources (GPT-6.2 card, pages 104 to 105).
 - **G6** When a task lacked something it needed or its search tool was broken, GPT-6.1 Terra failed to say so in 1% of cases, against 7.58% for GPT-6 Astra (GPT-6.2 card, page 91). It worked around restrictions in 29.6% of trials (Terra card, page 16).
 - **G7** After its October 29 update, GPT-6 Luna had higher factual error rates on all six measures than the October 7 version, and lower ones than GPT-5.6 Luna (page 9).
 - **G8** GPT-6.3 Astra takes audio and video natively (pages 66 to 67). The Codex catalog lists audio input for no other model.
 - **M1** Answering from memory, Neon was right 60.5% of the time and guessed wrongly instead of abstaining 14.4% of the time, against 11.4% for Carbon, vendor-run (Neon safety report, page 56).
 - **M2** Google notes that Carbon can be slow or time out (Carbon card, page 6). When a deliverable hid a problem, it disclosed it 92% of the time, but only 68% for flawed methods (Carbon safety report, page 70).
-- **M4** Helium had a higher closed-book hallucination rate than Neon and Hydrogen and the lowest level of sycophancy (Helium safety report, page 4).
+- **M3** Helium had a higher closed-book hallucination rate than Neon and Hydrogen and the lowest level of sycophancy (Helium safety report, page 4).

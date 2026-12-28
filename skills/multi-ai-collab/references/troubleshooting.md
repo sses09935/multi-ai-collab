@@ -30,6 +30,8 @@ Follow what the message says, and the `next` field that `check` and `status` pri
 | --- | --- |
 | `check` shows `"found": false` | The tool is not installed, not on `PATH` or hidden by a sandbox. Run `check` outside the sandbox first. If the tool is somewhere else, add its path to `find` in `scripts/peers.json` |
 | `check` shows `"signed_in": null` | It could not tell. If the user agrees, send a short question to find out. Antigravity CLI 1.5.27 and older, such as the copy inside some versions of the Gemini app, have no `agy login`, so install the current version with the command above |
+| A warning that nobody has checked this version | The tool was updated after this skill was tested. Run `selftest --to` that peer once. If it passes, the version is noted in `peers.json`. Only the first two numbers of a version count, so small updates do not bring this message back |
+| `selftest` says `TOOLS ARE ON` | That peer can still use files on this computer. Send it nothing, use the other peers, and look for a newer version of this skill |
 | `failed`, and it says not signed in, not logged in or 401 | The sign-in expired. Ask the user to run the command at the end of the message |
 | `failed`, with a message about a limit, quota or 429 | That vendor's plan is used up for now. Tell the user, with the reset time if the message gives one. Go on with the other peers or wait. Ask before anything that costs extra. `agy usage` shows what is left on Antigravity without using any |
 | `failed`, with a message about the model or effort | It was renamed, is not supported or is not in the user's plan. See [Updating this file](models.md#updating-this-file) and change `peers.json`. OpenAI is still rolling out GPT-6.3 Astra, so a plan without it can use `gpt-6.2-sol` |
@@ -54,7 +56,7 @@ Keep the records unless the user wants them gone too. Leave the command line too
 
 Answers are in `.collab/ask-…` and review rounds in `.collab/reviews/`, in the current folder. They contain parts of the work. Each of these folders gets a `.gitignore`, so they stay out of commits. If the folder you work in syncs to a cloud drive, the records go there too. They can be deleted at any time. Show the user the list first.
 
-The Antigravity CLI also keeps its own copy of every question and answer on the user's computer, about half a megabyte each, and has no setting to stop it. Claude Code and Codex are told not to.
+The Antigravity CLI also keeps its own copy of every question and answer on the user's computer, about 0.5 MB each, and has no setting to stop it. Claude Code and Codex are told not to.
 
 ```sh
 agy conversations list

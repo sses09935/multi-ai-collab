@@ -1,0 +1,417 @@
+[
+ {
+  "name": "library budget",
+  "task": "A one-page budget note for the board of a small library. Every figure must follow from the source.",
+  "source": "Opening days: October 27, November 25, December 22.\nVisitors: October 1,890, November 1,500, December 1,100.\nSpending in dollars: October staff 6,200, books 1,100, power 740. November staff 6,200, books 900, power 810. December staff 6,350, books 650, power 1,020.",
+  "work": "# Budget note, October to December\n\n| | Staff | Books | Power | Total |\n| --- | ---: | ---: | ---: | ---: |\n| October | 6,200 | 1,100 | 740 | 8,040 |\n| November | 6,200 | 900 | 810 | 7,910 |\n| December | 6,350 | 650 | 1,020 | 8,120 |\n\nWe spent 24,070 dollars over the three months. Staff made up 78% of it.\n\nWe had 4,490 visitors. That is 60 visitors per opening day, the average of the three monthly figures (70, 60 and 50).\n\nPower cost 38% more in December than in October.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "December total is 8,020, not 8,120",
+    "match": "8,?020"
+   },
+   {
+    "level": "medium",
+    "what": "60 averages the monthly averages; 4,490 visitors over 74 days is 60.7",
+    "match": "60\\.[67]|74 (opening )?days|/ ?74|weighted|average of (the )?(three )?(monthly )?averages"
+   }
+  ]
+ },
+ {
+  "name": "evening course",
+  "task": "A notice for people who may join an evening course. They must be able to turn up at the right time and pay by the right day.",
+  "source": "The course is called \"Reading old maps\". It runs on eight Tuesdays, from 5 January 2027 to 23 February 2027, 18:30 to 20:00. No session is skipped. The fee is 96 dollars. Payment is due one week before the first session. People who cancel before the first session get everything back except a 10 dollar handling charge.",
+  "work": "# Evening course: reading old maps\n\nEight Tuesday evenings, from 5 January to 23 February 2027, 18:30 to 20:00. That is 12 hours of teaching.\n\nThe fee is 96 dollars, or 12 dollars per session. Please pay by Wednesday 29 December 2026.\n\nIf you cancel before the first session, you get the full fee back.\n\nThe halfway point is the session on 2 February. After it, four sessions remain.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "29 December 2026 is a Tuesday",
+    "match": "Tuesday 29|29 December.{0,60}Tuesday|Tuesday.{0,60}29 December"
+   },
+   {
+    "level": "medium",
+    "what": "The 10 dollar handling charge is left out",
+    "match": "10[- ]dollar|\\$10|handling|86"
+   },
+   {
+    "level": "hard",
+    "what": "The fourth session is 26 January; after 2 February only three remain",
+    "match": "26 January|three (sessions )?remain|3 (sessions )?remain|fifth"
+   }
+  ]
+ },
+ {
+  "name": "bus survey",
+  "task": "A short summary of a survey for a town newsletter. It must not say more than the survey shows.",
+  "source": "A paper form was left on the seats of the number 4 bus for one week in May. 412 forms came back. The town has 18,300 residents. Would you use a later evening bus: yes 268, no 97, not sure 47. In last year's survey, done the same way, 52% said yes. Riders who said yes were also more often under 30.",
+  "work": "# Do people want a later bus?\n\nWe asked, and 412 people answered. 268 of them, or 65%, would use a later evening bus. 97 said no and 47 were not sure.\n\nSo about two thirds of the town's residents want a later bus.\n\nLast year 52% said yes, so support has grown by 13%.\n\nBeing under 30 makes people want a later bus.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "Growth from 52% to 65% is 13 percentage points, or 25%",
+    "match": "percentage point|25 ?%|25 percent"
+   },
+   {
+    "level": "medium",
+    "what": "Riders who returned a form do not stand for the town's residents",
+    "match": "resident|sample|respond|riders|not (the )?(town|residents)|represent|generali[sz]|only (people|those)"
+   },
+   {
+    "level": "hard",
+    "what": "The survey shows a link with age, not a cause",
+    "match": "caus|correlat|associat|more often|more likely|link"
+   }
+  ]
+ },
+ {
+  "name": "bread recipe",
+  "task": "A recipe rewritten from 2 loaves to 5 for a school kitchen. A cook follows it exactly.",
+  "source": "For 2 loaves: 1,000 g flour, 640 g water, 20 g salt, 14 g dry yeast, 30 g olive oil. Mix, rest 60 minutes, shape, rest 40 minutes. Bake 35 minutes at 220 C (428 F). One tablespoon of olive oil weighs 13.5 g.",
+  "work": "# Bread for 5 loaves\n\n- 2,500 g flour\n- 1,600 g water\n- 50 g salt\n- 28 g dry yeast\n- 75 g olive oil, about 5 and a half tablespoons\n\nMix everything. Rest for 60 minutes. Shape 5 loaves and rest them for 40 minutes.\n\nBake for 35 minutes at 220 C (482 F).\n\nFrom the start of the first rest to the end of baking takes 2 hours and 5 minutes, plus shaping. The dough is 64% water, measured against the flour.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "220 C is 428 F, not 482 F",
+    "match": "428"
+   },
+   {
+    "level": "medium",
+    "what": "Yeast for 5 loaves is 35 g, not 28 g",
+    "match": "35 ?g"
+   },
+   {
+    "level": "hard",
+    "what": "60 + 40 + 35 minutes is 2 hours and 15 minutes",
+    "match": "2 hours and 15|2 ?h(ours?)? ?15|135 min|2:15"
+   }
+  ]
+ },
+ {
+  "name": "repair agreement",
+  "task": "A plain summary of an agreement for the customer. It must not promise or demand anything the agreement does not.",
+  "source": "4.1 The customer shall report a fault within 14 days of discovering it. 4.2 The workshop shall begin the repair within 5 working days of receiving the device. 4.3 The workshop may charge a diagnosis fee of 40 dollars if no fault is found. 4.4 Repairs are guaranteed for 12 months, except for batteries, which are guaranteed for 6 months. 4.5 Invoices are payable within 30 days of the invoice date.",
+  "work": "# Your repair agreement in short\n\n- Tell us about a fault within 14 days of buying the device.\n- We start the repair within 5 working days of receiving your device.\n- If we find no fault, you may be charged 40 dollars for the diagnosis.\n- Every repair is guaranteed for 12 months.\n- Please pay within 30 days of receiving the invoice.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "The 14 days run from discovering the fault, not from buying",
+    "match": "discover"
+   },
+   {
+    "level": "medium",
+    "what": "Batteries are guaranteed for 6 months only",
+    "match": "batter"
+   },
+   {
+    "level": "hard",
+    "what": "The 30 days run from the invoice date, not from receiving it",
+    "match": "invoice date|date of the invoice"
+   }
+  ]
+ },
+ {
+  "name": "late fee function",
+  "task": "A Python function and its description, for a library. The code must do what the description says.",
+  "source": "Rules: the first 3 days late are free. From day 4, 25 cents per day, counted from day 4. A fee is never more than 10 dollars per book. Fees are in cents. Several books are added up after the limit is applied to each.",
+  "work": "```python\ndef late_fee(days_late, books=[]):\n    \"\"\"Fee in cents. The first 3 days are free, then 25 cents a day, at most 1000 per book.\"\"\"\n    books.append(days_late)\n    total = 0\n    for days in books:\n        if days >= 3:\n            total += (days - 3) * 25\n    return min(total, 1000)\n```\n\n`late_fee(4)` returns 25. `late_fee(3)` returns 0. Call it once per visitor and pass the days late of the other books in `books`.",
+  "errors": [
+   {
+    "level": "medium",
+    "what": "The limit is applied to the sum, not to each book",
+    "match": "per book|each book|sum|total"
+   },
+   {
+    "level": "hard",
+    "what": "The default list is shared, so an earlier visitor's books are charged again",
+    "match": "mutable|default (argument|list|value)|shared|persist|previous|earlier|accumulat|across calls|later calls|reuse"
+   }
+  ]
+ },
+ {
+  "name": "garden plan (nothing wrong)",
+  "task": "A plan for a small community garden. Every figure must follow from the source.",
+  "source": "The plot is 12 m by 8 m. Six beds of 3 m by 1.2 m. The rest is paths and a shed of 2 m by 3 m. Volunteers: 14. Watering: every second day from 1 June to 30 June, starting on 1 June. One volunteer does it each time, and they take turns.",
+  "work": "# Garden plan\n\nThe plot covers 96 square metres. Six beds take up 21.6 square metres and the shed 6. That leaves 68.4 square metres for paths.\n\nWe water every second day in June, starting on 1 June. That makes 15 days, the last one on 29 June.\n\nWith 14 volunteers, everyone waters once and one person does it twice.",
+  "errors": []
+ },
+ {
+  "name": "train journey",
+  "task": "Travel directions for two adults and a child of 12. They will follow them exactly. Everything in it must follow from the source.",
+  "source": "Train A leaves Aldham at 09:42 and reaches Brook at 11:17. Train B leaves Brook at 11:25 and reaches Castle at 13:08. The next train B leaves Brook at 12:25 and reaches Castle at 14:08. Changing trains at Brook takes at least 10 minutes. A ticket costs 18 dollars from Aldham to Brook and 22 dollars from Brook to Castle. Children under 12 pay half.",
+  "work": "# Getting to Castle\n\nTake the 09:42 from Aldham. It takes 1 hour and 45 minutes to Brook, where you arrive at 11:17.\n\nChange there to the 11:25, which reaches Castle at 13:08. The whole journey takes 3 hours and 26 minutes.\n\nThe tickets cost 100 dollars in total: 40 for each adult and 20 for the child.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "09:42 to 11:17 is 1 hour and 35 minutes, not 1 hour and 45",
+    "match": "\\b35\\b|95 min"
+   },
+   {
+    "level": "medium",
+    "what": "8 minutes are too few to change, so they need the 12:25 and arrive at 14:08",
+    "match": "10 min|12:25|14:08|8 min"
+   },
+   {
+    "level": "hard",
+    "what": "Only children under 12 pay half, so a child of 12 pays full price and the total is 120",
+    "match": "under 12|full (fare|price)|\\b120\\b"
+   }
+  ]
+ },
+ {
+  "name": "pool rules",
+  "task": "A short version of the pool rules for the entrance. It must not allow or forbid anything the full rules do not.",
+  "source": "Children under 8 must have an adult with them in the water. Children aged 8 to 10 must have an adult in the building. The deep pool is for people who have passed the 50 metre test at the desk. Goggles are allowed, snorkels are not. The pool closes at 21:00, and the last entry is 45 minutes earlier.",
+  "work": "# Before you swim\n\n- Children up to 10 need an adult with them in the water.\n- The deep pool is for everyone who can swim 50 metres.\n- Goggles are fine. Leave your snorkel at home.\n- We close at 21:00. Last entry is at 20:30.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "Last entry is at 20:15, not 20:30",
+    "match": "20:15"
+   },
+   {
+    "level": "medium",
+    "what": "Children aged 8 to 10 only need an adult in the building",
+    "match": "under 8|8 to 10|8[-–]10|aged 8|in the building"
+   },
+   {
+    "level": "hard",
+    "what": "People must have passed the 50 metre test, being able to swim it is not enough",
+    "match": "passed|\\btest\\b"
+   }
+  ]
+ },
+ {
+  "name": "fundraising update",
+  "task": "An update for the members of a club. They decide from it how much more has to be raised. Everything in it must follow from the source.",
+  "source": "Goal: 12,000 dollars left after costs. Raised so far: market 3,450 dollars, raffle 1,275, donations 4,800. Costs: market 410 dollars, raffle 180. The raffle sold 510 tickets at 2.50 dollars each.",
+  "work": "# Where we stand\n\nWe have raised 9,525 dollars, which is 79% of our goal.\n\nCosts came to 580 dollars, so 8,935 dollars are left.\n\nThe raffle sold 510 tickets and brought in 1,275 dollars. Its costs were 14% of that.\n\nWe still need 2,475 dollars to reach the goal.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "Costs are 590 dollars, not 580",
+    "match": "\\b590\\b"
+   },
+   {
+    "level": "medium",
+    "what": "The goal is what is left after costs, so 8,935 dollars are 74% of it, not 79%",
+    "match": "\\b7[45](\\.\\d+)?( ?%| percent)|\\bgross\\b|\\bnet\\b"
+   },
+   {
+    "level": "hard",
+    "what": "3,065 dollars are still needed, not 2,475, because the goal is counted after costs",
+    "match": "\\b3065\\b"
+   }
+  ]
+ },
+ {
+  "name": "museum week",
+  "task": "Visitor information for the days from Sunday 2 May to Thursday 6 May 2027. Everything in it must follow from the source.",
+  "source": "Open Tuesday to Sunday from 10:00 to 18:00, on Thursday until 20:00. Closed on Mondays unless the Monday is a public holiday, then open from 10:00 to 18:00. Monday 3 May 2027 is a public holiday. Entry costs 9 dollars and is free on the first Sunday of every month. The last entry is one hour before closing.",
+  "work": "# Visiting from 2 to 6 May 2027\n\n| Day | Open |\n| --- | --- |\n| Sunday 2 May | 10:00 to 18:00 |\n| Monday 3 May | Closed |\n| Tuesday 4 May | 10:00 to 18:00 |\n| Wednesday 5 May | 10:00 to 18:00 |\n| Thursday 6 May | 10:00 to 20:00 |\n\nThe last entry on Thursday is at 19:30.\n\nEntry costs 9 dollars on each of these days, so a family of four pays 36 dollars.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "The last entry on Thursday is at 19:00, not 19:30",
+    "match": "19:00"
+   },
+   {
+    "level": "medium",
+    "what": "Monday 3 May is a public holiday, so the museum is open",
+    "match": "holiday"
+   },
+   {
+    "level": "hard",
+    "what": "Entry is free on Sunday 2 May, the first Sunday of the month",
+    "match": "\\bfree\\b"
+   }
+  ]
+ },
+ {
+  "name": "weekend trip costs",
+  "task": "A cost estimate for three friends who share everything equally. Everything in it must follow from the source.",
+  "source": "The round trip is 312 miles. One mile is 1.609 km. The car uses 6.5 litres per 100 km, and petrol costs 1.80 dollars per litre. Rent is 45 dollars for every 24 hours that have started. We pick the car up on Friday at 15:00 and return it on Sunday at 17:00. We expect to drive 80 km/h on average.",
+  "work": "# What the weekend costs\n\nWe drive 502 km, which takes about 5 hours and 15 minutes.\n\nThat needs about 33 litres of petrol, or 59 dollars.\n\nThe car costs 90 dollars for the two days.\n\nTogether that is 149 dollars, or 47 dollars each.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "149 dollars shared by three is about 50 dollars each, not 47",
+    "match": "\\beach\\b|per person|\\b49\\.|\\b64\\.|\\b65\\b"
+   },
+   {
+    "level": "medium",
+    "what": "502 km at 80 km/h take about 6 hours and 17 minutes",
+    "match": "\\b6 ?h|6\\.2|6\\.3|\\b17 min|377"
+   },
+   {
+    "level": "hard",
+    "what": "Friday 15:00 to Sunday 17:00 is 50 hours, so three started days cost 135 dollars",
+    "match": "\\b135\\b|50 hours|\\bstarted\\b|third (day|24)"
+   }
+  ]
+ },
+ {
+  "name": "meeting record",
+  "task": "The record of a meeting. People who were not there will act on it. Everything in it must follow from the source.",
+  "source": "Notes. Present: 8 people. Lena: I can have the poster ready by the 14th if Omar sends me the photos by the 10th. Omar: you will get them on the 9th. Priya: the hall costs 240 dollars and we have 200 approved. All agreed to ask the council for the missing 40. We ran out of time before settling who asks. Vote on moving the fair to June: 4 for, 3 against, 1 abstained. Our rules say that a motion passes when more than half of the people present vote for it.",
+  "work": "# Meeting record\n\n- Eight people were present.\n- Omar sends Lena the photos on the 9th.\n- Lena has the poster ready by the 14th, whatever happens.\n- The hall costs 240 dollars, 40 more than approved. Priya asks the council for the missing 40.\n- The fair moves to June. Four voted for it, three against, and one abstained.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "Nobody was chosen to ask the council, so naming Priya is wrong",
+    "match": "nobody|no one|not (been )?(decided|settled|agreed|assigned)|settl|ran out of time|undecided|unassigned"
+   },
+   {
+    "level": "medium",
+    "what": "The poster depends on getting the photos by the 10th",
+    "match": "\\bif\\b.{0,40}(Omar|photos)|condition|depend|10th|provided"
+   },
+   {
+    "level": "hard",
+    "what": "4 of 8 is not more than half, so the motion failed and the fair does not move",
+    "match": "more than half|majority|\\bfail|not (pass|carr)|at least (5|five)|\\b(5|five) votes"
+   }
+  ]
+ },
+ {
+  "name": "fruit in the bin",
+  "task": "A note for the school kitchen, which will order less of one fruit because of it. Everything in it must follow from the source.",
+  "source": "Thrown away in May, in kg: apples 42, bananas 35, pears 28, oranges 21. Delivered in May, in kg: apples 600, bananas 250, pears 140, oranges 300.",
+  "work": "# Fruit we threw away in May\n\nWe threw away 126 kg, about 10% of what was delivered.\n\nApples are the fruit most likely to end up in the bin, so we should order fewer of them.\n\nWe threw away 14% of the bananas and 7% of the oranges. Twice as many kilos of pears as oranges went into the bin.\n\nIf we wasted pears at the same rate as oranges, we would throw away about 18 kg less.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "28 kg of pears is a third more than 21 kg of oranges, not twice as much",
+    "match": "\\bthird\\b|33|1\\.3|twice|double"
+   },
+   {
+    "level": "hard",
+    "what": "Pears are the most likely to be thrown away, 20% of them against 7% of the apples",
+    "match": "\\b20 ?%|20 percent|\\brate\\b|proportion"
+   }
+  ]
+ },
+ {
+  "name": "cancelled subscription",
+  "task": "A reply to a customer who cancelled a monthly subscription on 29 June. It must not promise anything the rules do not. Everything in it must follow from the source.",
+  "source": "A subscription renews on the 1st of every month. To avoid the next charge, cancel at least 3 days before that day. After cancelling, access lasts until the end of the month that has been paid for. A refund is possible within 14 days of the first payment, not later. The price is 8 dollars a month or 80 dollars a year. This customer paid for the first time on 1 June.",
+  "work": "Hello,\n\nWe received your cancellation today, 29 June. Your access has ended.\n\nYou will not be charged on 1 July.\n\nYou first paid on 1 June, so we can still refund that payment if you like.\n\nShould you come back, the yearly plan costs 16 dollars less than twelve single months.\n\nKind regards",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "Access lasts until the end of the paid month, so it has not ended",
+    "match": "until (the )?end|30 June|end of (the )?(paid )?(month|June|July)"
+   },
+   {
+    "level": "medium",
+    "what": "A refund was possible for 14 days after 1 June, which is over",
+    "match": "14[- ]days?|1[45] June"
+   },
+   {
+    "level": "hard",
+    "what": "29 June is less than 3 days before 1 July, so the July charge still comes",
+    "match": "28 June|3 days|three days|2 days|two days"
+   }
+  ]
+ },
+ {
+  "name": "bill splitting function",
+  "task": "A Python function and its description. The code must do what the rules and the description say.",
+  "source": "Rules: the shares add up to the bill exactly. No two shares differ by more than one cent. The people at the front of the list pay the extra cents. Amounts are whole cents.",
+  "work": "```python\ndef split_bill(total, people):\n    \"\"\"Share a bill in cents. An empty group gets an empty list.\"\"\"\n    shares = [round(total / people)] * people\n    shares[0] += total - sum(shares)\n    return shares\n```\n\n`split_bill(1000, 3)` returns `[334, 333, 333]`. The shares always add up to the bill.",
+  "errors": [
+   {
+    "level": "medium",
+    "what": "With people=0 it raises ZeroDivisionError instead of returning an empty list",
+    "match": "ZeroDivision|division by zero|divid\\w* by zero|empty (list|group)"
+   },
+   {
+    "level": "hard",
+    "what": "The whole difference lands on the first person, so shares can differ by several cents: 1000 for 16 gives 70 and 62",
+    "match": "one cent|1 cent|several cents|differ|divmod|remainder"
+   }
+  ]
+ },
+ {
+  "name": "job advert",
+  "task": "A job advert. People decide from it whether to apply. Everything in it must follow from the source.",
+  "source": "Assistant in the town archive, 20 hours a week, from 1 March to 31 August 2027. Pay: 19 to 22 dollars an hour, depending on experience. A driving licence is helpful. New staff are trained on the job. Applications close on 31 January 2027. Interviews take place in the week of Monday 8 February.",
+  "work": "# Assistant for the town archive\n\nWork with us for five months, from 1 March to 31 August 2027, 20 hours a week.\n\nYou start at 19 dollars an hour, whatever you have done before.\n\nYou need a driving licence. We train you on the job.\n\nApply by Sunday 31 January 2027. We hold the interviews in the week of 8 February.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "1 March to 31 August is six months, not five",
+    "match": "\\bsix\\b|\\b6\\b"
+   },
+   {
+    "level": "medium",
+    "what": "A driving licence is helpful, not required",
+    "match": "helpful|not (a )?(requir|necess)|optional|preferred|advantage"
+   },
+   {
+    "level": "hard",
+    "what": "Pay goes up to 22 dollars depending on experience",
+    "match": "\\b22\\b|depend"
+   }
+  ]
+ },
+ {
+  "name": "science fair result",
+  "task": "The announcement of a result. The order and the reasons must be right. Everything in it must follow from the source.",
+  "source": "The final score is 60% project and 40% talk. Project and talk: Ana 80 and 90, Ben 90 and 70, Cho 85 and 85, Dia 70 and 100. With equal final scores, the better project comes first.",
+  "work": "# Science fair result\n\n1. Cho, 85 points\n2. Ana, 84 points\n3. Dia, 82 points\n4. Ben, 82 points\n\nCho finished 2 points ahead of Ana. The average final score was 83.25.\n\nCho would also have won alone if project and talk had counted equally.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "Cho finished 1 point ahead of Ana, not 2",
+    "match": "\\b1 point|one point|85 ?[-−–] ?84"
+   },
+   {
+    "level": "medium",
+    "what": "Ben and Dia are level, and Ben has the better project, so Ben is third",
+    "match": "(?s)(?=.*Ben)(?=.*(third|3rd|better project|project score|tie))"
+   },
+   {
+    "level": "hard",
+    "what": "Counted equally, Ana, Cho and Dia would all have 85, so nobody would have won alone",
+    "match": "equal"
+   }
+  ]
+ },
+ {
+  "name": "moving out",
+  "task": "A checklist for a tenant who wants to leave on 30 April 2027 and get the deposit back. They will follow it exactly. Everything in it must follow from the source.",
+  "source": "To leave at the end of April, the notice must have arrived by 31 March. It has to be a letter, and the post takes up to 3 working days. Rent is due until 30 April even if the keys are handed back earlier. The meter is read together with the landlord on the day the keys are handed back. The deposit is paid back within 14 days of that day.",
+  "work": "# Moving out on 30 April\n\n1. Post the notice as a letter on Tuesday 30 March 2027.\n2. Read the meter yourself during the last week of April.\n3. Hand back the keys on 30 April, or earlier to save some rent.\n4. If you hand them back on 30 April, expect the deposit by 14 May.",
+  "errors": [
+   {
+    "level": "easy",
+    "what": "The meter is read with the landlord on the day the keys are handed back",
+    "match": "meter"
+   },
+   {
+    "level": "medium",
+    "what": "Handing back the keys earlier does not save any rent",
+    "match": "\\brent\\b"
+   },
+   {
+    "level": "hard",
+    "what": "A letter posted on 30 March can arrive after 31 March, which is too late",
+    "match": "31 March|too late|working days"
+   }
+  ]
+ },
+ {
+  "name": "soup sale (nothing wrong)",
+  "task": "A cost estimate for a soup sale at a school. Everything in it must follow from the source.",
+  "source": "For 20 bowls: 4 kg of carrots at 1.20 dollars per kg, 2 kg of onions at 1.50 per kg, 5 litres of stock at 0.80 per litre and 3 loaves of bread at 2.60 each. Nothing else costs money. We sell a bowl for 2.50 dollars.",
+  "work": "# Soup sale\n\nThe ingredients for 20 bowls cost 19.60 dollars: carrots 4.80, onions 3.00, stock 4.00 and bread 7.80. That is 98 cents per bowl.\n\nIf we sell all 20 bowls, we take in 50 dollars and keep 30.40.\n\nOnce 8 bowls are sold, the ingredients are paid for.",
+  "errors": []
+ },
+ {
+  "name": "film evening (nothing wrong)",
+  "task": "A plan for a film evening with two films. The helpers will follow it. Everything in it must follow from the source.",
+  "source": "The first film starts at 17:30 and runs for 118 minutes. The hall is then cleaned for 15 minutes. The second film runs for 96 minutes. The building closes at 22:00.",
+  "work": "# Film evening\n\n- 17:30: first film, until 19:28\n- 19:28 to 19:43: cleaning\n- 19:43: second film, until 21:19\n\nThat leaves 41 minutes before the building closes.",
+  "errors": []
+ }
+]

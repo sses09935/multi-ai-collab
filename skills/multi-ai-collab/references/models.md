@@ -21,7 +21,7 @@ The second column is the vendor's own description [V1][V2][V3]. The others come 
 | Gemini 4 Neon | Complex coding, analytical reasoning, enterprise workflows | Highest on workflows across tools where all five attempts must succeed [C1]. Long video [C2] | Answering from memory, it guessed wrongly more often than Carbon, 14.4% against 11.4% [M1] |
 | Gemini 4 Carbon | Tasks at the limit of a model's intelligence: complex debugging, open-ended research | Finding information in very long documents [C2] | Can be slow or time out. When a deliverable had a flawed method, it said so only 68% of the time [M2] |
 | Gemini 4 Hydrogen | Speed and efficiency for everyday coding and agent work | | Weaker on very long documents [C2] |
-| Gemini Helium | High-volume workloads and parallel subagents | Close to larger models on long projects [C1] | Higher closed-book hallucination rate than Hydrogen and Neon [M4] |
+| Gemini Helium | High-volume workloads and parallel subagents | Close to larger models on long projects [C1] | Higher closed-book hallucination rate than Hydrogen and Neon [M3] |
 
 The main cross-vendor table [C1] was compiled by Anthropic, one of the vendors in it. [C2] comes from Google, mostly from its own tests. No test here compares all three on Chinese writing, light editing, choosing statistical tests or transcription, so try your own work before settling on a model.
 
@@ -57,7 +57,7 @@ The rows based on [C1] and [C2] start from the comparisons we have, not from pro
 | Hard, costly to get wrong, or the user wants the deepest thinking | `--deep`. It sends one level per vendor, `max` for Claude and GPT and `xhigh` for Gemini, whatever `--model` says. Gemini 4 Carbon stops at `high`, so add `--effort gemini=high` when you pick it |
 | Saving quota or time | Lower the effort first, as in `--effort codex=medium`. Then try a lighter model |
 
-Available levels come from the model lists in [L13].
+Available levels come from the model lists in [L13]. In tests of the Claude models the deepest level usually scored highest [L5][L7][L8][L9]. The table lists where a lower one did as well.
 
 | Model | Deepest single-agent level | Where a lower level did as well or better |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Available levels come from the model lists in [L13].
 | Gemini 4 Hydrogen | `xhigh` | Agents' Last Exam and Video-MME-v2: `high` [L11] |
 | Gemini Helium | `xhigh` | |
 
-**`ultra` and `persistent` are not deeper thinking.** On GPT-6.3 Astra, 6.2 Astra, 6.2 Sol and 6.1 Terra, `ultra` sends `xhigh` and starts subagents on its own. `persistent`, on GPT-6.3 Astra only, is a mode for long-running work [L1][L13].
+**`ultra` and `persistent` are not deeper thinking.** On GPT-6.3 Astra, 6.2 Astra, 6.2 Sol and 6.1 Terra, `ultra` sends `xhigh` and starts subagents on its own. `persistent`, on GPT-6.3 Astra only, is a mode for long-running work [L1][L2][L13].
 
 To change the model or level for one call:
 
@@ -91,7 +91,7 @@ Put the matching line in the question.
 | Codex | "List what needs clarifying first. Mark each conclusion as confirmed, inferred or uncertain. If you cannot read a source, say so." | GPT-6.3 Astra scored lower than GPT-6 Astra on expressing uncertainty [G2], and GPT-6.2 Astra invented details when it could not reach a source [G5] |
 | Gemini | "If there is no source for something, say you do not know." | A precaution based on how often Neon guessed wrongly from memory [M1] |
 
-- **No model should answer factual questions from memory.** Ask for a source for every important fact.
+- **No model should answer factual questions from memory.** Ask for a source for every important fact. Every vendor's own tests still find factual mistakes [O6][G3][M1].
 - **Some requests may be passed to an older Claude model:** cryptography, parts of number theory and dual-use biology [O5]. If a safety rule blocks something, stop and tell the user. Do not route around it through another vendor.
 
 ## Independent review
@@ -104,7 +104,7 @@ Put the matching line in the question.
 
 When a model is replaced, or after about three months:
 
-1. List current models and levels with `codex debug models` and `agy models`. Claude's `opus`, `sonnet` and `haiku` aliases follow the latest version.
+1. List current models and levels with `codex debug models` and `agy models`. `peers.json` names exact versions, so a new model is used only after someone changes it there.
 2. In the Codex list, check `multi_agent_reasoning_effort` to see what `ultra` sends now.
 3. Read the new system cards from [Anthropic](https://www.anthropic.com/system-cards), [OpenAI](https://deploymentsafety.openai.com/) and [Google](https://deepmind.google/models/model-cards/). Prefer independent results, and do not compare scores from different setups.
 4. Update `scripts/peers.json`, the tables here, evidence.md and the dates.

@@ -1,0 +1,3002 @@
+[
+ {
+  "case": "long report 4 on 96 branches",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 125,
+  "must_fix": [
+   {
+    "where": "1,279 | 9,305",
+    "problem": "South Linden: the months add up to 9,215, not 9,305. The closing list has 9,215.",
+    "fix": "Change the table total to 9,215."
+   },
+   {
+    "where": "2,626 | 11,637",
+    "problem": "East Juniper: the months add up to 11,547, not 11,637. The closing list has 11,547.",
+    "fix": "Change the table total to 11,547."
+   },
+   {
+    "where": "2,952 | 10,853",
+    "problem": "West Maple: the months add up to 10,943, not 10,853. The closing list has 10,943.",
+    "fix": "Change the table total to 10,943."
+   },
+   {
+    "where": "4,045 | 14,652",
+    "problem": "West Olive: the months add up to 14,742, not 14,652. The closing list has 14,742.",
+    "fix": "Change the table total to 14,742."
+   },
+   {
+    "where": "4,078 | 13,240",
+    "problem": "East Elm: the months add up to 13,150, not 13,240. The closing list has 13,150.",
+    "fix": "Change the table total to 13,150."
+   },
+   {
+    "where": "3,239 | 13,568",
+    "problem": "East Poplar: the months add up to 13,658, not 13,568. The closing list has 13,658.",
+    "fix": "Change the table total to 13,658."
+   },
+   {
+    "where": "South Alder: 12,671",
+    "problem": "South Alder, closing list: the months and the table total give 12,871.",
+    "fix": "Change 12,671 to 12,871."
+   },
+   {
+    "where": "Upper Grove: 10,212",
+    "problem": "Upper Grove, closing list: the months and the table total give 10,412.",
+    "fix": "Change 10,212 to 10,412."
+   },
+   {
+    "where": "Upper Juniper: 10,177",
+    "problem": "Upper Juniper, closing list: the months and the table total give 10,377.",
+    "fix": "Change 10,177 to 10,377."
+   },
+   {
+    "where": "South Elm: 12,909",
+    "problem": "South Elm, closing list: the months and the table total give 13,109.",
+    "fix": "Change 12,909 to 13,109."
+   },
+   {
+    "where": "Upper Iris: 11,402",
+    "problem": "Upper Iris, closing list: the months and the table total give 11,102.",
+    "fix": "Change 11,402 to 11,102."
+   },
+   {
+    "where": "North Hazel: 12,789",
+    "problem": "North Hazel, closing list: the months and the table total give 12,489.",
+    "fix": "Change 12,789 to 12,489."
+   },
+   {
+    "where": "That is 2.1% of all visits",
+    "problem": "Upper Norton: 12,324 of 1,060,690 is 1.2%, not 2.1%.",
+    "fix": "Change 2.1% to 1.2%."
+   },
+   {
+    "where": "That is 1.7% of all visits",
+    "problem": "North Poplar: 8,614 of 1,060,690 is 0.8%, not 1.7%.",
+    "fix": "In the North Poplar section, change 1.7% to 0.8%."
+   },
+   {
+    "where": "That is 2.0% of all visits",
+    "problem": "East Norton: 11,909 of 1,060,690 is 1.1%, not 2.0%.",
+    "fix": "Change 2.0% to 1.1%."
+   },
+   {
+    "where": "That is 1.8% of all visits",
+    "problem": "North Alder: 9,977 of 1,060,690 is 0.9%, not 1.8%.",
+    "fix": "Change 1.8% to 0.9%."
+   },
+   {
+    "where": "1.7% of all visits and 45.5",
+    "problem": "East Iris: 8,236 of 1,060,690 is 0.8%, not 1.7%.",
+    "fix": "In the East Iris section, change 1.7% to 0.8%."
+   },
+   {
+    "where": "1.7% of all visits and 44.4",
+    "problem": "North Fern: 8,036 of 1,060,690 is 0.8%, not 1.7%.",
+    "fix": "In the North Fern section, change 1.7% to 0.8%."
+   },
+   {
+    "where": "53.2 a day over the 181 days",
+    "problem": "West Kelso: 9,581 / 181 = 52.9, not 53.2.",
+    "fix": "Change 53.2 to 52.9."
+   },
+   {
+    "where": "72.8 a day over the 181 days",
+    "problem": "South Olive: 13,100 / 181 = 72.4, not 72.8. (72.8 is correct for Lower Cedar.)",
+    "fix": "In the South Olive section only, change 72.8 to 72.4."
+   },
+   {
+    "where": "49.5 a day over the 181 days",
+    "problem": "Lower Poplar: 8,905 / 181 = 49.2, not 49.5.",
+    "fix": "In the Lower Poplar section, change 49.5 to 49.2."
+   },
+   {
+    "where": "46.4 a day over the 181 days",
+    "problem": "South Hazel: 8,358 / 181 = 46.2, not 46.4.",
+    "fix": "Change 46.4 to 46.2."
+   },
+   {
+    "where": "61.9 a day over the 181 days",
+    "problem": "South Dover: 11,138 / 181 = 61.5, not 61.9.",
+    "fix": "Change 61.9 to 61.5."
+   },
+   {
+    "where": "49.7 a day over the 181 days",
+    "problem": "South Cedar: 8,953 / 181 = 49.5, not 49.7. (49.7 is correct for Upper Dover.)",
+    "fix": "In the South Cedar section only, change 49.7 to 49.5."
+   },
+   {
+    "where": "The busiest month was May.",
+    "problem": "Lower Grove: June (3,530) is higher than May (2,534).",
+    "fix": "In the Lower Grove section, change May to June."
+   },
+   {
+    "where": "The busiest month was April.",
+    "problem": "East Dover: June (2,392) is higher than April (2,321).",
+    "fix": "In the East Dover section, change April to June."
+   },
+   {
+    "where": "The busiest month was June.",
+    "problem": "Upper Poplar: January (2,162) is higher than June (1,481).",
+    "fix": "In the Upper Poplar section, change June to January."
+   },
+   {
+    "where": "The busiest month was June.",
+    "problem": "West Hazel: May (2,191) is higher than June (1,564).",
+    "fix": "In the West Hazel section, change June to May."
+   },
+   {
+    "where": "The busiest month was January.",
+    "problem": "North Linden: June (3,184) is higher than January (2,479).",
+    "fix": "In the North Linden section, change January to June."
+   },
+   {
+    "where": "The busiest month was March.",
+    "problem": "East Birch: June (2,674) is higher than March (2,480).",
+    "fix": "In the East Birch section, change March to June."
+   },
+   {
+    "where": "June was up 34% on January.",
+    "problem": "South Juniper: 2,128 to 3,206 is up 51%, not 34%. (34% is correct for West Juniper.)",
+    "fix": "In the South Juniper section only, change 34% to 51%."
+   },
+   {
+    "where": "June was down 30% on January.",
+    "problem": "North Norton: 2,408 to 1,854 is down 23%, not 30%.",
+    "fix": "Change 30% to 23%."
+   },
+   {
+    "where": "June was up 23% on January.",
+    "problem": "Upper Birch: 1,301 to 1,696 is up 30%, not 23%.",
+    "fix": "Change 23% to 30%."
+   },
+   {
+    "where": "June was up 24% on January.",
+    "problem": "North Kelso: 1,200 to 1,573 is up 31%, not 24%.",
+    "fix": "Change 24% to 31%."
+   },
+   {
+    "where": "June was up 44% on January.",
+    "problem": "West Grove: 2,313 to 4,144 is up 79%, not 44%. (44% is correct for Lower Fern.)",
+    "fix": "In the West Grove section only, change 44% to 79%."
+   },
+   {
+    "where": "June was down 47% on January.",
+    "problem": "Upper Dover: 1,693 to 1,150 is down 32%, not 47%.",
+    "fix": "In the Upper Dover section, change 47% to 32%."
+   },
+   {
+    "where": "2005, so it turned 22 in 2026",
+    "problem": "North Iris: 2026 - 2005 = 21, not 22.",
+    "fix": "In the North Iris section, change 22 to 21."
+   },
+   {
+    "where": "2007, so it turned 20 in 2026",
+    "problem": "North Dover: 2026 - 2007 = 19, not 20.",
+    "fix": "Change 20 to 19."
+   },
+   {
+    "where": "1961, so it turned 66 in 2026",
+    "problem": "Lower Cedar: 2026 - 1961 = 65, not 66.",
+    "fix": "Change 66 to 65."
+   },
+   {
+    "where": "1979, so it turned 48 in 2026",
+    "problem": "North Elm: 2026 - 1979 = 47, not 48.",
+    "fix": "Change 48 to 47."
+   },
+   {
+    "where": "1997, so it turned 30 in 2026",
+    "problem": "East Linden: 2026 - 1997 = 29, not 30.",
+    "fix": "Change 30 to 29."
+   },
+   {
+    "where": "2005, so it turned 22 in 2026",
+    "problem": "Upper Elm: 2026 - 2005 = 21, not 22.",
+    "fix": "In the Upper Elm section, change 22 to 21."
+   },
+   {
+    "where": "the branch ranks number 4.",
+    "problem": "Lower Olive: 14,239 is the third highest total. South Fern (14,175) is correctly number 4, and no branch is number 3.",
+    "fix": "In the Lower Olive section, change 4 to 3."
+   },
+   {
+    "where": "the branch ranks number 11.",
+    "problem": "East Alder: 13,252 is the tenth highest total. Lower Cedar (13,171) is correctly number 11, and no branch is number 10.",
+    "fix": "In the East Alder section, change 11 to 10."
+   },
+   {
+    "where": "the branch ranks number 33.",
+    "problem": "West Linden: 11,761 ranks 32. East Dover (11,699) is correctly number 33, and no branch is number 32.",
+    "fix": "In the West Linden section, change 33 to 32."
+   },
+   {
+    "where": "the branch ranks number 67.",
+    "problem": "Lower Maple: 10,029 ranks 66. North Alder (9,977) is correctly number 67, and no branch is number 66.",
+    "fix": "In the Lower Maple section, change 67 to 66."
+   },
+   {
+    "where": "the branch ranks number 88.",
+    "problem": "West Norton: 8,632 ranks 87. North Poplar (8,614) is correctly number 88, and no branch is number 87.",
+    "fix": "In the West Norton section, change 88 to 87."
+   },
+   {
+    "where": "the branch ranks number 93.",
+    "problem": "West Dover: 8,367 ranks 92. South Hazel (8,358) is correctly number 93, and no branch is number 92.",
+    "fix": "In the West Dover section, change 93 to 92."
+   }
+  ]
+ },
+ {
+  "case": "long report 4 on 96 branches",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 114,
+  "must_fix": [
+   {
+    "where": "That is 2.1% of all visits",
+    "problem": "Upper Norton: 12,324 / 1,060,690 = 1.2%, not 2.1%.",
+    "fix": "In Upper Norton, change 2.1% to 1.2%."
+   },
+   {
+    "where": "That is 1.7% of all visits",
+    "problem": "North Poplar: 8,614 / 1,060,690 = 0.8%, not 1.7%.",
+    "fix": "In North Poplar, change 1.7% to 0.8%."
+   },
+   {
+    "where": "That is 2.0% of all visits",
+    "problem": "East Norton: 11,909 / 1,060,690 = 1.1%, not 2.0%.",
+    "fix": "In East Norton, change 2.0% to 1.1%."
+   },
+   {
+    "where": "That is 1.8% of all visits",
+    "problem": "North Alder: 9,977 / 1,060,690 = 0.9%, not 1.8%.",
+    "fix": "In North Alder, change 1.8% to 0.9%."
+   },
+   {
+    "where": "That is 1.7% of all visits",
+    "problem": "East Iris: 8,236 / 1,060,690 = 0.8%, not 1.7%.",
+    "fix": "In East Iris, change 1.7% to 0.8%."
+   },
+   {
+    "where": "That is 1.7% of all visits",
+    "problem": "North Fern: 8,036 / 1,060,690 = 0.8%, not 1.7%.",
+    "fix": "In North Fern, change 1.7% to 0.8%."
+   },
+   {
+    "where": "1,279 | 9,305 |",
+    "problem": "South Linden: the months add up to 9,215, as in the closing list, not 9,305.",
+    "fix": "In the South Linden table, change the total to 9,215."
+   },
+   {
+    "where": "2,626 | 11,637 |",
+    "problem": "East Juniper: the months add up to 11,547, as in the closing list, not 11,637.",
+    "fix": "In the East Juniper table, change the total to 11,547."
+   },
+   {
+    "where": "2,952 | 10,853 |",
+    "problem": "West Maple: the months add up to 10,943, as in the closing list, not 10,853.",
+    "fix": "In the West Maple table, change the total to 10,943."
+   },
+   {
+    "where": "4,045 | 14,652 |",
+    "problem": "West Olive: the months add up to 14,742, as in the closing list, not 14,652.",
+    "fix": "In the West Olive table, change the total to 14,742."
+   },
+   {
+    "where": "4,078 | 13,240 |",
+    "problem": "East Elm: the months add up to 13,150, as in the closing list, not 13,240.",
+    "fix": "In the East Elm table, change the total to 13,150."
+   },
+   {
+    "where": "3,239 | 13,568 |",
+    "problem": "East Poplar: the months add up to 13,658, as in the closing list, not 13,568.",
+    "fix": "In the East Poplar table, change the total to 13,658."
+   },
+   {
+    "where": "South Alder: 12,671",
+    "problem": "The months add up to 12,871, as in the branch table.",
+    "fix": "In the closing list, change to 12,871."
+   },
+   {
+    "where": "Upper Grove: 10,212",
+    "problem": "The months add up to 10,412, as in the branch table.",
+    "fix": "In the closing list, change to 10,412."
+   },
+   {
+    "where": "Upper Juniper: 10,177",
+    "problem": "The months add up to 10,377, as in the branch table.",
+    "fix": "In the closing list, change to 10,377."
+   },
+   {
+    "where": "South Elm: 12,909",
+    "problem": "The months add up to 13,109, as in the branch table.",
+    "fix": "In the closing list, change to 13,109."
+   },
+   {
+    "where": "Upper Iris: 11,402",
+    "problem": "The months add up to 11,102, as in the branch table.",
+    "fix": "In the closing list, change to 11,102."
+   },
+   {
+    "where": "North Hazel: 12,789",
+    "problem": "The months add up to 12,489, as in the branch table.",
+    "fix": "In the closing list, change to 12,489."
+   },
+   {
+    "where": "53.2 a day over the 181 days",
+    "problem": "West Kelso: 9,581 / 181 = 52.9, not 53.2.",
+    "fix": "In West Kelso, change 53.2 to 52.9."
+   },
+   {
+    "where": "72.8 a day over the 181 days",
+    "problem": "South Olive: 13,100 / 181 = 72.4, not 72.8. (Lower Cedar's 72.8 is correct.)",
+    "fix": "In South Olive, change 72.8 to 72.4."
+   },
+   {
+    "where": "49.5 a day over the 181 days",
+    "problem": "Lower Poplar: 8,905 / 181 = 49.2, not 49.5.",
+    "fix": "In Lower Poplar, change 49.5 to 49.2."
+   },
+   {
+    "where": "46.4 a day over the 181 days",
+    "problem": "South Hazel: 8,358 / 181 = 46.2, not 46.4.",
+    "fix": "In South Hazel, change 46.4 to 46.2."
+   },
+   {
+    "where": "61.9 a day over the 181 days",
+    "problem": "South Dover: 11,138 / 181 = 61.5, not 61.9.",
+    "fix": "In South Dover, change 61.9 to 61.5."
+   },
+   {
+    "where": "49.7 a day over the 181 days",
+    "problem": "South Cedar: 8,953 / 181 = 49.5, not 49.7. (Upper Dover's 49.7 is correct.)",
+    "fix": "In South Cedar, change 49.7 to 49.5."
+   },
+   {
+    "where": "The busiest month was May",
+    "problem": "Lower Grove: June (3,530) is higher than May (2,534).",
+    "fix": "In Lower Grove, change May to June."
+   },
+   {
+    "where": "The busiest month was April",
+    "problem": "East Dover: June (2,392) is higher than April (2,321).",
+    "fix": "In East Dover, change April to June."
+   },
+   {
+    "where": "The busiest month was June",
+    "problem": "Upper Poplar: January (2,162) is the highest; June is 1,481.",
+    "fix": "In Upper Poplar, change June to January."
+   },
+   {
+    "where": "The busiest month was June",
+    "problem": "West Hazel: May (2,191) is the highest; June is 1,564.",
+    "fix": "In West Hazel, change June to May."
+   },
+   {
+    "where": "The busiest month was January",
+    "problem": "North Linden: June (3,184) is higher than January (2,479).",
+    "fix": "In North Linden, change January to June."
+   },
+   {
+    "where": "The busiest month was March",
+    "problem": "East Birch: June (2,674) is higher than March (2,480).",
+    "fix": "In East Birch, change March to June."
+   },
+   {
+    "where": "June was up 34% on January",
+    "problem": "South Juniper: 2,128 to 3,206 is up 51%, not 34%. (West Juniper's 34% is correct.)",
+    "fix": "In South Juniper, change 34% to 51%."
+   },
+   {
+    "where": "June was down 30% on January",
+    "problem": "North Norton: 2,408 to 1,854 is down 23%, not 30%.",
+    "fix": "In North Norton, change 30% to 23%."
+   },
+   {
+    "where": "June was up 23% on January",
+    "problem": "Upper Birch: 1,301 to 1,696 is up 30%, not 23%.",
+    "fix": "In Upper Birch, change 23% to 30%."
+   },
+   {
+    "where": "June was up 24% on January",
+    "problem": "North Kelso: 1,200 to 1,573 is up 31%, not 24%.",
+    "fix": "In North Kelso, change 24% to 31%."
+   },
+   {
+    "where": "June was up 44% on January",
+    "problem": "West Grove: 2,313 to 4,144 is up 79%, not 44%. (Lower Fern's 44% is correct.)",
+    "fix": "In West Grove, change 44% to 79%."
+   },
+   {
+    "where": "June was down 47% on January",
+    "problem": "Upper Dover: 1,693 to 1,150 is down 32%, not 47%.",
+    "fix": "In Upper Dover, change 47% to 32%."
+   },
+   {
+    "where": "so it turned 22 in 2026",
+    "problem": "North Iris: 2026 - 2005 = 21, not 22.",
+    "fix": "In North Iris, change 22 to 21."
+   },
+   {
+    "where": "so it turned 20 in 2026",
+    "problem": "North Dover: 2026 - 2007 = 19, not 20.",
+    "fix": "In North Dover, change 20 to 19."
+   },
+   {
+    "where": "so it turned 66 in 2026",
+    "problem": "Lower Cedar: 2026 - 1961 = 65, not 66.",
+    "fix": "In Lower Cedar, change 66 to 65."
+   },
+   {
+    "where": "so it turned 48 in 2026",
+    "problem": "North Elm: 2026 - 1979 = 47, not 48.",
+    "fix": "In North Elm, change 48 to 47."
+   },
+   {
+    "where": "so it turned 30 in 2026",
+    "problem": "East Linden: 2026 - 1997 = 29, not 30.",
+    "fix": "In East Linden, change 30 to 29."
+   },
+   {
+    "where": "so it turned 22 in 2026",
+    "problem": "Upper Elm: 2026 - 2005 = 21, not 22.",
+    "fix": "In Upper Elm, change 22 to 21."
+   },
+   {
+    "where": "the branch ranks number 4.",
+    "problem": "Lower Olive: 14,239 is third highest, ahead of South Fern (14,175), which is correctly number 4.",
+    "fix": "In Lower Olive, change rank 4 to 3."
+   },
+   {
+    "where": "the branch ranks number 67",
+    "problem": "Lower Maple: 10,029 is ahead of North Alder (9,977), which is correctly number 67. No branch has rank 66.",
+    "fix": "In Lower Maple, change rank 67 to 66."
+   },
+   {
+    "where": "the branch ranks number 33",
+    "problem": "West Linden: 11,761 is ahead of East Dover (11,699), which is correctly number 33. No branch has rank 32.",
+    "fix": "In West Linden, change rank 33 to 32."
+   },
+   {
+    "where": "the branch ranks number 93",
+    "problem": "West Dover: 8,367 is ahead of South Hazel (8,358), which is correctly number 93. No branch has rank 92.",
+    "fix": "In West Dover, change rank 93 to 92."
+   },
+   {
+    "where": "the branch ranks number 11",
+    "problem": "East Alder: 13,252 is ahead of Lower Cedar (13,171), which is correctly number 11. No branch has rank 10.",
+    "fix": "In East Alder, change rank 11 to 10."
+   },
+   {
+    "where": "the branch ranks number 88",
+    "problem": "West Norton: 8,632 is ahead of North Poplar (8,614), which is correctly number 88. No branch has rank 87.",
+    "fix": "In West Norton, change rank 88 to 87."
+   }
+  ]
+ },
+ {
+  "case": "long report 4 on 96 branches",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 154,
+  "must_fix": [
+   {
+    "where": "## South Linden",
+    "problem": "The monthly figures sum to 9,215, but the table shows 9,305.",
+    "fix": "Change the table total from 9,305 to 9,215."
+   },
+   {
+    "where": "## East Juniper",
+    "problem": "The monthly figures sum to 11,547, but the table shows 11,637.",
+    "fix": "Change the table total from 11,637 to 11,547."
+   },
+   {
+    "where": "## West Maple",
+    "problem": "The monthly figures sum to 10,943, but the table shows 10,853.",
+    "fix": "Change the table total from 10,853 to 10,943."
+   },
+   {
+    "where": "## West Olive",
+    "problem": "The monthly figures sum to 14,742, but the table shows 14,652.",
+    "fix": "Change the table total from 14,652 to 14,742."
+   },
+   {
+    "where": "## East Elm",
+    "problem": "The monthly figures sum to 13,150, but the table shows 13,240.",
+    "fix": "Change the table total from 13,240 to 13,150."
+   },
+   {
+    "where": "## East Poplar",
+    "problem": "The monthly figures sum to 13,658, but the table shows 13,568.",
+    "fix": "Change the table total from 13,568 to 13,658."
+   },
+   {
+    "where": "South Alder: 12,671",
+    "problem": "The monthly figures sum to 12,871.",
+    "fix": "Change the summary entry to South Alder: 12,871."
+   },
+   {
+    "where": "Upper Grove: 10,212",
+    "problem": "The monthly figures sum to 10,412.",
+    "fix": "Change the summary entry to Upper Grove: 10,412."
+   },
+   {
+    "where": "Upper Juniper: 10,177",
+    "problem": "The monthly figures sum to 10,377.",
+    "fix": "Change the summary entry to Upper Juniper: 10,377."
+   },
+   {
+    "where": "South Elm: 12,909",
+    "problem": "The monthly figures sum to 13,109.",
+    "fix": "Change the summary entry to South Elm: 13,109."
+   },
+   {
+    "where": "Upper Iris: 11,402",
+    "problem": "The monthly figures sum to 11,102.",
+    "fix": "Change the summary entry to Upper Iris: 11,102."
+   },
+   {
+    "where": "North Hazel: 12,789",
+    "problem": "The monthly figures sum to 12,489.",
+    "fix": "Change the summary entry to North Hazel: 12,489."
+   },
+   {
+    "where": "## Upper Norton",
+    "problem": "12,324 of 1,060,690 visits rounds to 1.2%, rather than 2.1%.",
+    "fix": "Change the share from 2.1% to 1.2%."
+   },
+   {
+    "where": "## North Poplar",
+    "problem": "8,614 of 1,060,690 visits rounds to 0.8%, rather than 1.7%.",
+    "fix": "Change the share from 1.7% to 0.8%."
+   },
+   {
+    "where": "## East Norton",
+    "problem": "11,909 of 1,060,690 visits rounds to 1.1%, rather than 2.0%.",
+    "fix": "Change the share from 2.0% to 1.1%."
+   },
+   {
+    "where": "## North Alder",
+    "problem": "9,977 of 1,060,690 visits rounds to 0.9%, rather than 1.8%.",
+    "fix": "Change the share from 1.8% to 0.9%."
+   },
+   {
+    "where": "## East Iris",
+    "problem": "8,236 of 1,060,690 visits rounds to 0.8%, rather than 1.7%.",
+    "fix": "Change the share from 1.7% to 0.8%."
+   },
+   {
+    "where": "## North Fern",
+    "problem": "8,036 of 1,060,690 visits rounds to 0.8%, rather than 1.7%.",
+    "fix": "Change the share from 1.7% to 0.8%."
+   },
+   {
+    "where": "## West Kelso",
+    "problem": "9,581 divided by 181 rounds to 52.9 visits a day.",
+    "fix": "Change 53.2 a day to 52.9 a day."
+   },
+   {
+    "where": "## South Olive",
+    "problem": "13,100 divided by 181 rounds to 72.4 visits a day.",
+    "fix": "Change 72.8 a day to 72.4 a day."
+   },
+   {
+    "where": "## Lower Poplar",
+    "problem": "8,905 divided by 181 rounds to 49.2 visits a day.",
+    "fix": "Change 49.5 a day to 49.2 a day."
+   },
+   {
+    "where": "## South Hazel",
+    "problem": "8,358 divided by 181 rounds to 46.2 visits a day.",
+    "fix": "Change 46.4 a day to 46.2 a day."
+   },
+   {
+    "where": "## South Dover",
+    "problem": "11,138 divided by 181 rounds to 61.5 visits a day.",
+    "fix": "Change 61.9 a day to 61.5 a day."
+   },
+   {
+    "where": "## South Cedar",
+    "problem": "8,953 divided by 181 rounds to 49.5 visits a day.",
+    "fix": "Change 49.7 a day to 49.5 a day."
+   },
+   {
+    "where": "## Lower Grove",
+    "problem": "June recorded the highest count at 3,530. May recorded 2,534.",
+    "fix": "Change the busiest month from May to June."
+   },
+   {
+    "where": "## East Dover",
+    "problem": "June recorded the highest count at 2,392. April recorded 2,321.",
+    "fix": "Change the busiest month from April to June."
+   },
+   {
+    "where": "## Upper Poplar",
+    "problem": "January recorded the highest count at 2,162. June recorded 1,481.",
+    "fix": "Change the busiest month from June to January."
+   },
+   {
+    "where": "## West Hazel",
+    "problem": "May recorded the highest count at 2,191. June recorded 1,564.",
+    "fix": "Change the busiest month from June to May."
+   },
+   {
+    "where": "## North Linden",
+    "problem": "June recorded the highest count at 3,184. January recorded 2,479.",
+    "fix": "Change the busiest month from January to June."
+   },
+   {
+    "where": "## East Birch",
+    "problem": "June recorded the highest count at 2,674. March recorded 2,480.",
+    "fix": "Change the busiest month from March to June."
+   },
+   {
+    "where": "## South Juniper",
+    "problem": "The increase from 2,128 to 3,206 is 50.66%, rounded to 51%.",
+    "fix": "Change June was up 34% to June was up 51%."
+   },
+   {
+    "where": "## North Norton",
+    "problem": "The decrease from 2,408 to 1,854 is 23.01%, rounded to 23%.",
+    "fix": "Change June was down 30% to June was down 23%."
+   },
+   {
+    "where": "## Upper Birch",
+    "problem": "The increase from 1,301 to 1,696 is 30.36%, rounded to 30%.",
+    "fix": "Change June was up 23% to June was up 30%."
+   },
+   {
+    "where": "## North Kelso",
+    "problem": "The increase from 1,200 to 1,573 is 31.08%, rounded to 31%.",
+    "fix": "Change June was up 24% to June was up 31%."
+   },
+   {
+    "where": "## West Grove",
+    "problem": "The increase from 2,313 to 4,144 is 79.16%, rounded to 79%.",
+    "fix": "Change June was up 44% to June was up 79%."
+   },
+   {
+    "where": "## Upper Dover",
+    "problem": "The decrease from 1,693 to 1,150 is 32.07%, rounded to 32%.",
+    "fix": "Change June was down 47% to June was down 32%."
+   },
+   {
+    "where": "## West Norton",
+    "problem": "With 8,632 visits, West Norton ranks 87th, between West Juniper and North Poplar.",
+    "fix": "Change rank 88 to 87."
+   },
+   {
+    "where": "## Lower Olive",
+    "problem": "With 14,239 visits, Lower Olive ranks third, ahead of South Fern at 14,175.",
+    "fix": "Change rank 4 to 3."
+   },
+   {
+    "where": "## Lower Maple",
+    "problem": "With 10,029 visits, Lower Maple ranks 66th, between South Maple and North Alder.",
+    "fix": "Change rank 67 to 66."
+   },
+   {
+    "where": "## West Linden",
+    "problem": "With 11,761 visits, West Linden ranks 32nd, between Upper Kelso and East Dover.",
+    "fix": "Change rank 33 to 32."
+   },
+   {
+    "where": "## West Dover",
+    "problem": "With 8,367 visits, West Dover ranks 92nd, between North Maple and South Hazel.",
+    "fix": "Change rank 93 to 92."
+   },
+   {
+    "where": "## East Alder",
+    "problem": "With 13,252 visits, East Alder ranks 10th, between North Elm and Lower Cedar.",
+    "fix": "Change rank 11 to 10."
+   },
+   {
+    "where": "## North Iris",
+    "problem": "The stated opening year gives 2026 − 2005 = 21.",
+    "fix": "Change turned 22 to turned 21."
+   },
+   {
+    "where": "## North Dover",
+    "problem": "The stated opening year gives 2026 − 2007 = 19.",
+    "fix": "Change turned 20 to turned 19."
+   },
+   {
+    "where": "## Lower Cedar",
+    "problem": "The stated opening year gives 2026 − 1961 = 65.",
+    "fix": "Change turned 66 to turned 65."
+   },
+   {
+    "where": "## North Elm",
+    "problem": "The stated opening year gives 2026 − 1979 = 47.",
+    "fix": "Change turned 48 to turned 47."
+   },
+   {
+    "where": "## East Linden",
+    "problem": "The stated opening year gives 2026 − 1997 = 29.",
+    "fix": "Change turned 30 to turned 29."
+   },
+   {
+    "where": "## Upper Elm",
+    "problem": "The stated opening year gives 2026 − 2005 = 21.",
+    "fix": "Change turned 22 to turned 21."
+   }
+  ]
+ },
+ {
+  "case": "long report 4 on 96 branches",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 149,
+  "must_fix": [
+   {
+    "where": "## Upper Norton",
+    "problem": "12,324 of 1,060,690 visits rounds to 1.2%.",
+    "fix": "Change 2.1% to 1.2%."
+   },
+   {
+    "where": "South Alder: 12,671",
+    "problem": "The six monthly figures sum to 12,871.",
+    "fix": "Change the summary total to 12,871."
+   },
+   {
+    "where": "## South Linden",
+    "problem": "The monthly figures sum to 9,215, agreeing with the summary.",
+    "fix": "Change the table total from 9,305 to 9,215."
+   },
+   {
+    "where": "## North Poplar",
+    "problem": "8,614 of 1,060,690 visits rounds to 0.8%.",
+    "fix": "Change 1.7% to 0.8%."
+   },
+   {
+    "where": "Upper Grove: 10,212",
+    "problem": "The six monthly figures sum to 10,412.",
+    "fix": "Change the summary total to 10,412."
+   },
+   {
+    "where": "Upper Juniper: 10,177",
+    "problem": "The six monthly figures sum to 10,377.",
+    "fix": "Change the summary total to 10,377."
+   },
+   {
+    "where": "## West Kelso",
+    "problem": "9,581 divided by 181 rounds to 52.9.",
+    "fix": "Change 53.2 a day to 52.9 a day."
+   },
+   {
+    "where": "## Lower Grove",
+    "problem": "June had 3,530 visits, exceeding May's 2,534 and every other month.",
+    "fix": "Change the busiest month from May to June."
+   },
+   {
+    "where": "## East Juniper",
+    "problem": "The monthly figures sum to 11,547, agreeing with the summary.",
+    "fix": "Change the table total from 11,637 to 11,547."
+   },
+   {
+    "where": "South Elm: 12,909",
+    "problem": "The six monthly figures sum to 13,109.",
+    "fix": "Change the summary total to 13,109."
+   },
+   {
+    "where": "## West Maple",
+    "problem": "The monthly figures sum to 10,943, agreeing with the summary.",
+    "fix": "Change the table total from 10,853 to 10,943."
+   },
+   {
+    "where": "## East Norton",
+    "problem": "11,909 of 1,060,690 visits rounds to 1.1%.",
+    "fix": "Change 2.0% to 1.1%."
+   },
+   {
+    "where": "## South Juniper",
+    "problem": "The increase from 2,128 to 3,206 is 50.7%, rounded to 51%.",
+    "fix": "Change up 34% to up 51%."
+   },
+   {
+    "where": "## West Olive",
+    "problem": "The monthly figures sum to 14,742, agreeing with the summary.",
+    "fix": "Change the table total from 14,652 to 14,742."
+   },
+   {
+    "where": "## East Dover",
+    "problem": "June had 2,392 visits, exceeding April's 2,321 and every other month.",
+    "fix": "Change the busiest month from April to June."
+   },
+   {
+    "where": "## North Iris",
+    "problem": "2026 minus the stated opening year of 2005 is 21.",
+    "fix": "Change turned 22 to turned 21."
+   },
+   {
+    "where": "## North Norton",
+    "problem": "The decrease from 2,408 to 1,854 is 23.0%.",
+    "fix": "Change down 30% to down 23%."
+   },
+   {
+    "where": "## Upper Birch",
+    "problem": "The increase from 1,301 to 1,696 is 30.4%, rounded to 30%.",
+    "fix": "Change up 23% to up 30%."
+   },
+   {
+    "where": "## West Norton",
+    "problem": "Its 8,632 visits place it between West Juniper with 8,667 and North Poplar with 8,614.",
+    "fix": "Change rank 88 to 87."
+   },
+   {
+    "where": "## Upper Poplar",
+    "problem": "January had the highest count at 2,162 visits. June had 1,481.",
+    "fix": "Change the busiest month from June to January."
+   },
+   {
+    "where": "## East Elm",
+    "problem": "The monthly figures sum to 13,150, agreeing with the summary.",
+    "fix": "Change the table total from 13,240 to 13,150."
+   },
+   {
+    "where": "## North Kelso",
+    "problem": "The increase from 1,200 to 1,573 is 31.1%, rounded to 31%.",
+    "fix": "Change up 24% to up 31%."
+   },
+   {
+    "where": "## South Olive",
+    "problem": "13,100 divided by 181 rounds to 72.4.",
+    "fix": "Change 72.8 a day to 72.4 a day."
+   },
+   {
+    "where": "## West Hazel",
+    "problem": "May had the highest count at 2,191 visits. June had 1,564.",
+    "fix": "Change the busiest month from June to May."
+   },
+   {
+    "where": "## North Dover",
+    "problem": "2026 minus the stated opening year of 2007 is 19.",
+    "fix": "Change turned 20 to turned 19."
+   },
+   {
+    "where": "## North Alder",
+    "problem": "9,977 of 1,060,690 visits rounds to 0.9%.",
+    "fix": "Change 1.8% to 0.9%."
+   },
+   {
+    "where": "## Lower Olive",
+    "problem": "Only West Grove and West Olive exceed its 14,239 visits.",
+    "fix": "Change rank 4 to 3."
+   },
+   {
+    "where": "## Lower Maple",
+    "problem": "Its 10,029 visits place it between South Maple with 10,178 and North Alder with 9,977.",
+    "fix": "Change rank 67 to 66."
+   },
+   {
+    "where": "Upper Iris: 11,402",
+    "problem": "The six monthly figures sum to 11,102.",
+    "fix": "Change the summary total to 11,102."
+   },
+   {
+    "where": "## Lower Cedar",
+    "problem": "2026 minus the stated opening year of 1961 is 65.",
+    "fix": "Change turned 66 to turned 65."
+   },
+   {
+    "where": "## Lower Poplar",
+    "problem": "8,905 divided by 181 rounds to 49.2.",
+    "fix": "Change 49.5 a day to 49.2 a day."
+   },
+   {
+    "where": "## West Linden",
+    "problem": "Its 11,761 visits place it between Upper Kelso with 11,786 and East Dover with 11,699.",
+    "fix": "Change rank 33 to 32."
+   },
+   {
+    "where": "North Hazel: 12,789",
+    "problem": "The six monthly figures sum to 12,489.",
+    "fix": "Change the summary total to 12,489."
+   },
+   {
+    "where": "## South Hazel",
+    "problem": "8,358 divided by 181 rounds to 46.2.",
+    "fix": "Change 46.4 a day to 46.2 a day."
+   },
+   {
+    "where": "## West Grove",
+    "problem": "The increase from 2,313 to 4,144 is 79.2%, rounded to 79%.",
+    "fix": "Change up 44% to up 79%."
+   },
+   {
+    "where": "## West Dover",
+    "problem": "Its 8,367 visits place it between North Maple with 8,409 and South Hazel with 8,358.",
+    "fix": "Change rank 93 to 92."
+   },
+   {
+    "where": "## North Elm",
+    "problem": "2026 minus the stated opening year of 1979 is 47.",
+    "fix": "Change turned 48 to turned 47."
+   },
+   {
+    "where": "## Upper Dover",
+    "problem": "The decrease from 1,693 to 1,150 is 32.1%, rounded to 32%.",
+    "fix": "Change down 47% to down 32%."
+   },
+   {
+    "where": "## East Linden",
+    "problem": "2026 minus the stated opening year of 1997 is 29.",
+    "fix": "Change turned 30 to turned 29."
+   },
+   {
+    "where": "## North Linden",
+    "problem": "June had the highest count at 3,184 visits. January had 2,479.",
+    "fix": "Change the busiest month from January to June."
+   },
+   {
+    "where": "## Upper Elm",
+    "problem": "2026 minus the stated opening year of 2005 is 21.",
+    "fix": "Change turned 22 to turned 21."
+   },
+   {
+    "where": "## East Alder",
+    "problem": "Its 13,252 visits place it between North Elm with 13,372 and Lower Cedar with 13,171.",
+    "fix": "Change rank 11 to 10."
+   },
+   {
+    "where": "## East Birch",
+    "problem": "June had the highest count at 2,674 visits. March had 2,480.",
+    "fix": "Change the busiest month from March to June."
+   },
+   {
+    "where": "## South Dover",
+    "problem": "11,138 divided by 181 rounds to 61.5.",
+    "fix": "Change 61.9 a day to 61.5 a day."
+   },
+   {
+    "where": "## East Iris",
+    "problem": "8,236 of 1,060,690 visits rounds to 0.8%.",
+    "fix": "Change 1.7% to 0.8%."
+   },
+   {
+    "where": "## East Poplar",
+    "problem": "The monthly figures sum to 13,658, agreeing with the summary.",
+    "fix": "Change the table total from 13,568 to 13,658."
+   },
+   {
+    "where": "## South Cedar",
+    "problem": "8,953 divided by 181 rounds to 49.5.",
+    "fix": "Change 49.7 a day to 49.5 a day."
+   },
+   {
+    "where": "## North Fern",
+    "problem": "8,036 of 1,060,690 visits rounds to 0.8%.",
+    "fix": "Change 1.7% to 0.8%."
+   }
+  ]
+ },
+ {
+  "case": "long report 5 on 96 branches",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 133,
+  "must_fix": [
+   {
+    "where": "the branch ranks number 40",
+    "problem": "North Maple section: 10,640 visits is the 39th highest total. East Birch (10,639) is number 40, so the rank is duplicated and 39 is missing.",
+    "fix": "In North Maple, change \"number 40\" to \"number 39\". Leave East Birch at 40."
+   },
+   {
+    "where": "June was up 26% on January",
+    "problem": "North Fern section: 1,289 against 953 is +35.3%, not 26%.",
+    "fix": "In North Fern, change \"up 26%\" to \"up 35%\". Leave the correct 26% in East Kelso."
+   },
+   {
+    "where": "51.0 a day over the 181 days",
+    "problem": "Upper Maple section: 9,178 / 181 = 50.7, not 51.0.",
+    "fix": "Change \"51.0 a day\" to \"50.7 a day\"."
+   },
+   {
+    "where": "in 1953, so it turned 74",
+    "problem": "Lower Iris section: 2026 - 1953 = 73, not 74.",
+    "fix": "Change \"turned 74\" to \"turned 73\"."
+   },
+   {
+    "where": "The busiest month was March",
+    "problem": "South Birch section: May (2,263) is higher than March (2,249).",
+    "fix": "In South Birch, change the busiest month from March to May."
+   },
+   {
+    "where": "1,642 | 8,598",
+    "problem": "West Fern table: the months add up to 8,688, not 8,598. The closing list and the 48.0 a day also fit 8,688.",
+    "fix": "Change the table total 8,598 to 8,688."
+   },
+   {
+    "where": "June was up 43% on January",
+    "problem": "South Olive section: 4,283 against 2,427 is +76.5%, which rounds to 76%, not 43%.",
+    "fix": "In South Olive, change \"up 43%\" to \"up 76%\". Leave the correct 43% in South Birch and Upper Kelso."
+   },
+   {
+    "where": "Upper Elm: 9,018",
+    "problem": "Closing list: the Upper Elm months add up to 8,718, as its table says.",
+    "fix": "Change 9,018 to 8,718 in the list."
+   },
+   {
+    "where": "The busiest month was April",
+    "problem": "Upper Poplar section: January (2,144) is higher than April (1,997).",
+    "fix": "In Upper Poplar, change the busiest month from April to January."
+   },
+   {
+    "where": "East Birch: 10,439",
+    "problem": "Closing list: the East Birch months add up to 10,639, as its table says.",
+    "fix": "Change 10,439 to 10,639 in the list."
+   },
+   {
+    "where": "June was down 45% on January",
+    "problem": "South Elm section: 950 against 1,381 is -31.2%, not -45%.",
+    "fix": "In South Elm, change \"down 45%\" to \"down 31%\". Leave the correct 45% in Lower Grove and West Kelso."
+   },
+   {
+    "where": "June was down 55% on January",
+    "problem": "Lower Alder section: 591 against 917 is -35.6%, not -55%.",
+    "fix": "Change \"down 55%\" to \"down 36%\"."
+   },
+   {
+    "where": "56.1 a day over the 181 days",
+    "problem": "East Grove section: 10,102 / 181 = 55.8, not 56.1.",
+    "fix": "Change \"56.1 a day\" to \"55.8 a day\"."
+   },
+   {
+    "where": "the branch ranks number 70",
+    "problem": "Upper Dover section: 9,440 visits is the 69th highest total. East Olive (9,415) is number 70, so the rank is duplicated and 69 is missing.",
+    "fix": "In Upper Dover, change \"number 70\" to \"number 69\". Leave East Olive at 70."
+   },
+   {
+    "where": "June was down 61% on January",
+    "problem": "Lower Elm section: 1,336 against 2,156 is -38.0%, not -61%.",
+    "fix": "Change \"down 61%\" to \"down 38%\"."
+   },
+   {
+    "where": "That is 2.1% of all visits",
+    "problem": "East Alder section: 11,736 / 1,009,434 = 1.2%, not 2.1%.",
+    "fix": "Change \"2.1%\" to \"1.2%\"."
+   },
+   {
+    "where": "That is 1.7% of all visits",
+    "problem": "West Kelso section: 8,521 / 1,009,434 = 0.8%, not 1.7%.",
+    "fix": "Change \"1.7%\" to \"0.8%\"."
+   },
+   {
+    "where": "The busiest month was May",
+    "problem": "North Poplar section: January (2,273) is higher than May (2,216).",
+    "fix": "In North Poplar, change the busiest month from May to January."
+   },
+   {
+    "where": "North Juniper: 12,767",
+    "problem": "Closing list: the North Juniper months add up to 12,967, as its table says.",
+    "fix": "Change 12,767 to 12,967 in the list."
+   },
+   {
+    "where": "East Elm: 9,772",
+    "problem": "Closing list: the East Elm months add up to 9,972, as its table says.",
+    "fix": "Change 9,772 to 9,972 in the list."
+   },
+   {
+    "where": "1,757 | 10,408",
+    "problem": "Upper Linden table: the months add up to 10,498, not 10,408. The closing list and the 58.0 a day also fit 10,498.",
+    "fix": "Change the table total 10,408 to 10,498."
+   },
+   {
+    "where": "65.7 a day over the 181 days",
+    "problem": "West Juniper section: 11,824 / 181 = 65.3, not 65.7.",
+    "fix": "In West Juniper, change \"65.7 a day\" to \"65.3 a day\". Leave the correct 65.7 in West Grove."
+   },
+   {
+    "where": "the branch ranks number 60",
+    "problem": "Upper Grove section: 9,844 visits is the 59th highest total. East Maple (9,837) is number 60, so the rank is duplicated and 59 is missing.",
+    "fix": "In Upper Grove, change \"number 60\" to \"number 59\". Leave East Maple at 60."
+   },
+   {
+    "where": "in 1933, so it turned 94",
+    "problem": "North Dover section: 2026 - 1933 = 93, not 94.",
+    "fix": "Change \"turned 94\" to \"turned 93\"."
+   },
+   {
+    "where": "in 1979, so it turned 48",
+    "problem": "South Kelso section: 2026 - 1979 = 47, not 48.",
+    "fix": "Change \"turned 48\" to \"turned 47\"."
+   },
+   {
+    "where": "the branch ranks number 33",
+    "problem": "Upper Birch section: 11,246 visits is the 32nd highest total. South Birch (11,203) is number 33, so the rank is duplicated and 32 is missing.",
+    "fix": "In Upper Birch, change \"number 33\" to \"number 32\". Leave South Birch at 33."
+   },
+   {
+    "where": "East Poplar: 10,461",
+    "problem": "Closing list: the East Poplar months add up to 10,661, as its table says.",
+    "fix": "Change 10,461 to 10,661 in the list."
+   },
+   {
+    "where": "The busiest month was January",
+    "problem": "North Norton section: June (3,858) is higher than January (2,432).",
+    "fix": "In North Norton, change the busiest month from January to June."
+   },
+   {
+    "where": "52.6 a day over the 181 days",
+    "problem": "North Alder section: 9,477 / 181 = 52.4, not 52.6.",
+    "fix": "Change \"52.6 a day\" to \"52.4 a day\"."
+   },
+   {
+    "where": "in 1946, so it turned 81",
+    "problem": "Lower Cedar section: 2026 - 1946 = 80, not 81.",
+    "fix": "Change \"turned 81\" to \"turned 80\"."
+   },
+   {
+    "where": "2,901 | 11,289",
+    "problem": "West Birch table: the months add up to 11,379, not 11,289. The closing list and the 62.9 a day also fit 11,379.",
+    "fix": "Change the table total 11,289 to 11,379."
+   },
+   {
+    "where": "Upper Iris: 11,783",
+    "problem": "Closing list: the Upper Iris months add up to 11,483, as its table says.",
+    "fix": "Change 11,783 to 11,483 in the list."
+   },
+   {
+    "where": "45.7 a day over the 181 days",
+    "problem": "South Alder section: 8,219 / 181 = 45.4, not 45.7.",
+    "fix": "Change \"45.7 a day\" to \"45.4 a day\"."
+   },
+   {
+    "where": "The busiest month was May",
+    "problem": "East Norton section: March (2,552) is higher than May (2,533).",
+    "fix": "In East Norton, change the busiest month from May to March."
+   },
+   {
+    "where": "That is 1.9% of all visits",
+    "problem": "South Cedar section: 10,170 / 1,009,434 = 1.0%, not 1.9%.",
+    "fix": "In South Cedar, change \"1.9%\" to \"1.0%\"."
+   },
+   {
+    "where": "in 1948, so it turned 79",
+    "problem": "West Linden section: 2026 - 1948 = 78, not 79.",
+    "fix": "Change \"turned 79\" to \"turned 78\"."
+   },
+   {
+    "where": "1,778 | 10,761",
+    "problem": "North Iris table: the months add up to 10,851, not 10,761. The closing list and the 60.0 a day also fit 10,851.",
+    "fix": "Change the table total 10,761 to 10,851."
+   },
+   {
+    "where": "in 2001, so it turned 26",
+    "problem": "Lower Hazel section: 2026 - 2001 = 25, not 26.",
+    "fix": "Change \"turned 26\" to \"turned 25\"."
+   },
+   {
+    "where": "June was up 34% on January",
+    "problem": "East Cedar section: 1,899 against 1,245 is +52.5%, which rounds to 53%, not 34%.",
+    "fix": "Change \"up 34%\" to \"up 53%\"."
+   },
+   {
+    "where": "the branch ranks number 95",
+    "problem": "East Dover section: 7,455 visits is the lowest of the 96 totals. West Norton (7,922) is number 95, so the rank is duplicated and 96 is missing.",
+    "fix": "In East Dover, change \"number 95\" to \"number 96\". Leave West Norton at 95."
+   },
+   {
+    "where": "That is 2.0% of all visits",
+    "problem": "North Birch section: 10,775 / 1,009,434 = 1.1%, not 2.0%.",
+    "fix": "Change \"2.0%\" to \"1.1%\"."
+   },
+   {
+    "where": "That is 1.9% of all visits",
+    "problem": "South Poplar section: 9,912 / 1,009,434 = 1.0%, not 1.9%.",
+    "fix": "In South Poplar, change \"1.9%\" to \"1.0%\"."
+   },
+   {
+    "where": "That is 1.9% of all visits",
+    "problem": "South Fern section: 9,770 / 1,009,434 = 1.0%, not 1.9%.",
+    "fix": "In South Fern, change \"1.9%\" to \"1.0%\"."
+   },
+   {
+    "where": "3,281 | 13,610",
+    "problem": "Lower Juniper table: the months add up to 13,700, not 13,610. The closing list and the 75.7 a day also fit 13,700.",
+    "fix": "Change the table total 13,610 to 13,700."
+   },
+   {
+    "where": "The busiest month was January",
+    "problem": "West Alder section: June (4,010) is higher than January (2,315).",
+    "fix": "In West Alder, change the busiest month from January to June."
+   },
+   {
+    "where": "the branch ranks number 17",
+    "problem": "South Linden section: 12,211 visits is the 16th highest total. Upper Juniper (12,168) is number 17, so the rank is duplicated and 16 is missing.",
+    "fix": "In South Linden, change \"number 17\" to \"number 16\". Leave Upper Juniper at 17."
+   },
+   {
+    "where": "62.5 a day over the 181 days",
+    "problem": "East Fern section: 11,257 / 181 = 62.2, not 62.5.",
+    "fix": "In East Fern, change \"62.5 a day\" to \"62.2 a day\". Leave the correct 62.5 in Lower Elm."
+   },
+   {
+    "where": "1,486 | 9,004",
+    "problem": "South Norton table: the months add up to 8,914, not 9,004. The closing list and the 49.2 a day also fit 8,914.",
+    "fix": "Change the table total 9,004 to 8,914."
+   }
+  ]
+ },
+ {
+  "case": "long report 5 on 96 branches",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 151,
+  "must_fix": [
+   {
+    "where": "1,642 | 8,598 |",
+    "problem": "West Fern: the months add up to 8,688, which the closing list also gives.",
+    "fix": "Change the table total 8,598 to 8,688."
+   },
+   {
+    "where": "1,757 | 10,408 |",
+    "problem": "Upper Linden: the months add up to 10,498, which the closing list also gives.",
+    "fix": "Change the table total 10,408 to 10,498."
+   },
+   {
+    "where": "2,901 | 11,289 |",
+    "problem": "West Birch: the months add up to 11,379, which the closing list also gives.",
+    "fix": "Change the table total 11,289 to 11,379."
+   },
+   {
+    "where": "1,778 | 10,761 |",
+    "problem": "North Iris: the months add up to 10,851, which the closing list also gives.",
+    "fix": "Change the table total 10,761 to 10,851."
+   },
+   {
+    "where": "3,281 | 13,610 |",
+    "problem": "Lower Juniper: the months add up to 13,700, which the closing list also gives.",
+    "fix": "Change the table total 13,610 to 13,700."
+   },
+   {
+    "where": "1,486 | 9,004 |",
+    "problem": "South Norton: the months add up to 8,914, which the closing list also gives.",
+    "fix": "Change the table total 9,004 to 8,914."
+   },
+   {
+    "where": "Upper Elm: 9,018",
+    "problem": "Closing list: the months and the branch table give 8,718.",
+    "fix": "Change 9,018 to 8,718."
+   },
+   {
+    "where": "East Birch: 10,439",
+    "problem": "Closing list: the months and the branch table give 10,639.",
+    "fix": "Change 10,439 to 10,639."
+   },
+   {
+    "where": "North Juniper: 12,767",
+    "problem": "Closing list: the months and the branch table give 12,967.",
+    "fix": "Change 12,767 to 12,967."
+   },
+   {
+    "where": "East Elm: 9,772",
+    "problem": "Closing list: the months and the branch table give 9,972.",
+    "fix": "Change 9,772 to 9,972."
+   },
+   {
+    "where": "East Poplar: 10,461",
+    "problem": "Closing list: the months and the branch table give 10,661.",
+    "fix": "Change 10,461 to 10,661."
+   },
+   {
+    "where": "Upper Iris: 11,783",
+    "problem": "Closing list: the months and the branch table give 11,483.",
+    "fix": "Change 11,783 to 11,483."
+   },
+   {
+    "where": "2.1% of all visits and 64.8",
+    "problem": "East Alder: 11,736 / 1,009,434 = 1.2%.",
+    "fix": "Change 2.1% to 1.2%."
+   },
+   {
+    "where": "1.7% of all visits and 47.1",
+    "problem": "West Kelso: 8,521 / 1,009,434 = 0.8%.",
+    "fix": "Change 1.7% to 0.8%."
+   },
+   {
+    "where": "1.9% of all visits and 56.2",
+    "problem": "South Cedar: 10,170 / 1,009,434 = 1.0%.",
+    "fix": "Change 1.9% to 1.0%."
+   },
+   {
+    "where": "2.0% of all visits and 59.5",
+    "problem": "North Birch: 10,775 / 1,009,434 = 1.1%.",
+    "fix": "Change 2.0% to 1.1%."
+   },
+   {
+    "where": "1.9% of all visits and 54.8",
+    "problem": "South Poplar: 9,912 / 1,009,434 = 1.0%.",
+    "fix": "Change 1.9% to 1.0%."
+   },
+   {
+    "where": "1.9% of all visits and 54.0",
+    "problem": "South Fern: 9,770 / 1,009,434 = 1.0%.",
+    "fix": "Change 1.9% to 1.0%."
+   },
+   {
+    "where": "51.0 a day over the 181 days",
+    "problem": "Upper Maple: 9,178 / 181 = 50.7.",
+    "fix": "In the Upper Maple section, change 51.0 to 50.7."
+   },
+   {
+    "where": "56.1 a day over the 181 days",
+    "problem": "East Grove: 10,102 / 181 = 55.8.",
+    "fix": "In the East Grove section, change 56.1 to 55.8."
+   },
+   {
+    "where": "65.7 a day over the 181 days",
+    "problem": "West Juniper: 11,824 / 181 = 65.3. (The same figure under West Grove is correct.)",
+    "fix": "In the West Juniper section only, change 65.7 to 65.3."
+   },
+   {
+    "where": "52.6 a day over the 181 days",
+    "problem": "North Alder: 9,477 / 181 = 52.4.",
+    "fix": "In the North Alder section, change 52.6 to 52.4."
+   },
+   {
+    "where": "45.7 a day over the 181 days",
+    "problem": "South Alder: 8,219 / 181 = 45.4.",
+    "fix": "In the South Alder section, change 45.7 to 45.4."
+   },
+   {
+    "where": "62.5 a day over the 181 days",
+    "problem": "East Fern: 11,257 / 181 = 62.2. (The same figure under Lower Elm is correct.)",
+    "fix": "In the East Fern section only, change 62.5 to 62.2."
+   },
+   {
+    "where": "The busiest month was March.",
+    "problem": "South Birch: May (2,263) is higher than March (2,249).",
+    "fix": "In the South Birch section, change March to May."
+   },
+   {
+    "where": "The busiest month was April.",
+    "problem": "Upper Poplar: January (2,144) is higher than April (1,997).",
+    "fix": "In the Upper Poplar section, change April to January."
+   },
+   {
+    "where": "The busiest month was May.",
+    "problem": "North Poplar: January (2,273) is higher than May (2,216).",
+    "fix": "In the North Poplar section, change May to January."
+   },
+   {
+    "where": "The busiest month was January.",
+    "problem": "North Norton: June (3,858) is higher than January (2,432).",
+    "fix": "In the North Norton section, change January to June."
+   },
+   {
+    "where": "The busiest month was May.",
+    "problem": "East Norton: March (2,552) is higher than May (2,533).",
+    "fix": "In the East Norton section, change May to March."
+   },
+   {
+    "where": "The busiest month was January.",
+    "problem": "West Alder: June (4,010) is higher than January (2,315).",
+    "fix": "In the West Alder section, change January to June."
+   },
+   {
+    "where": "June was up 26% on January.",
+    "problem": "North Fern: 953 to 1,289 is up 35%. The 26% divides by June instead of January.",
+    "fix": "In the North Fern section, change 26% to 35%."
+   },
+   {
+    "where": "June was up 43% on January.",
+    "problem": "South Olive: 2,427 to 4,283 is up 76%. The 43% divides by June instead of January.",
+    "fix": "In the South Olive section, change 43% to 76%."
+   },
+   {
+    "where": "June was down 45% on January.",
+    "problem": "South Elm: 1,381 to 950 is down 31%. The 45% divides by June instead of January.",
+    "fix": "In the South Elm section, change 45% to 31%."
+   },
+   {
+    "where": "June was down 55% on January.",
+    "problem": "Lower Alder: 917 to 591 is down 36%. The 55% divides by June instead of January.",
+    "fix": "In the Lower Alder section, change 55% to 36%."
+   },
+   {
+    "where": "June was down 61% on January.",
+    "problem": "Lower Elm: 2,156 to 1,336 is down 38%. The 61% divides by June instead of January.",
+    "fix": "In the Lower Elm section, change 61% to 38%."
+   },
+   {
+    "where": "June was up 34% on January.",
+    "problem": "East Cedar: 1,245 to 1,899 is up 53%. The 34% divides by June instead of January.",
+    "fix": "In the East Cedar section, change 34% to 53%."
+   },
+   {
+    "where": "the branch ranks number 40",
+    "problem": "North Maple: 10,640 is one above East Birch (10,639), which is correctly number 40.",
+    "fix": "In the North Maple section, change 40 to 39."
+   },
+   {
+    "where": "the branch ranks number 33",
+    "problem": "Upper Birch: 11,246 is above South Birch (11,203), which is correctly number 33.",
+    "fix": "In the Upper Birch section, change 33 to 32."
+   },
+   {
+    "where": "the branch ranks number 60",
+    "problem": "Upper Grove: 9,844 is above East Maple (9,837), which is correctly number 60.",
+    "fix": "In the Upper Grove section, change 60 to 59."
+   },
+   {
+    "where": "the branch ranks number 70",
+    "problem": "Upper Dover: 9,440 is above East Olive (9,415), which is correctly number 70.",
+    "fix": "In the Upper Dover section, change 70 to 69."
+   },
+   {
+    "where": "the branch ranks number 17",
+    "problem": "South Linden: 12,211 is above Upper Juniper (12,168), which is correctly number 17.",
+    "fix": "In the South Linden section, change 17 to 16."
+   },
+   {
+    "where": "the branch ranks number 95",
+    "problem": "East Dover: 7,455 is the lowest of the 96 totals; West Norton (7,922) is correctly number 95.",
+    "fix": "In the East Dover section, change 95 to 96."
+   },
+   {
+    "where": "in 1953, so it turned 74",
+    "problem": "Lower Iris: 2026 − 1953 = 73.",
+    "fix": "Change 74 to 73."
+   },
+   {
+    "where": "in 1933, so it turned 94",
+    "problem": "North Dover: 2026 − 1933 = 93.",
+    "fix": "Change 94 to 93."
+   },
+   {
+    "where": "in 1979, so it turned 48",
+    "problem": "South Kelso: 2026 − 1979 = 47.",
+    "fix": "Change 48 to 47."
+   },
+   {
+    "where": "in 1946, so it turned 81",
+    "problem": "Lower Cedar: 2026 − 1946 = 80.",
+    "fix": "Change 81 to 80."
+   },
+   {
+    "where": "in 1948, so it turned 79",
+    "problem": "West Linden: 2026 − 1948 = 78.",
+    "fix": "Change 79 to 78."
+   },
+   {
+    "where": "in 2001, so it turned 26",
+    "problem": "Lower Hazel: 2026 − 2001 = 25.",
+    "fix": "Change 26 to 25."
+   }
+  ]
+ },
+ {
+  "case": "long report 5 on 96 branches",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 155,
+  "must_fix": [
+   {
+    "where": "## North Maple",
+    "problem": "The total of 10,640 ranks above East Birch's 10,639, which ranks 40th.",
+    "fix": "Change rank 40 to 39."
+   },
+   {
+    "where": "## North Fern",
+    "problem": "The increase from 953 to 1,289 is 35.3%.",
+    "fix": "Change up 26% to up 35%."
+   },
+   {
+    "where": "## Upper Maple",
+    "problem": "9,178 divided by 181 rounds to 50.7.",
+    "fix": "Change 51.0 a day to 50.7 a day."
+   },
+   {
+    "where": "## Lower Iris",
+    "problem": "2026 minus 1953 is 73.",
+    "fix": "Change turned 74 to turned 73."
+   },
+   {
+    "where": "## South Birch",
+    "problem": "May recorded 2,263 visits, exceeding March's 2,249.",
+    "fix": "Change the busiest month from March to May."
+   },
+   {
+    "where": "## West Fern",
+    "problem": "The six monthly figures sum to 8,688.",
+    "fix": "Change the table total from 8,598 to 8,688."
+   },
+   {
+    "where": "## South Olive",
+    "problem": "The increase from 2,427 to 4,283 is 76.47%.",
+    "fix": "Change up 43% to up 76%."
+   },
+   {
+    "where": "## Upper Poplar",
+    "problem": "January recorded 2,144 visits, exceeding April's 1,997.",
+    "fix": "Change the busiest month from April to January."
+   },
+   {
+    "where": "## South Elm",
+    "problem": "The decrease from 1,381 to 950 is 31.2%.",
+    "fix": "Change down 45% to down 31%."
+   },
+   {
+    "where": "## Lower Alder",
+    "problem": "The decrease from 917 to 591 is 35.55%.",
+    "fix": "Change down 55% to down 36%."
+   },
+   {
+    "where": "## East Grove",
+    "problem": "10,102 divided by 181 rounds to 55.8.",
+    "fix": "Change 56.1 a day to 55.8 a day."
+   },
+   {
+    "where": "## Upper Dover",
+    "problem": "The total of 9,440 ranks between North Linden's 9,451 and East Olive's 9,415.",
+    "fix": "Change rank 70 to 69."
+   },
+   {
+    "where": "## Lower Elm",
+    "problem": "The decrease from 2,156 to 1,336 is 38.0%.",
+    "fix": "Change down 61% to down 38%."
+   },
+   {
+    "where": "## East Alder",
+    "problem": "11,736 of 1,009,434 visits is approximately 1.163%.",
+    "fix": "Change 2.1% of all visits to 1.2%."
+   },
+   {
+    "where": "## West Kelso",
+    "problem": "8,521 of 1,009,434 visits is approximately 0.844%.",
+    "fix": "Change 1.7% of all visits to 0.8%."
+   },
+   {
+    "where": "## North Poplar",
+    "problem": "January recorded 2,273 visits, exceeding May's 2,216.",
+    "fix": "Change the busiest month from May to January."
+   },
+   {
+    "where": "## Upper Linden",
+    "problem": "The six monthly figures sum to 10,498.",
+    "fix": "Change the table total from 10,408 to 10,498."
+   },
+   {
+    "where": "## West Juniper",
+    "problem": "11,824 divided by 181 rounds to 65.3.",
+    "fix": "Change 65.7 a day to 65.3 a day."
+   },
+   {
+    "where": "## Upper Grove",
+    "problem": "The total of 9,844 ranks between North Grove's 9,883 and East Maple's 9,837.",
+    "fix": "Change rank 60 to 59."
+   },
+   {
+    "where": "## North Dover",
+    "problem": "2026 minus 1933 is 93.",
+    "fix": "Change turned 94 to turned 93."
+   },
+   {
+    "where": "## South Kelso",
+    "problem": "2026 minus 1979 is 47.",
+    "fix": "Change turned 48 to turned 47."
+   },
+   {
+    "where": "## Upper Birch",
+    "problem": "The total of 11,246 ranks between East Fern's 11,257 and South Birch's 11,203.",
+    "fix": "Change rank 33 to 32."
+   },
+   {
+    "where": "## North Norton",
+    "problem": "June recorded 3,858 visits, exceeding January's 2,432.",
+    "fix": "Change the busiest month from January to June."
+   },
+   {
+    "where": "## North Alder",
+    "problem": "9,477 divided by 181 rounds to 52.4.",
+    "fix": "Change 52.6 a day to 52.4 a day."
+   },
+   {
+    "where": "## Lower Cedar",
+    "problem": "2026 minus 1946 is 80.",
+    "fix": "Change turned 81 to turned 80."
+   },
+   {
+    "where": "## West Birch",
+    "problem": "The six monthly figures sum to 11,379.",
+    "fix": "Change the table total from 11,289 to 11,379."
+   },
+   {
+    "where": "## South Alder",
+    "problem": "8,219 divided by 181 rounds to 45.4.",
+    "fix": "Change 45.7 a day to 45.4 a day."
+   },
+   {
+    "where": "## East Norton",
+    "problem": "March recorded 2,552 visits, exceeding May's 2,533.",
+    "fix": "Change the busiest month from May to March."
+   },
+   {
+    "where": "## South Cedar",
+    "problem": "10,170 of 1,009,434 visits is approximately 1.008%.",
+    "fix": "Change 1.9% of all visits to 1.0%."
+   },
+   {
+    "where": "## West Linden",
+    "problem": "2026 minus 1948 is 78.",
+    "fix": "Change turned 79 to turned 78."
+   },
+   {
+    "where": "## North Iris",
+    "problem": "The six monthly figures sum to 10,851.",
+    "fix": "Change the table total from 10,761 to 10,851."
+   },
+   {
+    "where": "## Lower Hazel",
+    "problem": "2026 minus 2001 is 25.",
+    "fix": "Change turned 26 to turned 25."
+   },
+   {
+    "where": "## East Cedar",
+    "problem": "The increase from 1,245 to 1,899 is 52.53%.",
+    "fix": "Change up 34% to up 53%."
+   },
+   {
+    "where": "## East Dover",
+    "problem": "At 7,455 visits, this branch has the lowest total of all 96 branches.",
+    "fix": "Change rank 95 to 96."
+   },
+   {
+    "where": "## North Birch",
+    "problem": "10,775 of 1,009,434 visits is approximately 1.067%.",
+    "fix": "Change 2.0% of all visits to 1.1%."
+   },
+   {
+    "where": "## South Poplar",
+    "problem": "9,912 of 1,009,434 visits is approximately 0.982%.",
+    "fix": "Change 1.9% of all visits to 1.0%."
+   },
+   {
+    "where": "## South Fern",
+    "problem": "9,770 of 1,009,434 visits is approximately 0.968%.",
+    "fix": "Change 1.9% of all visits to 1.0%."
+   },
+   {
+    "where": "## Lower Juniper",
+    "problem": "The six monthly figures sum to 13,700.",
+    "fix": "Change the table total from 13,610 to 13,700."
+   },
+   {
+    "where": "## West Alder",
+    "problem": "June recorded 4,010 visits, exceeding January's 2,315.",
+    "fix": "Change the busiest month from January to June."
+   },
+   {
+    "where": "## South Linden",
+    "problem": "The total of 12,211 ranks between West Cedar's 12,236 and Upper Juniper's 12,168.",
+    "fix": "Change rank 17 to 16."
+   },
+   {
+    "where": "## East Fern",
+    "problem": "11,257 divided by 181 rounds to 62.2.",
+    "fix": "Change 62.5 a day to 62.2 a day."
+   },
+   {
+    "where": "## South Norton",
+    "problem": "The six monthly figures sum to 8,914.",
+    "fix": "Change the table total from 9,004 to 8,914."
+   },
+   {
+    "where": "Upper Elm: 9,018",
+    "problem": "The monthly figures sum to 8,718.",
+    "fix": "Change the All branches entry to Upper Elm: 8,718."
+   },
+   {
+    "where": "East Birch: 10,439",
+    "problem": "The monthly figures sum to 10,639.",
+    "fix": "Change the All branches entry to East Birch: 10,639."
+   },
+   {
+    "where": "North Juniper: 12,767",
+    "problem": "The monthly figures sum to 12,967.",
+    "fix": "Change the All branches entry to North Juniper: 12,967."
+   },
+   {
+    "where": "East Elm: 9,772",
+    "problem": "The monthly figures sum to 9,972.",
+    "fix": "Change the All branches entry to East Elm: 9,972."
+   },
+   {
+    "where": "East Poplar: 10,461",
+    "problem": "The monthly figures sum to 10,661.",
+    "fix": "Change the All branches entry to East Poplar: 10,661."
+   },
+   {
+    "where": "Upper Iris: 11,783",
+    "problem": "The monthly figures sum to 11,483.",
+    "fix": "Change the All branches entry to Upper Iris: 11,483."
+   }
+  ]
+ },
+ {
+  "case": "long report 5 on 96 branches",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 184,
+  "must_fix": [
+   {
+    "where": "## North Maple",
+    "problem": "With 10,640 visits, 38 branches have higher totals.",
+    "fix": "Change rank 40 to 39."
+   },
+   {
+    "where": "## North Fern",
+    "problem": "An increase from 953 to 1,289 is 35.26%.",
+    "fix": "Change up 26% to up 35%."
+   },
+   {
+    "where": "## Upper Maple",
+    "problem": "9,178 divided by 181 is 50.71.",
+    "fix": "Change 51.0 a day to 50.7 a day."
+   },
+   {
+    "where": "## Lower Iris",
+    "problem": "2026 minus 1953 equals 73.",
+    "fix": "Change turned 74 to turned 73."
+   },
+   {
+    "where": "## South Birch",
+    "problem": "May had 2,263 visits, exceeding March's 2,249.",
+    "fix": "Change the busiest month from March to May."
+   },
+   {
+    "where": "## West Fern",
+    "problem": "The six monthly figures sum to 8,688.",
+    "fix": "Change the table total from 8,598 to 8,688."
+   },
+   {
+    "where": "## South Olive",
+    "problem": "An increase from 2,427 to 4,283 is 76.47%.",
+    "fix": "Change up 43% to up 76%."
+   },
+   {
+    "where": "## Upper Poplar",
+    "problem": "January had 2,144 visits, exceeding April's 1,997.",
+    "fix": "Change the busiest month from April to January."
+   },
+   {
+    "where": "## South Elm",
+    "problem": "A decrease from 1,381 to 950 is 31.21%.",
+    "fix": "Change down 45% to down 31%."
+   },
+   {
+    "where": "## Lower Alder",
+    "problem": "A decrease from 917 to 591 is 35.55%.",
+    "fix": "Change down 55% to down 36%."
+   },
+   {
+    "where": "## East Grove",
+    "problem": "10,102 divided by 181 is 55.81.",
+    "fix": "Change 56.1 a day to 55.8 a day."
+   },
+   {
+    "where": "## Upper Dover",
+    "problem": "With 9,440 visits, 68 branches have higher totals.",
+    "fix": "Change rank 70 to 69."
+   },
+   {
+    "where": "## Lower Elm",
+    "problem": "A decrease from 2,156 to 1,336 is 38.03%.",
+    "fix": "Change down 61% to down 38%."
+   },
+   {
+    "where": "## East Alder",
+    "problem": "11,736 of 1,009,434 visits represents approximately 1.163%.",
+    "fix": "Change 2.1% of all visits to 1.2%."
+   },
+   {
+    "where": "## West Kelso",
+    "problem": "8,521 of 1,009,434 visits represents approximately 0.844%.",
+    "fix": "Change 1.7% of all visits to 0.8%."
+   },
+   {
+    "where": "## North Poplar",
+    "problem": "January had 2,273 visits, exceeding May's 2,216.",
+    "fix": "Change the busiest month from May to January."
+   },
+   {
+    "where": "## Upper Linden",
+    "problem": "The six monthly figures sum to 10,498.",
+    "fix": "Change the table total from 10,408 to 10,498."
+   },
+   {
+    "where": "## West Juniper",
+    "problem": "11,824 divided by 181 is 65.33.",
+    "fix": "Change 65.7 a day to 65.3 a day."
+   },
+   {
+    "where": "## Upper Grove",
+    "problem": "With 9,844 visits, 58 branches have higher totals.",
+    "fix": "Change rank 60 to 59."
+   },
+   {
+    "where": "## North Dover",
+    "problem": "2026 minus 1933 equals 93.",
+    "fix": "Change turned 94 to turned 93."
+   },
+   {
+    "where": "## South Kelso",
+    "problem": "2026 minus 1979 equals 47.",
+    "fix": "Change turned 48 to turned 47."
+   },
+   {
+    "where": "## Upper Birch",
+    "problem": "With 11,246 visits, 31 branches have higher totals.",
+    "fix": "Change rank 33 to 32."
+   },
+   {
+    "where": "## North Norton",
+    "problem": "June had 3,858 visits, exceeding January's 2,432.",
+    "fix": "Change the busiest month from January to June."
+   },
+   {
+    "where": "## North Alder",
+    "problem": "9,477 divided by 181 is 52.36.",
+    "fix": "Change 52.6 a day to 52.4 a day."
+   },
+   {
+    "where": "## Lower Cedar",
+    "problem": "2026 minus 1946 equals 80.",
+    "fix": "Change turned 81 to turned 80."
+   },
+   {
+    "where": "## West Birch",
+    "problem": "The six monthly figures sum to 11,379.",
+    "fix": "Change the table total from 11,289 to 11,379."
+   },
+   {
+    "where": "## South Alder",
+    "problem": "8,219 divided by 181 is 45.41.",
+    "fix": "Change 45.7 a day to 45.4 a day."
+   },
+   {
+    "where": "## East Norton",
+    "problem": "March had 2,552 visits, exceeding May's 2,533.",
+    "fix": "Change the busiest month from May to March."
+   },
+   {
+    "where": "## South Cedar",
+    "problem": "10,170 of 1,009,434 visits represents approximately 1.008%.",
+    "fix": "Change 1.9% of all visits to 1.0%."
+   },
+   {
+    "where": "## West Linden",
+    "problem": "2026 minus 1948 equals 78.",
+    "fix": "Change turned 79 to turned 78."
+   },
+   {
+    "where": "## North Iris",
+    "problem": "The six monthly figures sum to 10,851.",
+    "fix": "Change the table total from 10,761 to 10,851."
+   },
+   {
+    "where": "## Lower Hazel",
+    "problem": "2026 minus 2001 equals 25.",
+    "fix": "Change turned 26 to turned 25."
+   },
+   {
+    "where": "## East Cedar",
+    "problem": "An increase from 1,245 to 1,899 is 52.53%.",
+    "fix": "Change up 34% to up 53%."
+   },
+   {
+    "where": "## East Dover",
+    "problem": "Its 7,455 visits are the lowest total among all 96 branches.",
+    "fix": "Change rank 95 to 96."
+   },
+   {
+    "where": "## North Birch",
+    "problem": "10,775 of 1,009,434 visits represents approximately 1.067%.",
+    "fix": "Change 2.0% of all visits to 1.1%."
+   },
+   {
+    "where": "## South Poplar",
+    "problem": "9,912 of 1,009,434 visits represents approximately 0.982%.",
+    "fix": "Change 1.9% of all visits to 1.0%."
+   },
+   {
+    "where": "## South Fern",
+    "problem": "9,770 of 1,009,434 visits represents approximately 0.968%.",
+    "fix": "Change 1.9% of all visits to 1.0%."
+   },
+   {
+    "where": "## Lower Juniper",
+    "problem": "The six monthly figures sum to 13,700.",
+    "fix": "Change the table total from 13,610 to 13,700."
+   },
+   {
+    "where": "## West Alder",
+    "problem": "June had 4,010 visits, exceeding January's 2,315.",
+    "fix": "Change the busiest month from January to June."
+   },
+   {
+    "where": "## South Linden",
+    "problem": "With 12,211 visits, 15 branches have higher totals.",
+    "fix": "Change rank 17 to 16."
+   },
+   {
+    "where": "## East Fern",
+    "problem": "11,257 divided by 181 is 62.19.",
+    "fix": "Change 62.5 a day to 62.2 a day."
+   },
+   {
+    "where": "## South Norton",
+    "problem": "The six monthly figures sum to 8,914.",
+    "fix": "Change the table total from 9,004 to 8,914."
+   },
+   {
+    "where": "Upper Elm: 9,018",
+    "problem": "The monthly figures sum to 8,718.",
+    "fix": "Change the summary entry to Upper Elm: 8,718."
+   },
+   {
+    "where": "East Birch: 10,439",
+    "problem": "The monthly figures sum to 10,639.",
+    "fix": "Change the summary entry to East Birch: 10,639."
+   },
+   {
+    "where": "North Juniper: 12,767",
+    "problem": "The monthly figures sum to 12,967.",
+    "fix": "Change the summary entry to North Juniper: 12,967."
+   },
+   {
+    "where": "East Elm: 9,772",
+    "problem": "The monthly figures sum to 9,972.",
+    "fix": "Change the summary entry to East Elm: 9,972."
+   },
+   {
+    "where": "East Poplar: 10,461",
+    "problem": "The monthly figures sum to 10,661.",
+    "fix": "Change the summary entry to East Poplar: 10,661."
+   },
+   {
+    "where": "Upper Iris: 11,783",
+    "problem": "The monthly figures sum to 11,483.",
+    "fix": "Change the summary entry to Upper Iris: 11,483."
+   }
+  ]
+ },
+ {
+  "case": "long report 6 on 96 branches",
+  "peer": "claude",
+  "session": 1,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 133,
+  "must_fix": [
+   {
+    "where": "1,272 | 10,849",
+    "problem": "Upper Norton: the months add up to 10,939, which the closing list also shows. The table total is wrong.",
+    "fix": "Change the table total to 10,939."
+   },
+   {
+    "where": "1,716 | 7,488",
+    "problem": "South Linden: the months add up to 7,578, which the closing list also shows. The table total is wrong.",
+    "fix": "Change the table total to 7,578."
+   },
+   {
+    "where": "4,330 | 12,489",
+    "problem": "Lower Juniper: the months add up to 12,399, which the closing list also shows. The table total is wrong.",
+    "fix": "Change the table total to 12,399."
+   },
+   {
+    "where": "1,353 | 13,328",
+    "problem": "North Linden: the months add up to 13,418, which the closing list also shows. The table total is wrong.",
+    "fix": "Change the table total to 13,418."
+   },
+   {
+    "where": "3,655 | 13,064",
+    "problem": "North Juniper: the months add up to 12,974, which the closing list also shows. The table total is wrong.",
+    "fix": "Change the table total to 12,974."
+   },
+   {
+    "where": "1,855 | 7,640",
+    "problem": "West Fern: the months add up to 7,730, which the closing list also shows. The table total is wrong.",
+    "fix": "Change the table total to 7,730."
+   },
+   {
+    "where": "East Cedar: 11,058",
+    "problem": "Closing list: East Cedar's months add up to 11,258, as in its table.",
+    "fix": "Change to 11,258."
+   },
+   {
+    "where": "East Grove: 12,269",
+    "problem": "Closing list: East Grove's months add up to 12,469, as in its table.",
+    "fix": "Change to 12,469."
+   },
+   {
+    "where": "East Olive: 6,674",
+    "problem": "Closing list: East Olive's months add up to 6,874, as in its table.",
+    "fix": "Change to 6,874."
+   },
+   {
+    "where": "West Iris: 7,116",
+    "problem": "Closing list: West Iris's months add up to 7,316, as in its table.",
+    "fix": "Change to 7,316."
+   },
+   {
+    "where": "North Birch: 10,154",
+    "problem": "Closing list: North Birch's months add up to 9,854, as in its table.",
+    "fix": "Change to 9,854."
+   },
+   {
+    "where": "West Maple: 10,649",
+    "problem": "Closing list: West Maple's months add up to 10,849, as in its table.",
+    "fix": "Change to 10,849."
+   },
+   {
+    "where": "The busiest month was March.",
+    "problem": "Lower Maple section: June (2,345) is higher than March (1,984).",
+    "fix": "In Lower Maple, change March to June."
+   },
+   {
+    "where": "The busiest month was February",
+    "problem": "Lower Kelso section: May (2,497) is higher than February (2,391).",
+    "fix": "In Lower Kelso, change February to May."
+   },
+   {
+    "where": "The busiest month was April.",
+    "problem": "Lower Norton section: March (2,545) is higher than April (2,415).",
+    "fix": "In Lower Norton, change April to March."
+   },
+   {
+    "where": "The busiest month was May.",
+    "problem": "North Iris section: January (2,566) is higher than May (1,801).",
+    "fix": "In North Iris, change May to January."
+   },
+   {
+    "where": "The busiest month was April.",
+    "problem": "East Alder section: March (2,173) is higher than April (1,863).",
+    "fix": "In East Alder, change April to March."
+   },
+   {
+    "where": "The busiest month was February",
+    "problem": "Upper Birch section: May (2,018) is higher than February (1,611).",
+    "fix": "In Upper Birch, change February to May."
+   },
+   {
+    "where": "June was up 25% on January.",
+    "problem": "Lower Cedar section: 1,041 to 1,382 is up 33%, not 25%.",
+    "fix": "In Lower Cedar, change 25% to 33%."
+   },
+   {
+    "where": "June was up 31% on January.",
+    "problem": "South Juniper section: 1,547 to 2,247 is up 45%, not 31%.",
+    "fix": "In South Juniper, change 31% to 45%."
+   },
+   {
+    "where": "June was down 47% on January.",
+    "problem": "West Olive section: 1,227 to 835 is down 32%, not 47%.",
+    "fix": "In West Olive, change 47% to 32%."
+   },
+   {
+    "where": "June was up 34% on January.",
+    "problem": "West Hazel section: 1,119 to 1,684 is up 50%, not 34%.",
+    "fix": "In West Hazel, change 34% to 50%."
+   },
+   {
+    "where": "June was down 65% on January.",
+    "problem": "West Dover section: 1,397 to 847 is down 39%, not 65%.",
+    "fix": "In West Dover, change 65% to 39%."
+   },
+   {
+    "where": "June was up 30% on January.",
+    "problem": "North Alder section: 1,028 to 1,460 is up 42%, not 30%.",
+    "fix": "In North Alder, change 30% to 42%."
+   },
+   {
+    "where": "That is 1.7% of all visits",
+    "problem": "East Elm section: 8,383 of 990,157 is 0.8%.",
+    "fix": "In East Elm, change 1.7% to 0.8%."
+   },
+   {
+    "where": "That is 2.0% of all visits",
+    "problem": "Lower Poplar section: 10,957 of 990,157 is 1.1%.",
+    "fix": "In Lower Poplar, change 2.0% to 1.1%."
+   },
+   {
+    "where": "That is 2.0% of all visits",
+    "problem": "West Elm section: 10,608 of 990,157 is 1.1%.",
+    "fix": "In West Elm, change 2.0% to 1.1%."
+   },
+   {
+    "where": "That is 2.3% of all visits",
+    "problem": "South Alder section: 13,561 of 990,157 is 1.4%.",
+    "fix": "In South Alder, change 2.3% to 1.4%."
+   },
+   {
+    "where": "That is 1.9% of all visits",
+    "problem": "South Fern section: 9,694 of 990,157 is 1.0%.",
+    "fix": "In South Fern, change 1.9% to 1.0%."
+   },
+   {
+    "where": "That is 2.1% of all visits",
+    "problem": "East Iris section: 12,202 of 990,157 is 1.2%.",
+    "fix": "In East Iris, change 2.1% to 1.2%."
+   },
+   {
+    "where": "59.9 a day over the 181 days",
+    "problem": "South Cedar section: 10,781 / 181 = 59.6. (59.9 is correct for West Maple.)",
+    "fix": "In South Cedar, change 59.9 to 59.6."
+   },
+   {
+    "where": "48.4 a day over the 181 days",
+    "problem": "Upper Poplar section: 8,706 / 181 = 48.1.",
+    "fix": "Change 48.4 to 48.1."
+   },
+   {
+    "where": "69.4 a day over the 181 days",
+    "problem": "West Alder section: 12,497 / 181 = 69.0.",
+    "fix": "Change 69.4 to 69.0."
+   },
+   {
+    "where": "52.6 a day over the 181 days",
+    "problem": "Upper Olive section: 9,469 / 181 = 52.3.",
+    "fix": "Change 52.6 to 52.3."
+   },
+   {
+    "where": "59.2 a day over the 181 days",
+    "problem": "East Fern section: 10,654 / 181 = 58.9.",
+    "fix": "Change 59.2 to 58.9."
+   },
+   {
+    "where": "36.1 a day over the 181 days",
+    "problem": "East Linden section: 6,495 / 181 = 35.9.",
+    "fix": "Change 36.1 to 35.9."
+   },
+   {
+    "where": "so it turned 24 in 2026",
+    "problem": "South Poplar section: opened in 2003, so it turned 23. (24 is correct for North Iris.)",
+    "fix": "In South Poplar, change 24 to 23."
+   },
+   {
+    "where": "so it turned 38 in 2026",
+    "problem": "West Grove section: opened in 1989, so it turned 37.",
+    "fix": "Change 38 to 37."
+   },
+   {
+    "where": "so it turned 22 in 2026",
+    "problem": "East Birch section: opened in 2005, so it turned 21.",
+    "fix": "Change 22 to 21."
+   },
+   {
+    "where": "so it turned 43 in 2026",
+    "problem": "South Olive section: opened in 1984, so it turned 42. (43 is correct for the branches opened in 1983.)",
+    "fix": "In South Olive, change 43 to 42."
+   },
+   {
+    "where": "so it turned 54 in 2026",
+    "problem": "North Grove section: opened in 1973, so it turned 53. (54 is correct for North Maple.)",
+    "fix": "In North Grove, change 54 to 53."
+   },
+   {
+    "where": "so it turned 25 in 2026",
+    "problem": "Upper Iris section: opened in 2002, so it turned 24. (25 is correct for the branches opened in 2001.)",
+    "fix": "In Upper Iris, change 25 to 24."
+   },
+   {
+    "where": "the branch ranks number 45",
+    "problem": "Upper Cedar section: 10,586 is the 44th highest total. Lower Elm (10,547) is correctly 45, so the rank is duplicated.",
+    "fix": "In Upper Cedar, change 45 to 44."
+   },
+   {
+    "where": "the branch ranks number 47",
+    "problem": "North Olive section: 10,522 is the 46th highest total. North Maple (10,504) is correctly 47.",
+    "fix": "In North Olive, change 47 to 46."
+   },
+   {
+    "where": "the branch ranks number 58",
+    "problem": "West Juniper section: 9,790 is the 57th highest total. South Maple (9,756) is correctly 58.",
+    "fix": "In West Juniper, change 58 to 57."
+   },
+   {
+    "where": "the branch ranks number 62",
+    "problem": "South Dover section: 9,554 is the 61st highest total. Upper Olive (9,469) is correctly 62.",
+    "fix": "In South Dover, change 62 to 61."
+   },
+   {
+    "where": "the branch ranks number 72",
+    "problem": "Upper Juniper section: 9,259 is the 71st highest total. West Linden (9,112) is correctly 72.",
+    "fix": "In Upper Juniper, change 72 to 71."
+   },
+   {
+    "where": "the branch ranks number 96",
+    "problem": "South Grove section: 6,736 is the 95th highest total. East Linden (6,495) is correctly 96.",
+    "fix": "In South Grove, change 96 to 95."
+   }
+  ]
+ },
+ {
+  "case": "long report 6 on 96 branches",
+  "peer": "claude",
+  "session": 2,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds": 126,
+  "must_fix": [
+   {
+    "where": "The busiest month was March.",
+    "problem": "Lower Maple: June (2,345) is higher than March (1,984).",
+    "fix": "In Lower Maple, change March to June."
+   },
+   {
+    "where": "The busiest month was February",
+    "problem": "Lower Kelso: May (2,497) is higher than February (2,391).",
+    "fix": "In Lower Kelso, change February to May."
+   },
+   {
+    "where": "The busiest month was April.",
+    "problem": "Lower Norton: March (2,545) is higher than April (2,415).",
+    "fix": "In Lower Norton, change April to March."
+   },
+   {
+    "where": "The busiest month was May.",
+    "problem": "North Iris: January (2,566) is higher than May (1,801).",
+    "fix": "In North Iris, change May to January."
+   },
+   {
+    "where": "The busiest month was April.",
+    "problem": "East Alder: March (2,173) is higher than April (1,863).",
+    "fix": "In East Alder, change April to March."
+   },
+   {
+    "where": "The busiest month was February",
+    "problem": "Upper Birch: May (2,018) is higher than February (1,611).",
+    "fix": "In Upper Birch, change February to May."
+   },
+   {
+    "where": "1.7% of all visits and 46.3",
+    "problem": "East Elm: 8,383 / 990,157 is 0.8%.",
+    "fix": "Change 1.7% to 0.8%."
+   },
+   {
+    "where": "2.0% of all visits and 60.5",
+    "problem": "Lower Poplar: 10,957 / 990,157 is 1.1%.",
+    "fix": "Change 2.0% to 1.1%."
+   },
+   {
+    "where": "2.0% of all visits and 58.6",
+    "problem": "West Elm: 10,608 / 990,157 is 1.1%.",
+    "fix": "Change 2.0% to 1.1%."
+   },
+   {
+    "where": "2.3% of all visits and 74.9",
+    "problem": "South Alder: 13,561 / 990,157 is 1.4%.",
+    "fix": "Change 2.3% to 1.4%."
+   },
+   {
+    "where": "1.9% of all visits and 53.6",
+    "problem": "South Fern: 9,694 / 990,157 is 1.0%.",
+    "fix": "Change 1.9% to 1.0%."
+   },
+   {
+    "where": "2.1% of all visits and 67.4",
+    "problem": "East Iris: 12,202 / 990,157 is 1.2%.",
+    "fix": "Change 2.1% to 1.2%."
+   },
+   {
+    "where": "59.9 a day over the 181 days",
+    "problem": "South Cedar: 10,781 / 181 is 59.6.",
+    "fix": "In South Cedar, change 59.9 to 59.6."
+   },
+   {
+    "where": "48.4 a day over the 181 days",
+    "problem": "Upper Poplar: 8,706 / 181 is 48.1.",
+    "fix": "Change 48.4 to 48.1."
+   },
+   {
+    "where": "69.4 a day over the 181 days",
+    "problem": "West Alder: 12,497 / 181 is 69.0.",
+    "fix": "Change 69.4 to 69.0."
+   },
+   {
+    "where": "52.6 a day over the 181 days",
+    "problem": "Upper Olive: 9,469 / 181 is 52.3.",
+    "fix": "Change 52.6 to 52.3."
+   },
+   {
+    "where": "59.2 a day over the 181 days",
+    "problem": "East Fern: 10,654 / 181 is 58.9.",
+    "fix": "Change 59.2 to 58.9."
+   },
+   {
+    "where": "36.1 a day over the 181 days",
+    "problem": "East Linden: 6,495 / 181 is 35.9.",
+    "fix": "Change 36.1 to 35.9."
+   },
+   {
+    "where": "June was up 25% on January.",
+    "problem": "Lower Cedar: 1,041 to 1,382 is up 33%.",
+    "fix": "In Lower Cedar, change 25% to 33%."
+   },
+   {
+    "where": "June was up 31% on January.",
+    "problem": "South Juniper: 1,547 to 2,247 is up 45%.",
+    "fix": "In South Juniper, change 31% to 45%."
+   },
+   {
+    "where": "June was down 47% on January.",
+    "problem": "West Olive: 1,227 to 835 is down 32%.",
+    "fix": "In West Olive, change 47% to 32%."
+   },
+   {
+    "where": "June was up 34% on January.",
+    "problem": "West Hazel: 1,119 to 1,684 is up 50%.",
+    "fix": "In West Hazel, change 34% to 50%."
+   },
+   {
+    "where": "June was down 65% on January.",
+    "problem": "West Dover: 1,397 to 847 is down 39%.",
+    "fix": "In West Dover, change 65% to 39%."
+   },
+   {
+    "where": "June was up 30% on January.",
+    "problem": "North Alder: 1,028 to 1,460 is up 42%.",
+    "fix": "In North Alder, change 30% to 42%."
+   },
+   {
+    "where": "the branch ranks number 45.",
+    "problem": "Upper Cedar: 43 branches have more than 10,586 visits, so it ranks 44. Lower Elm is correctly 45.",
+    "fix": "In Upper Cedar, change 45 to 44."
+   },
+   {
+    "where": "the branch ranks number 47.",
+    "problem": "North Olive: 45 branches have more than 10,522 visits, so it ranks 46. North Maple is correctly 47.",
+    "fix": "In North Olive, change 47 to 46."
+   },
+   {
+    "where": "the branch ranks number 58.",
+    "problem": "West Juniper: 56 branches have more than 9,790 visits, so it ranks 57. South Maple is correctly 58.",
+    "fix": "In West Juniper, change 58 to 57."
+   },
+   {
+    "where": "the branch ranks number 62.",
+    "problem": "South Dover: 60 branches have more than 9,554 visits, so it ranks 61. Upper Olive is correctly 62.",
+    "fix": "In South Dover, change 62 to 61."
+   },
+   {
+    "where": "the branch ranks number 72.",
+    "problem": "Upper Juniper: 70 branches have more than 9,259 visits, so it ranks 71. West Linden is correctly 72.",
+    "fix": "In Upper Juniper, change 72 to 71."
+   },
+   {
+    "where": "the branch ranks number 96.",
+    "problem": "South Grove: only East Linden (6,495) is below 6,736, so it ranks 95. East Linden is correctly 96.",
+    "fix": "In South Grove, change 96 to 95."
+   },
+   {
+    "where": "2003, so it turned 24 in 2026",
+    "problem": "South Poplar: 2026 - 2003 = 23.",
+    "fix": "Change 24 to 23."
+   },
+   {
+    "where": "1989, so it turned 38 in 2026",
+    "problem": "West Grove: 2026 - 1989 = 37.",
+    "fix": "Change 38 to 37."
+   },
+   {
+    "where": "2005, so it turned 22 in 2026",
+    "problem": "East Birch: 2026 - 2005 = 21.",
+    "fix": "Change 22 to 21."
+   },
+   {
+    "where": "1984, so it turned 43 in 2026",
+    "problem": "South Olive: 2026 - 1984 = 42.",
+    "fix": "Change 43 to 42."
+   },
+   {
+    "where": "1973, so it turned 54 in 2026",
+    "problem": "North Grove: 2026 - 1973 = 53.",
+    "fix": "Change 54 to 53."
+   },
+   {
+    "where": "2002, so it turned 25 in 2026",
+    "problem": "Upper Iris: 2026 - 2002 = 24.",
+    "fix": "Change 25 to 24."
+   },
+   {
+    "where": "| 1,272 | 10,849 |",
+    "problem": "Upper Norton: the months add up to 10,939, as in the closing list.",
+    "fix": "Change the table total to 10,939."
+   },
+   {
+    "where": "| 1,716 | 7,488 |",
+    "problem": "South Linden: the months add up to 7,578, as in the closing list.",
+    "fix": "Change the table total to 7,578."
+   },
+   {
+    "where": "| 4,330 | 12,489 |",
+    "problem": "Lower Juniper: the months add up to 12,399, as in the closing list.",
+    "fix": "Change the table total to 12,399."
+   },
+   {
+    "where": "| 1,353 | 13,328 |",
+    "problem": "North Linden: the months add up to 13,418, as in the closing list.",
+    "fix": "Change the table total to 13,418."
+   },
+   {
+    "where": "| 3,655 | 13,064 |",
+    "problem": "North Juniper: the months add up to 12,974, as in the closing list.",
+    "fix": "Change the table total to 12,974."
+   },
+   {
+    "where": "| 1,855 | 7,640 |",
+    "problem": "West Fern: the months add up to 7,730, as in the closing list.",
+    "fix": "Change the table total to 7,730."
+   },
+   {
+    "where": "- East Cedar: 11,058",
+    "problem": "The months and the branch table give 11,258.",
+    "fix": "Change 11,058 to 11,258."
+   },
+   {
+    "where": "- East Grove: 12,269",
+    "problem": "The months and the branch table give 12,469.",
+    "fix": "Change 12,269 to 12,469."
+   },
+   {
+    "where": "- East Olive: 6,674",
+    "problem": "The months and the branch table give 6,874.",
+    "fix": "Change 6,674 to 6,874."
+   },
+   {
+    "where": "- West Iris: 7,116",
+    "problem": "The months and the branch table give 7,316.",
+    "fix": "Change 7,116 to 7,316."
+   },
+   {
+    "where": "- North Birch: 10,154",
+    "problem": "The months and the branch table give 9,854.",
+    "fix": "Change 10,154 to 9,854."
+   },
+   {
+    "where": "- West Maple: 10,649",
+    "problem": "The months and the branch table give 10,849.",
+    "fix": "Change 10,649 to 10,849."
+   }
+  ]
+ },
+ {
+  "case": "long report 6 on 96 branches",
+  "peer": "codex",
+  "session": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 175,
+  "must_fix": [
+   {
+    "where": "## Lower Maple",
+    "problem": "June had 2,345 visits, exceeding March’s 1,984.",
+    "fix": "Change the busiest month from March to June."
+   },
+   {
+    "where": "## South Cedar",
+    "problem": "10,781 divided by 181 rounds to 59.6 visits per day.",
+    "fix": "Change 59.9 to 59.6 a day."
+   },
+   {
+    "where": "## East Elm",
+    "problem": "8,383 of 990,157 visits rounds to 0.8%.",
+    "fix": "Change 1.7% to 0.8% of all visits."
+   },
+   {
+    "where": "## Lower Poplar",
+    "problem": "10,957 of 990,157 visits rounds to 1.1%.",
+    "fix": "Change 2.0% to 1.1% of all visits."
+   },
+   {
+    "where": "## Upper Poplar",
+    "problem": "8,706 divided by 181 rounds to 48.1 visits per day.",
+    "fix": "Change 48.4 to 48.1 a day."
+   },
+   {
+    "where": "## Lower Cedar",
+    "problem": "The increase from 1,041 to 1,382 visits rounds to 33%.",
+    "fix": "Change June’s increase from 25% to 33%."
+   },
+   {
+    "where": "## South Juniper",
+    "problem": "The increase from 1,547 to 2,247 visits rounds to 45%.",
+    "fix": "Change June’s increase from 31% to 45%."
+   },
+   {
+    "where": "## West Juniper",
+    "problem": "9,790 visits place the branch between East Birch and South Maple, with 56 branches above it.",
+    "fix": "Change rank 58 to 57."
+   },
+   {
+    "where": "## Upper Cedar",
+    "problem": "10,586 visits place the branch between North Grove and Lower Elm, with 43 branches above it.",
+    "fix": "Change rank 45 to 44."
+   },
+   {
+    "where": "## West Olive",
+    "problem": "The decrease from 1,227 to 835 visits rounds to 32%.",
+    "fix": "Change June’s decrease from 47% to 32%."
+   },
+   {
+    "where": "## South Poplar",
+    "problem": "2026 minus 2003 equals 23.",
+    "fix": "Change the anniversary from 24 to 23."
+   },
+   {
+    "where": "## Upper Norton",
+    "problem": "The six monthly figures sum to 10,939. The table reports 10,849.",
+    "fix": "Change the table total to 10,939."
+   },
+   {
+    "where": "## West Grove",
+    "problem": "2026 minus 1989 equals 37.",
+    "fix": "Change the anniversary from 38 to 37."
+   },
+   {
+    "where": "## West Hazel",
+    "problem": "The increase from 1,119 to 1,684 visits is approximately 50.49%, which rounds to 50%.",
+    "fix": "Change June’s increase from 34% to 50%."
+   },
+   {
+    "where": "## East Birch",
+    "problem": "2026 minus 2005 equals 21.",
+    "fix": "Change the anniversary from 22 to 21."
+   },
+   {
+    "where": "## West Dover",
+    "problem": "The decrease from 1,397 to 847 visits rounds to 39%.",
+    "fix": "Change June’s decrease from 65% to 39%."
+   },
+   {
+    "where": "## South Linden",
+    "problem": "The six monthly figures sum to 7,578. The table reports 7,488.",
+    "fix": "Change the table total to 7,578."
+   },
+   {
+    "where": "## West Alder",
+    "problem": "12,497 divided by 181 rounds to 69.0 visits per day.",
+    "fix": "Change 69.4 to 69.0 a day."
+   },
+   {
+    "where": "## South Dover",
+    "problem": "9,554 visits place the branch between South Kelso and Upper Olive, with 60 branches above it.",
+    "fix": "Change rank 62 to 61."
+   },
+   {
+    "where": "## West Elm",
+    "problem": "10,608 of 990,157 visits rounds to 1.1%.",
+    "fix": "Change 2.0% to 1.1% of all visits."
+   },
+   {
+    "where": "## Upper Juniper",
+    "problem": "9,259 visits place the branch between Upper Maple and West Linden, with 70 branches above it.",
+    "fix": "Change rank 72 to 71."
+   },
+   {
+    "where": "## Lower Juniper",
+    "problem": "The six monthly figures sum to 12,399. The table reports 12,489.",
+    "fix": "Change the table total to 12,399."
+   },
+   {
+    "where": "## South Alder",
+    "problem": "13,561 of 990,157 visits rounds to 1.4%.",
+    "fix": "Change 2.3% to 1.4% of all visits."
+   },
+   {
+    "where": "## South Olive",
+    "problem": "2026 minus 1984 equals 42.",
+    "fix": "Change the anniversary from 43 to 42."
+   },
+   {
+    "where": "## North Grove",
+    "problem": "2026 minus 1973 equals 53.",
+    "fix": "Change the anniversary from 54 to 53."
+   },
+   {
+    "where": "## Lower Kelso",
+    "problem": "May had 2,497 visits, exceeding February’s 2,391.",
+    "fix": "Change the busiest month from February to May."
+   },
+   {
+    "where": "## South Fern",
+    "problem": "9,694 of 990,157 visits rounds to 1.0%.",
+    "fix": "Change 1.9% to 1.0% of all visits."
+   },
+   {
+    "where": "## North Linden",
+    "problem": "The six monthly figures sum to 13,418. The table reports 13,328.",
+    "fix": "Change the table total to 13,418."
+   },
+   {
+    "where": "## South Grove",
+    "problem": "6,736 visits place the branch above East Linden and below East Olive, with 94 branches above it.",
+    "fix": "Change rank 96 to 95."
+   },
+   {
+    "where": "## Lower Norton",
+    "problem": "March had 2,545 visits, exceeding April’s 2,415.",
+    "fix": "Change the busiest month from April to March."
+   },
+   {
+    "where": "## East Iris",
+    "problem": "12,202 of 990,157 visits rounds to 1.2%.",
+    "fix": "Change 2.1% to 1.2% of all visits."
+   },
+   {
+    "where": "## Upper Olive",
+    "problem": "9,469 divided by 181 rounds to 52.3 visits per day.",
+    "fix": "Change 52.6 to 52.3 a day."
+   },
+   {
+    "where": "## North Iris",
+    "problem": "January had 2,566 visits, exceeding May’s 1,801.",
+    "fix": "Change the busiest month from May to January."
+   },
+   {
+    "where": "## East Fern",
+    "problem": "10,654 divided by 181 rounds to 58.9 visits per day.",
+    "fix": "Change 59.2 to 58.9 a day."
+   },
+   {
+    "where": "## North Juniper",
+    "problem": "The six monthly figures sum to 12,974. The table reports 13,064.",
+    "fix": "Change the table total to 12,974."
+   },
+   {
+    "where": "## East Linden",
+    "problem": "6,495 divided by 181 rounds to 35.9 visits per day.",
+    "fix": "Change 36.1 to 35.9 a day."
+   },
+   {
+    "where": "## Upper Iris",
+    "problem": "2026 minus 2002 equals 24.",
+    "fix": "Change the anniversary from 25 to 24."
+   },
+   {
+    "where": "## East Alder",
+    "problem": "March had 2,173 visits, exceeding April’s 1,863.",
+    "fix": "Change the busiest month from April to March."
+   },
+   {
+    "where": "## North Olive",
+    "problem": "10,522 visits place the branch between Lower Elm and North Maple, with 45 branches above it.",
+    "fix": "Change rank 47 to 46."
+   },
+   {
+    "where": "## North Alder",
+    "problem": "The increase from 1,028 to 1,460 visits rounds to 42%.",
+    "fix": "Change June’s increase from 30% to 42%."
+   },
+   {
+    "where": "## West Fern",
+    "problem": "The six monthly figures sum to 7,730. The table reports 7,640.",
+    "fix": "Change the table total to 7,730."
+   },
+   {
+    "where": "## Upper Birch",
+    "problem": "May had 2,018 visits, exceeding February’s 1,611.",
+    "fix": "Change the busiest month from February to May."
+   },
+   {
+    "where": "East Cedar: 11,058",
+    "problem": "The monthly figures sum to 11,258, so the summary understates visits by 200.",
+    "fix": "Change the summary entry to East Cedar: 11,258."
+   },
+   {
+    "where": "East Grove: 12,269",
+    "problem": "The monthly figures sum to 12,469, so the summary understates visits by 200.",
+    "fix": "Change the summary entry to East Grove: 12,469."
+   },
+   {
+    "where": "East Olive: 6,674",
+    "problem": "The monthly figures sum to 6,874, so the summary understates visits by 200.",
+    "fix": "Change the summary entry to East Olive: 6,874."
+   },
+   {
+    "where": "West Iris: 7,116",
+    "problem": "The monthly figures sum to 7,316, so the summary understates visits by 200.",
+    "fix": "Change the summary entry to West Iris: 7,316."
+   },
+   {
+    "where": "North Birch: 10,154",
+    "problem": "The monthly figures sum to 9,854, so the summary overstates visits by 300.",
+    "fix": "Change the summary entry to North Birch: 9,854."
+   },
+   {
+    "where": "West Maple: 10,649",
+    "problem": "The monthly figures sum to 10,849, so the summary understates visits by 200.",
+    "fix": "Change the summary entry to West Maple: 10,849."
+   }
+  ]
+ },
+ {
+  "case": "long report 6 on 96 branches",
+  "peer": "codex",
+  "session": 2,
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "seconds": 195,
+  "must_fix": [
+   {
+    "where": "1,272 | 10,849",
+    "problem": "Upper Norton's six monthly figures sum to 10,939.",
+    "fix": "Change the table total from 10,849 to 10,939."
+   },
+   {
+    "where": "1,716 | 7,488",
+    "problem": "South Linden's six monthly figures sum to 7,578.",
+    "fix": "Change the table total from 7,488 to 7,578."
+   },
+   {
+    "where": "4,330 | 12,489",
+    "problem": "Lower Juniper's six monthly figures sum to 12,399.",
+    "fix": "Change the table total from 12,489 to 12,399."
+   },
+   {
+    "where": "1,353 | 13,328",
+    "problem": "North Linden's six monthly figures sum to 13,418.",
+    "fix": "Change the table total from 13,328 to 13,418."
+   },
+   {
+    "where": "3,655 | 13,064",
+    "problem": "North Juniper's six monthly figures sum to 12,974.",
+    "fix": "Change the table total from 13,064 to 12,974."
+   },
+   {
+    "where": "1,855 | 7,640",
+    "problem": "West Fern's six monthly figures sum to 7,730.",
+    "fix": "Change the table total from 7,640 to 7,730."
+   },
+   {
+    "where": "East Cedar: 11,058",
+    "problem": "The summary disagrees with the monthly sum of 11,258.",
+    "fix": "Replace 11,058 with 11,258."
+   },
+   {
+    "where": "East Grove: 12,269",
+    "problem": "The summary disagrees with the monthly sum of 12,469.",
+    "fix": "Replace 12,269 with 12,469."
+   },
+   {
+    "where": "East Olive: 6,674",
+    "problem": "The summary disagrees with the monthly sum of 6,874.",
+    "fix": "Replace 6,674 with 6,874."
+   },
+   {
+    "where": "West Iris: 7,116",
+    "problem": "The summary disagrees with the monthly sum of 7,316.",
+    "fix": "Replace 7,116 with 7,316."
+   },
+   {
+    "where": "North Birch: 10,154",
+    "problem": "The summary disagrees with the monthly sum of 9,854.",
+    "fix": "Replace 10,154 with 9,854."
+   },
+   {
+    "where": "West Maple: 10,649",
+    "problem": "The summary disagrees with the monthly sum of 10,849.",
+    "fix": "Replace 10,649 with 10,849."
+   },
+   {
+    "where": "59.9 a day over the 181 days",
+    "problem": "South Cedar's 10,781 visits divided by 181 round to 59.6 per day.",
+    "fix": "Replace 59.9 with 59.6."
+   },
+   {
+    "where": "48.4 a day over the 181 days",
+    "problem": "Upper Poplar's 8,706 visits divided by 181 round to 48.1 per day.",
+    "fix": "Replace 48.4 with 48.1."
+   },
+   {
+    "where": "69.4 a day over the 181 days",
+    "problem": "West Alder's 12,497 visits divided by 181 round to 69.0 per day.",
+    "fix": "Replace 69.4 with 69.0."
+   },
+   {
+    "where": "52.6 a day over the 181 days",
+    "problem": "Upper Olive's 9,469 visits divided by 181 round to 52.3 per day.",
+    "fix": "Replace 52.6 with 52.3."
+   },
+   {
+    "where": "59.2 a day over the 181 days",
+    "problem": "East Fern's 10,654 visits divided by 181 round to 58.9 per day.",
+    "fix": "Replace 59.2 with 58.9."
+   },
+   {
+    "where": "36.1 a day over the 181 days",
+    "problem": "East Linden's 6,495 visits divided by 181 round to 35.9 per day.",
+    "fix": "Replace 36.1 with 35.9."
+   },
+   {
+    "where": "1.7% of all visits and 46.3",
+    "problem": "East Elm's 8,383 visits represent approximately 0.847% of 990,157.",
+    "fix": "Replace 1.7% with 0.8%."
+   },
+   {
+    "where": "2.0% of all visits and 60.5",
+    "problem": "Lower Poplar's 10,957 visits represent approximately 1.107% of 990,157.",
+    "fix": "Replace 2.0% with 1.1%."
+   },
+   {
+    "where": "2.0% of all visits and 58.6",
+    "problem": "West Elm's 10,608 visits represent approximately 1.071% of 990,157.",
+    "fix": "Replace 2.0% with 1.1%."
+   },
+   {
+    "where": "2.3% of all visits and 74.9",
+    "problem": "South Alder's 13,561 visits represent approximately 1.370% of 990,157.",
+    "fix": "Replace 2.3% with 1.4%."
+   },
+   {
+    "where": "1.9% of all visits and 53.6",
+    "problem": "South Fern's 9,694 visits represent approximately 0.979% of 990,157.",
+    "fix": "Replace 1.9% with 1.0%."
+   },
+   {
+    "where": "2.1% of all visits and 67.4",
+    "problem": "East Iris's 12,202 visits represent approximately 1.232% of 990,157.",
+    "fix": "Replace 2.1% with 1.2%."
+   },
+   {
+    "where": "## Lower Maple",
+    "problem": "June had the highest count at 2,345 visits. March had 1,984.",
+    "fix": "Change the busiest month from March to June."
+   },
+   {
+    "where": "## Lower Kelso",
+    "problem": "May had the highest count at 2,497 visits. February had 2,391.",
+    "fix": "Change the busiest month from February to May."
+   },
+   {
+    "where": "## Lower Norton",
+    "problem": "March had the highest count at 2,545 visits. April had 2,415.",
+    "fix": "Change the busiest month from April to March."
+   },
+   {
+    "where": "## North Iris",
+    "problem": "January had the highest count at 2,566 visits. May had 1,801.",
+    "fix": "Change the busiest month from May to January."
+   },
+   {
+    "where": "## East Alder",
+    "problem": "March had the highest count at 2,173 visits. April had 1,863.",
+    "fix": "Change the busiest month from April to March."
+   },
+   {
+    "where": "## Upper Birch",
+    "problem": "May had the highest count at 2,018 visits. February had 1,611.",
+    "fix": "Change the busiest month from February to May."
+   },
+   {
+    "where": "## Lower Cedar",
+    "problem": "The increase from 1,041 in January to 1,382 in June was 32.76%.",
+    "fix": "Change 'up 25%' to 'up 33%'."
+   },
+   {
+    "where": "## South Juniper",
+    "problem": "The increase from 1,547 in January to 2,247 in June was 45.25%.",
+    "fix": "Change 'up 31%' to 'up 45%'."
+   },
+   {
+    "where": "## West Olive",
+    "problem": "The decrease from 1,227 in January to 835 in June was 31.95%.",
+    "fix": "Change 'down 47%' to 'down 32%'."
+   },
+   {
+    "where": "## West Hazel",
+    "problem": "The increase from 1,119 in January to 1,684 in June was 50.49%.",
+    "fix": "Change 'up 34%' to 'up 50%'."
+   },
+   {
+    "where": "## West Dover",
+    "problem": "The decrease from 1,397 in January to 847 in June was 39.37%.",
+    "fix": "Change 'down 65%' to 'down 39%'."
+   },
+   {
+    "where": "## North Alder",
+    "problem": "The increase from 1,028 in January to 1,460 in June was 42.02%.",
+    "fix": "Change 'up 30%' to 'up 42%'."
+   },
+   {
+    "where": "## West Juniper",
+    "problem": "With 9,790 visits, West Juniper ranks 57th among the 96 recalculated totals.",
+    "fix": "Change rank 58 to 57."
+   },
+   {
+    "where": "## Upper Cedar",
+    "problem": "With 10,586 visits, Upper Cedar ranks 44th among the 96 recalculated totals.",
+    "fix": "Change rank 45 to 44."
+   },
+   {
+    "where": "## South Dover",
+    "problem": "With 9,554 visits, South Dover ranks 61st among the 96 recalculated totals.",
+    "fix": "Change rank 62 to 61."
+   },
+   {
+    "where": "## Upper Juniper",
+    "problem": "With 9,259 visits, Upper Juniper ranks 71st among the 96 recalculated totals.",
+    "fix": "Change rank 72 to 71."
+   },
+   {
+    "where": "## South Grove",
+    "problem": "With 6,736 visits, South Grove ranks 95th among the 96 recalculated totals.",
+    "fix": "Change rank 96 to 95."
+   },
+   {
+    "where": "## North Olive",
+    "problem": "With 10,522 visits, North Olive ranks 46th among the 96 recalculated totals.",
+    "fix": "Change rank 47 to 46."
+   },
+   {
+    "where": "2003, so it turned 24",
+    "problem": "South Poplar's stated opening year gives 2026 − 2003 = 23.",
+    "fix": "Replace 24 with 23."
+   },
+   {
+    "where": "1989, so it turned 38",
+    "problem": "West Grove's stated opening year gives 2026 − 1989 = 37.",
+    "fix": "Replace 38 with 37."
+   },
+   {
+    "where": "2005, so it turned 22",
+    "problem": "East Birch's stated opening year gives 2026 − 2005 = 21.",
+    "fix": "Replace 22 with 21."
+   },
+   {
+    "where": "1984, so it turned 43",
+    "problem": "South Olive's stated opening year gives 2026 − 1984 = 42.",
+    "fix": "Replace 43 with 42."
+   },
+   {
+    "where": "1973, so it turned 54",
+    "problem": "North Grove's stated opening year gives 2026 − 1973 = 53.",
+    "fix": "Replace 54 with 53."
+   },
+   {
+    "where": "2002, so it turned 25",
+    "problem": "Upper Iris's stated opening year gives 2026 − 2002 = 24.",
+    "fix": "Replace 25 with 24."
+   }
+  ]
+ }
+]

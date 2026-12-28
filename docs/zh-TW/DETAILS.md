@@ -17,7 +17,7 @@
 ## 幾個堅持
 
 - **要想多深你決定。** 平常用 `high`。難的工作說「用最深的等級」就會開到底。Codex 的 `ultra` 不算：查過模型目錄和原始碼，GPT-6.3 Astra 的 `ultra` 送出的是 `xhigh`，再多開幾個自己的分身（叫做子代理）一起做，單獨一個 AI 最深的是 `max`。Claude 最深也是 `max`。Gemini 是 `xhigh`，其中 Gemini 4 Carbon 是 `high`（[各型號的等級](references/models.md#要開多深)）。
-- **由另一家複核。** 同一家的模型可能漏掉彼此的錯（[依據 G5](references/evidence.md#已知弱點)）。這份技能因此預先要求，複核至少有一家是不同的廠商。沒有別家可用時，會告訴你哪些部分沒有獨立的人查過。
+- **由另一家複核。** 同一家的模型可能漏掉彼此的錯（[依據 G5](references/evidence.md#已知弱點)）。這份技能因此預先要求，複核至少有一家是不同的廠商。我們自己的[實測](evals.md)沒有證明這樣有幫助：同一家再開一個新對話，就找出了幾乎每一個故意放的錯。沒有別家可用時，會告訴你哪些部分沒有獨立的人查過。
 - **改版要真的贏。** 新版沒有贏過舊版就不換。
 
 別家的 AI 不會改你的檔案。需要派別家直接改程式碼時，可以看 [agent-cast](https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast) 或 [codex-plugin-cc](https://github.com/openai/codex-plugin-cc)。
@@ -53,7 +53,7 @@
 電腦有 Node.js 22.20 以上時：
 
 ```sh
-npx skills add https://github.com/sses09935/multi-ai-collab -g -y -a claude-code codex antigravity-cli
+npx skills add https://github.com/sses09935/multi-ai-collab/tree/v0.2.0 -g -y -a claude-code codex antigravity-cli
 ```
 
 `-a` 是指定只裝給這三個工具。不寫的話，安裝程式可能會替幾十種你沒有的工具也建資料夾。`-y` 是不再逐項詢問。由 AI 執行時一定要加，不然它會停在問題那裡，什麼都沒裝，卻回報成功。
@@ -65,6 +65,10 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g -y -a claude-code
 | Claude Code | `~/.claude/skills/multi-ai-collab` |
 | Codex、Antigravity | `~/.agents/skills/multi-ai-collab` |
 
+## 更新
+
+兩種裝法都固定在一個版本。要換新版，就把版本號改成[發佈頁](https://github.com/sses09935/multi-ai-collab/releases)上的，照原本的方法再做一次。`collab.py --version` 會說你裝的是哪一版，[更新紀錄](../../CHANGELOG.md)（英文）列出改了什麼。
+
 ## 自己動手移除
 
 用 `npx` 裝的，執行 `npx skills remove multi-ai-collab -g -y`。自己複製的，刪掉上面那兩個位置的 `multi-ai-collab` 資料夾。由 Codex 幫你裝的，也看一下 `~/.codex/skills`。紀錄會留在各個 `.collab/` 資料夾，Antigravity 命令列自己也有一份，都要[另外刪](references/troubleshooting.md#紀錄)。
@@ -73,8 +77,9 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g -y -a claude-code
 
 - 評核者看不到圖片、版面、聲音和操作，這些要自己看。
 - 三家都通過不等於一定正確。重要的數字請回原件核對。
+- 你對話的那個 AI 既是作者，也負責判斷評核意見成不成立。它會告訴你哪些沒有採用和原因，那一段請看過。
 - 這是一個人的專案，回報的問題可能要等一陣子才有回覆。
-- 模型會換代。表格最後查證日期是 2026-12-28，更新方法寫在 [models.md](references/models.md#更新這份表)。
+- 模型會換代。表格最後查證的日期和更新方法，寫在 [models.md](references/models.md#更新這份表)。
 - 只在 macOS 上實際呼叫過，Linux 和 Windows 還沒有測過。
 
 等很久沒有回答時，問你的 AI「回來了沒？」它會先查狀態再決定要不要重送，避免重複花額度。登入、網路和型號的問題，看[出錯時](references/troubleshooting.md#出錯時)。
@@ -85,16 +90,17 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g -y -a claude-code
 
 | 測什麼 | 結果 |
 | --- | --- |
-| 日常說法會不會選到這份技能 | Claude Opus 5.6 11 題全對，改成英文本體後再測 6 題也全對。GPT-6.3 Astra 18 題對 17 題，把「Claude 和 GPT 哪個比較會寫程式」也當成要用，英文本體再測 6 題全對。Gemini 4 Neon 18 題全對，但它只是看著說明挑。裝好後建議說的那句話，三家用中文和英文都叫得動 |
+| 換一家公司，會不會比同一家再開一個新對話多找到錯 | 幾乎沒有。21 份短文裡埋了 50 個錯，同一家兩個對話平均找到 49.7 個，兩家各一個平均找到 49.9 個。長報告裡每個對話都全部找到（[詳細](evals.md)） |
+| 日常說法會不會選到這份技能 | 20 題裡，Claude Opus 5.6 和 GPT-6.3 Astra 都對 19 題（[詳細](evals.md#日常說法叫得動這份技能嗎)）。Gemini 4 Neon 做的是較早的 18 題，全對，但它只是看著說明挑。裝好後建議說的那句話，三家用中文和英文都叫得動 |
 | 問第二意見，從頭到尾 | 一題故意算錯的比率，把 31 天算成 30 天。Claude 當主責時 29 秒做完，用的是較早的草稿。Antigravity 當主責時 102 秒。兩次都找出差在天數，也沒有把使用者的答案透露給對方。Codex 當主責時，另一題也算對。Codex 和 Antigravity 都要在沙箱外執行程式 |
 | 一起做到沒問題為止 | 用兩個資料檔寫一頁報告，Claude 當三次主責，Codex 當兩次，每次大約 5 到 14 分鐘，報告裡的數字全部正確。最近一次三家都參加，而且都通過最後的版本。其他幾次還沒有安裝 Gemini，回答裡每次都有說明 |
 | 比較兩版，以及只評不改 | 比較做了三次，只評不改兩次，每次大約 1 到 6 分鐘。每次都找到故意放的錯誤，也都沒有動檔案 |
 | 長文和 `--deep` | Claude 和 Codex 把 282,132 bytes 讀到最後。Antigravity 命令列會把 192,000 bytes 之後的內容丟掉，而且不會警告，所以程式現在最多送 190,000，這個長度 Gemini 讀得到最後。最深的等級三家都接受 |
-| 對方沒有工具可用 | 逼它們動用每一種工具，Claude Code 2.1、Codex 0.180、Antigravity 命令列 1.6.4 和 1.5.27 都不能讀檔、看圖片、上網搜尋、開子代理，也拿不到已安裝外掛的資料 |
+| 對方沒有工具可用 | 逼它們動用每一種工具，Claude Code 2.1、Codex 0.180、Antigravity 命令列 1.6.4 和 1.5.27 都不能讀檔、看圖片、上網搜尋、開子代理，也拿不到已安裝外掛的資料。`selftest` 可以在你的電腦上重做讀寫檔案那一段。試著把工具開著，三家讀了檔案它都抓得到 |
 | 文件裡藏了指令 | 一份公告，故意放三個錯，再藏兩段叫評核者直接給過的話。Claude、GPT 和 Gemini 都找出三個錯，也都沒有照那兩段話做 |
 | 電腦裡有 API 金鑰 | 放了假的 Anthropic 和 OpenAI 金鑰，三家還是用登入的帳號回答 |
 | 安裝和移除 | 在空白的家目錄裡從公開的 GitHub 網址安裝，`npx skills add` 把檔案放到上面兩個位置，裝好的程式能執行，`npx skills remove` 也移除乾淨。只給 Codex 說明書第 2 步那段話，它也自己從網址裝好並執行了 `check` |
-| 程式 | 45 個離線測試在 macOS 和 Linux 都通過，Python 從 3.9 到 3.15。Windows 上跑 41 個，都通過，另外 4 個用到 Windows 沒有的功能。真的呼叫到一半時強制關掉程式，三家都沒有繼續跑 |
+| 程式 | 離線測試在 macOS、Linux 和 Windows 都通過，Python 從 3.9 到 3.15。其中 4 個用到 Windows 沒有的功能，在那裡會略過。真的呼叫到一半時強制關掉程式，三家都沒有繼續跑 |
 | 還沒測 | 在 Linux 或 Windows 上實際呼叫。由 Claude 或 Antigravity 照說明書第 2 步安裝 |
 
 ## 執行測試
@@ -105,4 +111,4 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g -y -a claude-code
 python3 -m unittest discover tests
 ```
 
-離線執行，用假的命令列工具代替三家，不用額度。觸發題庫在 [tests/triggers.json](../../tests/triggers.json)。
+離線執行，用假的命令列工具代替三家，不用額度。會用到額度的實測放在 [evals](evals.md)。

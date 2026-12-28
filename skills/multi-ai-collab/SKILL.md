@@ -3,6 +3,8 @@ name: multi-ai-collab
 description: Bring Claude, Codex (GPT) and Gemini (Antigravity) together on one piece of work. Use when the user wants a second opinion from another AI, several AIs splitting a task and checking each other, a review by AIs that have not seen how the work was made, or an unbiased old-versus-new comparison, even if they never name a tool. Typical requests are "ask GPT to check this", "get all three AIs on it", "have another AI review this", "is the new version really better", 「請 GPT 也算一次」「問問 Gemini 怎麼看」「三個 AI 一起做，做到沒問題為止」「找別的 AI 審這份」. Not for questions about how these products compare, what they cost or how to install them.
 license: Apache-2.0
 compatibility: Needs Python 3.9+ and at least two of Claude Code, Codex and the Antigravity CLI, installed and signed in.
+metadata:
+  version: "0.2.0"
 ---
 
 # Multi-AI collaboration
@@ -41,8 +43,9 @@ python3 <skill>/scripts/collab.py status
 python3 <skill>/scripts/collab.py review "report content" --to codex,gemini --kind content --task task.md --file work.md --source facts.md
 ```
 
-- **`--to`** takes `claude`, `codex` and `gemini`, separated by commas. `ask` and `review` need it, while `check`, `status` and `review … --show` send nothing and do not. List only the peers the request covers.
+- **`--to`** takes `claude`, `codex` and `gemini`, separated by commas. `ask`, `review` and `selftest` need it. `check`, `status` and `review … --show` send nothing and do not. List only the peers the request covers.
 - **Run `check` first** the first time. It shows which tools are installed and signed in and sends nothing. It exits with 1 when fewer than two are signed in, but one from another vendor is enough to ask a question. It already looks in the usual places, so do not search the computer for a missing tool. Say who is missing and go on with the peers you have. To add one, or to remove this skill, see [references/troubleshooting.md](references/troubleshooting.md).
+- **If `check` or a call warns that nobody has checked this version,** tell the user, then run `selftest --to codex`, or whichever peer it is. With one short question it asks the peer to read and write a file, which must fail. If it exits with 1, send that peer nothing.
 - **Every call is a new session with text only.** The script switches off or locks down the peer's tools and runs it in an empty temporary folder. Answers and records stay in `.collab/` in the current folder. The Antigravity CLI also keeps [its own copy](references/troubleshooting.md#records).
 - **The default effort is `high`.** Add `--deep` when the work is hard, a mistake is costly, or the user asks for the deepest thinking. It sends one level per vendor, so with Gemini 4 Carbon also add `--effort gemini=high`. [references/models.md](references/models.md) covers whom to ask and how deep to go.
 - **It can take minutes.** Short questions take from a few seconds to a couple of minutes. Long documents and `--deep` can take several minutes. Each peer gets 1,800 seconds unless you change `--wait`. If your own command tool has a time limit, run this in the background. Claude Code's Bash stops after two minutes by default.

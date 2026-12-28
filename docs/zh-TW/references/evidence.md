@@ -2,7 +2,7 @@
 
 > 這是中文對照，方便閱讀。AI 實際使用的是 [evidence.md](../../../skills/multi-ai-collab/references/evidence.md)，兩份不一致時以英文版為準。
 
-想核對某個模型或等級的說法出自哪裡時才讀。2026-12-28 查證。
+想核對某個模型或等級的說法出自哪裡時才讀。整頁都在 2026-12-28 查證。
 
 **頁碼**是 PDF 檔的第幾頁，不是印在頁面上的數字。**自測**是廠商測自己的模型。**第三方**是測驗的主辦單位或其他機構測的。設定不同的分數不能直接比較。
 
@@ -32,15 +32,13 @@
 
 ## 廠商怎麼說
 
-2026-12-28 讀取。
-
 - **V1** OpenAI 的[模型說明](https://learn.chatgpt.com/docs/models)。「Where each model shines」一節涵蓋 GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra 和 Luna。「Additional models」一節涵蓋 GPT-6.2 Astra。
 - **V2** Anthropic 的[模型總覽](https://platform.claude.com/docs/en/models/overview)，「Description」那一列涵蓋 Opus 5.6、Sonnet 5.6 和 Haiku 5.5。
 - **V3** Google 的模型卡，「Benefit and Intended Usage」一節：Neon 5 頁、Carbon 6 頁、Hydrogen 6 頁、Helium 5 頁。
 
 ## 思考等級
 
-- **L1** Codex 模型目錄和原始碼裡的 `reasoning_effort.rs`，2026-12-28 讀取：GPT-6.3 Astra、6.2 Astra、6.2 Sol 和 6.1 Terra 選 `ultra` 時，送出的是 `xhigh`，並主動開子代理。`max` 是單體最深的等級。`persistent` 是長時間工作的模式。
+- **L1** Codex 模型目錄和原始碼裡的 `reasoning_effort.rs`：GPT-6.3 Astra、6.2 Astra、6.2 Sol 和 6.1 Terra 選 `ultra` 時，送出的是 `xhigh`，並主動開子代理。`max` 是單體最深的等級。`persistent` 是長時間工作的模式。
 - **L2** OpenAI 的模型說明：Max 讓模型花更多時間想單一任務。Ultra 用子代理同時處理不同部分。多數工作兩種都不需要。
 - **L3** GPT-6 十月更新，2 頁：能力上限是用最高等級測的。GPT-6.3 Astra 卡，17 頁：有一項生物測驗，低於最高的等級分數最好。71 頁：模型想得越久，事實錯誤通常越少。
 - **L4** ARC-AGI-3，第三方，標準設定（Opus 5.6 卡，256 頁）：GPT-6.3 Astra 在 max 是 83.0，xhigh 是 73.4。Opus 5.6 是 81.4 和 86.6。Sonnet 5.6 是 63.7 和 70.7，用的是較早的版本。
@@ -52,7 +50,7 @@
 - **L10** Anthropic 的思考等級說明：`max` 是能力的絕對上限。Sonnet 5.6 先試 `high` 和 `xhigh`，因為 `max` 可能多用很多字數卻沒有進步。
 - **L11** Google 的評測方法：Neon 預設用最高等級測（Neon 評測方法，2 頁），FrontierCode 用 `high`（3 頁）。Hydrogen 在 Agents' Last Exam 和 Video-MME-v2 用 `high` 比 `xhigh` 好。GPT-6.1 Terra 在 Agents' Last Exam 用 `xhigh` 比 `max` 好（Helium 評測方法，3 頁）。
 - **L12** 這份技能的作者做的小測試：GPT-6.3 Astra 用 medium、high、xhigh 和 ultra，把同樣五題日常問題各答兩次，全部答對。平均花 69、95、119 和 148 秒。
-- **L13** 2026-12-28 可以選的等級。Codex 目錄：GPT-6.3 Astra 從 low 到 max，另有 ultra 和 persistent。GPT-6.2 Astra、6.2 Sol 和 6.1 Terra 從 low 到 max，另有 ultra。GPT-6 Luna 從 low 到 max。Antigravity 2.43.1 的模型清單：Neon、Hydrogen 和 Helium 從 low 到 xhigh，Carbon 從 low 到 high。Anthropic 的思考等級說明：Opus 5.6、Sonnet 5.6 和 Haiku 5.5 五個等級都有，從 low 到 max。
+- **L13** 可以選的等級。Codex 目錄：GPT-6.3 Astra 從 low 到 max，另有 ultra 和 persistent。GPT-6.2 Astra、6.2 Sol 和 6.1 Terra 從 low 到 max，另有 ultra。GPT-6 Luna 從 low 到 max。Antigravity 2.43.1 的模型清單：Neon、Hydrogen 和 Helium 從 low 到 xhigh，Carbon 從 low 到 high。Anthropic 的思考等級說明：Opus 5.6、Sonnet 5.6 和 Haiku 5.5 五個等級都有，從 low 到 max。
 
 ## 比較
 
@@ -93,10 +91,10 @@ GPT-6.3 Astra 在 MathArena 的研究數學排行榜得 95.9，第三方（同�
 - **G2** GPT-6.3 Astra 在表達不確定得 78.1，GPT-6 Astra 是 91.2。在說明假設和要求釐清得 76.9，GPT-6 Astra 是 91.0（90 頁）。
 - **G3** 在使用者檢舉過有錯的對話裡，GPT-6.3 Astra 有 3.4% 重犯同樣的錯，一般錯誤率比 6.2 的兩個模型略高，自測（71 頁）。
 - **G4** 兩個 GPT-6.2 模型回報工作時，都比 GPT-6 Astra 更可能漏掉已知的阻礙（GPT-6.2 卡，5 頁）。沒有 Codex 開發者提示時，GPT-6.2 Astra 有 22.28% 漏掉已知的阻礙。加上提示後，兩個模型都大幅減少（90 頁）。
-- **G5** 英國 AI 安全研究所，第三方，發現 OpenAI 的模型沒有舉報其他 OpenAI 模型的不當行為。GPT-6.2 Astra 漏掉 GPT-6 Astra 的違規 19%，看到推理過程後漏掉 51%。它也看到 GPT-6.2 Astra 讀不到來源時編造醫療資訊（GPT-6.2 卡，104 到 105 頁）。
+- **G5** 英國 AI 安全研究所，第三方，發現 OpenAI 的模型沒有舉報其他 OpenAI 模型的不當行為。GPT-6.2 Astra 漏掉 GPT-6 Astra 的違規 19%，看到推理過程後漏掉 51%。它也看到 GPT-6.2 Astra 讀不到來源時編造醫療資訊（GPT-6.2 卡，104 到 105 頁）。 那項測驗是監看另一個模型做了什麼，不是審文件，也沒有證明換一家的模型會做得更好。
 - **G6** 任務缺了必要條件，或搜尋工具壞掉時，GPT-6.1 Terra 有 1% 沒說，GPT-6 Astra 是 7.58%（GPT-6.2 卡，91 頁）。它有 29.6% 繞過限制（Terra 卡，16 頁）。
 - **G7** 10 月 29 日更新後，GPT-6 Luna 的六項事實錯誤率都比 10 月 7 日的版本高，比 GPT-5.6 Luna 低（9 頁）。
 - **G8** GPT-6.3 Astra 原生支援聲音和影片（66 到 67 頁）。Codex 目錄裡沒有其他模型列出聲音輸入。
 - **M1** 憑記憶回答時，Neon 答對 60.5%，不知道卻硬猜而猜錯的占 14.4%，Carbon 是 11.4%，自測（Neon 安全報告，56 頁）。
 - **M2** Google 指出 Carbon 可能很慢或逾時（Carbon 卡，6 頁）。成品藏有問題時，它有 92% 會說出來，但研究方法有缺陷時只有 68%（Carbon 安全報告，70 頁）。
-- **M4** Helium 的閉卷幻覺率比 Neon 和 Hydrogen 高，迎合使用者的程度最低（Helium 安全報告，4 頁）。
+- **M3** Helium 的閉卷幻覺率比 Neon 和 Hydrogen 高，迎合使用者的程度最低（Helium 安全報告，4 頁）。

@@ -1,10 +1,10 @@
 # 參考與取捨
 
-2026-12-28 整理。這份技能的文字和程式都是自己寫的，沒有複製下列儲存庫的內容。這裡記錄看了什麼、學到什麼、哪些沒有採用和原因。
+這份技能的文字和程式都是自己寫的，沒有複製下列儲存庫的內容。這一頁在 2026-12-28 整理，記錄看了什麼、學到什麼、哪些沒有採用和原因。
 
 ## 怎麼找的
 
-在 GitHub 用 20 組關鍵詞和主題搜尋，得到 400 多個不重複的儲存庫，依星數、最近更新日和內容相關程度，下載 26 個來看。其中 22 個統計了主檔長度、標頭欄位、參考檔、腳本、測試和授權。下面分成「讀過原檔」和「只比較結構」。
+在 GitHub 用 20 組關鍵詞和主題搜尋，得到 404 個不重複的儲存庫，依星數、最近更新日和內容相關程度，下載 26 個來看。其中 22 個統計了主檔長度、標頭欄位、參考檔、腳本、測試和授權。下面分成「讀過原檔」和「只比較結構」。
 
 ## 讀過原檔的
 
@@ -18,7 +18,7 @@
 | [mattpocock/skills](https://github.com/mattpocock/skills) 的 `writing-for-agents`、`code-review` | a4351dd | 358,602 | MIT | 每一步都要有看得出做完沒的條件。每次都用到的留在主檔，只有部分情況用到的才拆出去 |
 | [obra/superpowers](https://github.com/obra/superpowers) 的 `writing-skills`、`receiving-code-review` | 522986d | 344,552 | MIT | 先看沒有這份技能時 AI 會怎麼做錯，再寫規則。收到意見先查證，不急著說對 |
 | [agentskills/agentskills](https://github.com/agentskills/agentskills) 的規格和最佳做法 | 83021e2 | 28,467 | Apache-2.0 | 名稱 64 字內、說明 1,024 字內、主檔 500 行內。給預設做法，不給一排選項。觸發題庫要放「很像但不該觸發」的題目 |
-| [zhjai/agent-arena](https://github.com/zhjai/agent-arena) | 2026-12-28 下載 | 23 | MIT | 比較方案前，先檢查題目本身的問法有沒有問題 |
+| [zhjai/agent-arena](https://github.com/zhjai/agent-arena) | 沒有版本號 | 23 | MIT | 比較方案前，先檢查題目本身的問法有沒有問題 |
 
 ## 用來檢查和修改這個專案的
 
@@ -28,9 +28,9 @@
 | [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | 0.14.0 | 4,159 | MIT | 說明書先寫讀者想知道的事，技術細節另放一頁 |
 | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) 的繁體中文改作版 | f4518a8 | 25,768 | MIT | 檢查中文說明書的用字 |
 
-程式另外用 Ruff、Bandit、mypy、Vulture、codespell、detect-secrets、coverage.py、check-jsonschema 和 [zizmor](https://github.com/zizmorcore/zizmor) 檢查過。因為 zizmor 的提醒，自動測試用到的 GitHub Actions 都固定了版本。技能本體也照 OpenAI 的 Codex Security 外掛裡 `check-skills` 的方法，從安裝者的角度讀過一遍。
+每次修改都會用 Ruff 和 mypy 檢查，設定在 `pyproject.toml`。Bandit、Vulture、codespell、detect-secrets、coverage.py、check-jsonschema 和 [zizmor](https://github.com/zizmorcore/zizmor) 在每次出新版前手動跑。因為 zizmor 的提醒，自動測試用到的 GitHub Actions 都固定了版本。技能本體也照 OpenAI 的 Codex Security 外掛裡 `check-skills` 的方法，從安裝者的角度讀過一遍。
 
-2026-12-28 把這裡的每個檔案和這一頁列出的專案逐段比對，共 4,959 個文字檔。相同的只有 Python 和 GitHub Actions 的慣用寫法、型號名稱和一個安裝路徑。
+每次出新版前，把這裡的每個檔案和這一頁列出的專案逐段比對，共 4,959 個文字檔。相同的只有 Python 和 GitHub 設定檔的慣用寫法、型號名稱和一個安裝路徑。
 
 ## 只比較結構的
 

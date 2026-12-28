@@ -1,6 +1,6 @@
 # Credits and design choices
 
-Written on 2026-12-28. The text and code in this skill are original. This page records what was studied, what was learned and what was left out.
+The text and code in this skill are original. This page, written on 2026-12-28, records what was studied, what was learned and what was left out.
 
 ## How the examples were found
 
@@ -17,8 +17,8 @@ Twenty GitHub searches by keyword and topic returned 404 different repositories.
 | [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) | db52e28 | 36,236 | Apache-2.0 | Report a failed peer honestly instead of making up a substitute answer |
 | [mattpocock/skills](https://github.com/mattpocock/skills), `writing-for-agents` and `code-review` | a4351dd | 358,602 | MIT | Give every step a condition that shows it is finished. Keep what every run needs in the main file and move the rest out |
 | [obra/superpowers](https://github.com/obra/superpowers), `writing-skills` and `receiving-code-review` | 522986d | 344,552 | MIT | Watch how an agent fails without the skill before writing rules. Verify feedback before agreeing with it |
-| [agentskills/agentskills](https://github.com/agentskills/agentskills), specification and guides | 83021e2 | 28,467 | Apache-2.0 | Size limits, one default instead of a menu, and trigger tests that include near misses |
-| [zhjai/agent-arena](https://github.com/zhjai/agent-arena) | downloaded 2026-12-28 | 23 | MIT | Question how the problem is framed before comparing options |
+| [agentskills/agentskills](https://github.com/agentskills/agentskills), specification and guides | 83021e2 | 28,467 | Apache-2.0 | Names up to 64 characters, descriptions up to 1,024 and main files up to 500 lines. One default instead of a menu, and trigger tests that include near misses |
+| [zhjai/agent-arena](https://github.com/zhjai/agent-arena) | no version number | 23 | MIT | Question how the problem is framed before comparing options |
 
 ## Used to check and edit this project
 
@@ -28,9 +28,9 @@ Twenty GitHub searches by keyword and topic returned 404 different repositories.
 | [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | 0.14.0 | 4,159 | MIT | The README starts with what the reader came for, and technical detail has its own page |
 | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh), in a Traditional Chinese adaptation | f4518a8 | 25,768 | MIT | Checks for the wording of the Chinese README |
 
-The code was also checked with Ruff, Bandit, mypy, Vulture, codespell, detect-secrets, coverage.py, check-jsonschema and [zizmor](https://github.com/zizmorcore/zizmor). Because of zizmor, the automated tests now use fixed versions of the GitHub Actions they rely on. The skill was read through with the method of `check-skills` from OpenAI's Codex Security plugin, which looks at a skill from the side of the person installing it.
+Ruff and mypy check every change, with the settings in `pyproject.toml`. Bandit, Vulture, codespell, detect-secrets, coverage.py, check-jsonschema and [zizmor](https://github.com/zizmorcore/zizmor) are run by hand before a new version. Because of zizmor, the automated tests now use fixed versions of the GitHub Actions they rely on. The skill was read through with the method of `check-skills` from OpenAI's Codex Security plugin, which looks at a skill from the side of the person installing it.
 
-On 2026-12-28 every file here was compared with 4,959 text files from the projects on this page. The only matches were standard Python and GitHub Actions lines, model names and an install path.
+Before each new version, every file here is compared with 4,959 text files from the projects on this page. The only matches are standard Python and GitHub configuration lines, model names and an install path.
 
 ## Compared for structure only
 
