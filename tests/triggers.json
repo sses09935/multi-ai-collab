@@ -1,0 +1,82 @@
+[
+  {
+    "query": "這個月的成長率我算 12%，請 GPT 也算一次，看有沒有一樣",
+    "should_trigger": true
+  },
+  {
+    "query": "這份報告找三個 AI 一起做，做到沒問題為止",
+    "should_trigger": true
+  },
+  {
+    "query": "幫我找別的 AI 看一下這段論證站不站得住腳",
+    "should_trigger": true
+  },
+  {
+    "query": "我改了一版說明書，幫我確認新的真的有比舊的好，不要你自己說了算",
+    "should_trigger": true
+  },
+  {
+    "query": "這題很難，我怕你一個人想會漏，多找幾個人一起想",
+    "should_trigger": true
+  },
+  {
+    "query": "問問 Gemini 怎麼看這個規劃",
+    "should_trigger": true
+  },
+  {
+    "query": "找一個沒看過我們討論的 AI 來審這份文件",
+    "should_trigger": true
+  },
+  {
+    "query": "Get a second opinion from Codex on this migration plan before I commit to it",
+    "should_trigger": true
+  },
+  {
+    "query": "have claude and gemini both review this and tell me where they disagree",
+    "should_trigger": true
+  },
+  {
+    "query": "看看哪幾家 AI 能一起用",
+    "should_trigger": true
+  },
+  {
+    "query": "show me which AIs can work together",
+    "should_trigger": true
+  },
+  {
+    "query": "Claude 和 GPT 哪個比較會寫程式？",
+    "should_trigger": false
+  },
+  {
+    "query": "Codex 的 Plus 方案一個月多少錢",
+    "should_trigger": false
+  },
+  {
+    "query": "幫我把這段話翻成英文：請另外兩個 AI 也看一下",
+    "should_trigger": false
+  },
+  {
+    "query": "請你自己再檢查一次剛剛那張表的加總",
+    "should_trigger": false
+  },
+  {
+    "query": "幫我裝 Antigravity 的命令列工具",
+    "should_trigger": false
+  },
+  {
+    "query": "這份報告同事和主管都看過了，幫我依他們的意見修改",
+    "should_trigger": false
+  },
+  {
+    "query": "寫一支程式同時呼叫 OpenAI 和 Gemini 的 API，比較回應時間",
+    "should_trigger": false
+  },
+  {
+    "query": "這三份 AI 產業報告幫我整理成一張比較表",
+    "should_trigger": false
+  },
+  {
+    "query": "review my pull request for style issues",
+    "should_trigger": false
+  }
+]

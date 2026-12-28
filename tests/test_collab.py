@@ -1,0 +1,498 @@
+"""Offline tests with fake command line tools: no network, no quota. Run: python3 -m unittest discover tests"""
+import contextlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/multi-ai-collab/scripts/collab.py"
+spec = importlib.util.spec_from_file_location("collab", SCRIPT)
+collab = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(collab)
+
+FAKE = """#!%s
+import json, os, shutil, sys, time
+me, args = os.path.basename(sys.argv[0]), sys.argv[1:]
+if "status" in args or "--status" in args:
+    out = os.environ.get("FAKE_OUT") == me
+    print("???" if os.environ.get("FAKE_ODD") == me else json.dumps({"loggedIn": not out})); sys.exit(1 if out and me != "claude" else 0)
+text = sys.stdin.read()
+if me == "agy":
+    text = json.loads(text)["message"]["content"]
+with open(os.environ["FAKE_LOG"], "a", encoding="utf-8") as f:
+    f.write(json.dumps({"me": me, "args": args, "text": text, "env": sorted(os.environ), "cwd": os.listdir("."), "pid": os.getpid(),
+                        "agent": open(".agents/agents/text-only.md", encoding="utf-8").read() if os.path.isdir(".agents") else "",
+                        "hook": json.load(open(".agents/hooks.json", encoding="utf-8"))["no-tools"]["PreToolUse"] if os.path.isdir(".agents") else ""}) + "\\n")
+if os.environ.get("FAKE_SLEEP") == me:
+    if os.fork() == 0:
+        time.sleep(2); open(os.environ["FAKE_LOG"] + ".late", "w").close(); os._exit(0)
+    time.sleep(30)
+if os.environ.get("FAKE_LEAK") == me and os.fork():
+    os._exit(0)  # the peer itself ends, but something it started keeps the output open
+if os.environ.get("FAKE_LEAK") == me:
+    time.sleep(2); open(os.environ["FAKE_LOG"] + ".late", "w").close(); time.sleep(30)
+if os.environ.get("FAKE_QUIET") == me:  # ends well but without an answer, and leaves something behind that holds no output open
+    if os.fork():
+        os._exit(0)
+    [os.close(n) for n in (0, 1, 2)]; time.sleep(1.5); open(os.environ["FAKE_LOG"] + ".late", "w").close(); os._exit(0)
+if os.environ.get("FAKE_RM"):
+    shutil.rmtree(os.environ["FAKE_RM"])
+if os.environ.get("FAKE_FAIL") == me:
+    sys.stderr.write("not logged in"); sys.exit(1)
+reply = os.environ.get("FAKE_REPLY", "answer from " + me)
+if reply == "HALF_AN_EMOJI":
+    reply = "done " + chr(0xD83D)
+if os.environ.get("FAKE_OBJECT"):
+    reply = {"error": "failed"}
+if reply == "PICK_NEW":
+    first = text[text.index("<A>"):text.index("<B>")]
+    reply = json.dumps({"reason": "clearer", "pick": "A" if "NEWTEXT" in first else "B", "worse_at": ["one table fewer"]})
+if me == "codex":
+    open(args[args.index("-o") + 1], "w", encoding="utf-8").write(reply)
+elif me == "claude":
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": os.environ.get("FAKE_ERROR") == me, "result": reply}))
+else:
+    print(json.dumps({"event": "init", "init": {"tools": []}}))
+    print(json.dumps({"event": "result", "result": {"status": "ERROR" if os.environ.get("FAKE_ERROR") == me else "SUCCESS", "response": reply, "error": "bad model"}}))
+""" % sys.executable
+GOOD = json.dumps({"reason": "all correct", "must_fix": [], "suggestions": [], "cannot_see": [], "pass": True})
+ALL = "claude,codex,gemini"
+BAD = json.dumps({"reason": "one error", "must_fix": [{"where": "line one", "problem": "wrong number", "fix": "change it to 3"}], "suggestions": [], "cannot_see": [], "pass": True})
+
+
+@unittest.skipUnless(os.name == "posix", "the fake tools use fork and execute bits")
+class Offline(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        (root / "bin").mkdir()
+        (root / "work").mkdir()
+        for name in ("claude", "codex", "agy"):
+            path = root / "bin" / name
+            path.write_text(FAKE, encoding="utf-8")
+            path.chmod(path.stat().st_mode | stat.S_IXUSR)
+        self.log, self.old_cwd, self.old_env = root / "log", os.getcwd(), dict(os.environ)
+        self.addCleanup(os.chdir, self.old_cwd)
+        self.addCleanup(self.restore)
+        os.environ.update(PATH=f"{root / 'bin'}:/usr/bin:/bin", FAKE_LOG=str(self.log), CLAUDECODE="1", CODEX_SANDBOX="x")
+        self.find = {p: s["find"] for p, s in collab.PEERS.items()}
+        for s in collab.PEERS.values():
+            s["find"] = [f for f in s["find"] if "/" not in f]
+        os.chdir(root / "work")
+        for name, text in {"q.md": "What is 2 plus 2? 加起來是多少？", "task.md": "for beginners", "work.md": "work NEWTEXT", "old.md": "work before"}.items():
+            Path(name).write_text(text, encoding="utf-8")
+
+    def restore(self):
+        os.environ.clear()
+        os.environ.update(self.old_env)
+        for p, f in self.find.items():
+            collab.PEERS[p]["find"] = f
+
+    def run_it(self, *argv):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = collab.main(list(argv))
+        return code, out.getvalue()
+
+    def sent(self):
+        return [json.loads(x) for x in self.log.read_text(encoding="utf-8").splitlines()] if self.log.exists() else []
+
+    def review(self, *more, kind="content", to=ALL):
+        return self.run_it("review", "the report", "--to", to, "--kind", kind, "--task", "task.md", "--file", "work.md", *more)
+
+    def start(self, *argv):
+        """Run the real script as a separate process that sees only the fake tools, and wait until both peers are reached."""
+        code = f"import sys, runpy; g=runpy.run_path({str(SCRIPT)!r}); [s.update(find=[f for f in s['find'] if '/' not in f]) for s in g['PEERS'].values()]; g['main']({list(argv)!r})"
+        p = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.DEVNULL)
+        self.addCleanup(p.wait)
+        for _ in range(100):
+            if len(self.sent()) == 2 and self.run_it("status")[1].count('"completed"') == 1:
+                return p
+            time.sleep(0.05)
+        self.fail("the peers were not reached")
+
+    def test_ask_all_saves_each_answer(self):
+        code, out = self.run_it("ask", "q.md", "--to", ALL)
+        rows = [json.loads(x) for x in out.splitlines()]
+        self.assertEqual((code, [r["state"] for r in rows]), (0, ["completed"] * 3))
+        self.assertEqual(Path(rows[1]["file"]).read_text(encoding="utf-8").strip(), "answer from codex")
+        self.assertEqual(Path(".collab/.gitignore").read_text(encoding="utf-8"), "*\n")
+
+    def test_commands_switch_tools_off_and_deep_uses_the_deepest_single_agent_effort(self):
+        self.run_it("ask", "q.md", "--to", ALL, "--deep")
+        got = {x["me"]: x for x in self.sent()}
+        self.assertEqual(got["claude"]["args"][got["claude"]["args"].index("--tools") + 1], "")
+        self.assertIn("read-only", got["codex"]["args"])
+        self.assertIn('model_reasoning_effort="max"', got["codex"]["args"])
+        for off in ("features.shell_tool=false", "features.view_image=false", "agents.enabled=false", "skills.include_instructions=false", 'web_search="disabled"'):
+            self.assertIn(off, got["codex"]["args"])
+        self.assertIn("read_file(*)", json.loads(got["agy"]["args"][got["agy"]["args"].index("--settings") + 1])["permissions"]["deny"])
+        self.assertNotIn("ultra", json.dumps([x["args"] for x in got.values()]))
+        self.assertIn("tools: []\nexcludeDefaultComponents: true", got["agy"]["agent"])  # deny rules do not cover web search and subagents
+        self.assertEqual(got["agy"]["args"][got["agy"]["args"].index("--agent") + 1], "text-only")
+        hook, = got["agy"]["hook"]
+        self.assertEqual(hook["matcher"], "*")
+        said = subprocess.run(hook["hooks"][0]["command"], shell=True, capture_output=True, text=True, check=True).stdout  # agy ignores a hook that fails
+        self.assertEqual(json.loads(said)["decision"], "deny")
+        self.assertTrue(all("2 plus 2? 加起來" in x["text"] and x["cwd"] == ([".agents"] if x["me"] == "agy" else []) for x in got.values()))
+        self.assertNotIn("2 plus 2", json.dumps([x["args"] for x in got.values()]))  # other users can see arguments
+
+    def test_the_hook_runs_even_from_an_odd_path(self):
+        odd = Path(self.tmp.name) / """$HOME `x` "y" 'z'"""
+        odd.mkdir()
+        (odd / "python3").symlink_to(sys.executable)
+        again = importlib.util.module_from_spec(spec)
+        with mock.patch.object(sys, "executable", str(odd / "python3")):
+            spec.loader.exec_module(again)
+        command = json.loads(again.AGY_HOOK)["no-tools"]["PreToolUse"][0]["hooks"][0]["command"]
+        self.assertIn('"deny"', subprocess.run(["/bin/sh", "-c", command], capture_output=True, text=True, check=True).stdout)
+
+    def test_host_session_variables_are_not_passed_on(self):
+        self.run_it("ask", "q.md", "--to", "claude")
+        self.assertFalse([k for k in self.sent()[0]["env"] if k.startswith(("CLAUDE", "CODEX"))])
+
+    def test_default_effort_is_not_the_deepest(self):
+        self.run_it("ask", "q.md", "--to", "codex")
+        self.assertIn('model_reasoning_effort="high"', self.sent()[0]["args"])
+
+    def test_override_model_and_effort_once(self):
+        self.run_it("ask", "q.md", "--to", "codex", "--model", "codex=gpt-x", "--effort", "codex=xhigh")
+        self.assertIn("gpt-x", self.sent()[0]["args"])
+        self.assertIn('model_reasoning_effort="xhigh"', self.sent()[0]["args"])
+        for odd in (["--effort", "xhigh"], ["--effort", "claude=low"], ["--wait", "0"], ["--wait=-5"]):  # not a pair, a peer that is not asked, no time
+            with self.assertRaises(collab.Refused):
+                self.run_it("ask", "q.md", "--to", "codex", *odd)
+
+    def test_failures_are_reported_not_hidden(self):
+        for key, me, words in (("FAKE_FAIL", "codex", "not logged in"), ("FAKE_ERROR", "claude", "answer"), ("FAKE_ERROR", "agy", "bad model")):
+            os.environ[key] = me
+            code, out = self.run_it("ask", "q.md", "--to", {"agy": "gemini"}.get(me, me))
+            os.environ.pop(key)
+            self.assertEqual(code, 2)
+            self.assertIn(words, out)
+
+    def test_an_answer_that_is_not_text_is_a_failure(self):
+        os.environ["FAKE_OBJECT"] = "1"
+        self.assertEqual(self.run_it("ask", "q.md", "--to", "claude,gemini")[1].count('"failed"'), 2)
+
+    def test_timeout_stops_the_whole_process_group(self):
+        os.environ["FAKE_SLEEP"] = "claude"
+        code, out = self.run_it("ask", "q.md", "--to", "claude", "--wait", "1")
+        self.assertEqual(code, 2)
+        self.assertIn("stopped after 1 seconds", out)
+        time.sleep(2.5)
+        self.assertFalse(Path(str(self.log) + ".late").exists())
+
+    def test_timeout_also_stops_what_a_finished_peer_left_running(self):
+        os.environ["FAKE_LEAK"] = "claude"
+        self.assertEqual(self.run_it("ask", "q.md", "--to", "claude", "--wait", "1")[0], 2)
+        time.sleep(2)
+        self.assertFalse(Path(str(self.log) + ".late").exists())
+
+    def test_a_peer_without_an_answer_leaves_nothing_running(self):
+        os.environ["FAKE_QUIET"] = "claude"
+        self.assertEqual(self.run_it("ask", "q.md", "--to", "claude")[0], 2)
+        time.sleep(1.8)
+        self.assertFalse(Path(str(self.log) + ".late").exists())
+
+    def test_without_a_watchdog_the_question_does_not_go_out(self):
+        collab.SENT.clear()
+        with mock.patch.object(collab.os, "write", side_effect=BrokenPipeError):
+            code, out = self.run_it("ask", "q.md", "--to", "codex")
+        self.assertEqual((code, json.loads(out)["state"]), (4, "failed"))
+        self.assertFalse([x for x in self.sent() if "2 plus 2" in x["text"]])
+
+    def test_stopping_the_script_in_any_way_stops_its_peers_and_status_says_so(self):
+        os.environ["FAKE_SLEEP"] = "claude"
+        for how in (signal.SIGTERM, signal.SIGKILL):
+            shutil.rmtree(".collab", ignore_errors=True)
+            self.log.unlink() if self.log.exists() else None
+            p = self.start("ask", "q.md", "--to", "claude,codex")
+            self.assertEqual(self.run_it("status")[0], 3)
+            p.send_signal(how)
+            p.wait(10)
+            time.sleep(2.3)
+            self.assertFalse(Path(str(self.log) + ".late").exists(), how)
+            code, out = self.run_it("status")
+            self.assertEqual((code, out.count('"interrupted"'), out.count('"completed"')), (2, 1, 1), how)
+
+    def test_status_only_says_safe_to_send_again_when_the_whole_group_is_gone(self):
+        leader = subprocess.Popen(["/bin/sh", "-c", "sleep 30 & exit 0"], start_new_session=True, stdout=subprocess.DEVNULL)
+        leader.wait()  # the leader is gone, but what it started is still running
+        folder = Path(".collab/ask-x")
+        folder.mkdir(parents=True)
+        (folder / "progress-1.json").write_text(json.dumps({"label": "q", "pid": leader.pid, "started": "", "until": time.time() + 60,
+                                                            "peers": {"claude": {"state": "running", "pid": leader.pid}}}), encoding="utf-8")
+        self.assertIn('"abandoned"', self.run_it("status")[1])
+        asleep = json.loads((folder / "progress-1.json").read_text(encoding="utf-8"))
+        (folder / "progress-1.json").write_text(json.dumps({**asleep, "pid": os.getpid(), "until": 0}), encoding="utf-8")
+        self.assertEqual(self.run_it("status")[0], 3)  # a laptop slept past the deadline, but script and peer are both still there
+        (folder / "progress-1.json").write_text(json.dumps(asleep), encoding="utf-8")
+        os.killpg(leader.pid, signal.SIGKILL)
+        for _ in range(60):
+            if "safe to send again" in self.run_it("status")[1]:
+                break
+            time.sleep(0.05)
+        out = self.run_it("status")[1]
+        self.assertIn('"interrupted"', out)
+        self.assertIn("Unless the command itself printed an answer", out)  # the progress file may be behind, as when the disk filled up
+
+    def test_check_reports_sign_in_without_sending(self):
+        os.environ["FAKE_OUT"] = "codex"
+        code, out = self.run_it("check")
+        rows = {r["peer"]: r for r in map(json.loads, out.splitlines())}
+        self.assertEqual((code, rows["claude"]["signed_in"], rows["codex"]["signed_in"]), (0, True, False))
+        self.assertIn("codex login", rows["codex"]["next"])
+        self.assertEqual(self.sent(), [])
+
+    def test_check_does_not_count_a_peer_it_cannot_judge(self):
+        os.environ.update(FAKE_ODD="claude", FAKE_OUT="agy")
+        code, out = self.run_it("check")
+        self.assertEqual((code, json.loads(out.splitlines()[0])["signed_in"]), (1, None))
+        self.assertIn("could not tell", out)
+
+    def test_the_receiver_is_always_stated_and_checked_first(self):
+        os.unlink(Path(os.environ["PATH"].split(":")[0]) / "agy")
+        for to in ([], ["--to", ""], ["--to", " , "], ["--to", "gpt"], ["--to", "codex,gemini"]):
+            with self.assertRaises(collab.Refused):
+                self.run_it("ask", "q.md", *to)
+        self.assertEqual(self.sent(), [])
+
+    def test_a_missing_or_broken_peers_json_is_not_exit_code_1(self):
+        copy = Path("collab.py")
+        copy.write_text(SCRIPT.read_text(encoding="utf-8"), encoding="utf-8")
+        for text in (None, '{"peers": {},}', "{}", "[]", "null"):
+            if text:
+                Path("peers.json").write_text(text, encoding="utf-8")
+            p = subprocess.run([sys.executable, str(copy), "check"], capture_output=True, text=True, timeout=20)
+            self.assertEqual((p.returncode, "Not sent" in p.stderr), (4, True), text)
+
+    def test_a_vendor_removed_from_peers_json_cannot_be_reached(self):
+        spec = collab.PEERS.pop("gemini")
+        try:
+            with self.assertRaises(collab.Refused):
+                self.run_it("ask", "q.md", "--to", "claude,gemini")
+            self.assertEqual(len(self.run_it("check")[1].splitlines()), 2)
+        finally:
+            collab.PEERS["gemini"] = spec
+        self.assertEqual(self.sent(), [])
+
+    def test_secrets_empty_and_oversize_are_not_sent(self):
+        for text in ("api_key = abcdefgh12345678", "ghp_" + "a" * 30, "  ", "字" * (collab.LIMIT // 3 + 1)):
+            Path("q.md").write_text(text, encoding="utf-8")
+            with self.assertRaises(collab.Refused):
+                self.run_it("ask", "q.md", "--to", ALL)
+        self.assertEqual(self.sent(), [])
+        self.assertLess(collab.LIMIT, 192_000)  # Antigravity drops the rest without a warning, so a reviewer would judge half the work
+
+    def test_review_pass_fix_and_unreadable(self):
+        os.environ["FAKE_REPLY"] = GOOD
+        self.assertEqual(self.review()[0], 0)
+        Path("work.md").write_text("second", encoding="utf-8")
+        os.environ["FAKE_REPLY"] = BAD  # says pass but lists a must-fix item
+        code, out = self.review()
+        self.assertEqual(code, 1)
+        self.assertIn("change it to 3", out)
+        self.assertIn('"needs changes"', self.run_it("status", "--last", "1")[1])
+        Path("work.md").write_text("third", encoding="utf-8")
+        os.environ["FAKE_REPLY"] = "looks good"
+        self.assertEqual(self.review()[0], 2)
+        self.assertEqual(self.run_it("status", "--last", "1")[0], 2)  # and status does not call it completed
+        os.environ["FAKE_REPLY"] = GOOD
+        self.assertIn("Round 3", self.review()[1])  # the incomplete round does not count and can be sent again unchanged
+
+    def test_a_reply_with_raw_line_breaks_still_counts(self):
+        os.environ["FAKE_REPLY"] = GOOD.replace("all correct", "all\ncorrect")
+        self.assertEqual(self.review()[0], 0)
+
+    def test_another_reviewer_may_look_at_the_same_work(self):
+        os.environ["FAKE_REPLY"] = GOOD
+        self.review(to="codex")
+        self.assertEqual(self.review(to="claude")[0], 0)
+        self.assertEqual(self.review("--deep", to="claude")[0], 0)
+        self.assertEqual(len(self.sent()), 3)
+
+    def test_a_reply_that_decides_nothing_is_not_a_result(self):
+        for n, reply in enumerate(('{"reason": "x", "must_fix": []}', '{"reason": "x", "must_fix": [], "pass": false}', '{"reason": "x", "must_fix": "none", "pass": true}',
+                                   '{"reason": "x", "pass": true}', '{"reason": "x", "pass": true, "must_fix": {}}', '{"reason": " ", "pass": true, "must_fix": []}',
+                                   '{"reason": true, "pass": true, "must_fix": []}', '{"reason": "x", "pass": false, "must_fix": [null]}',
+                                   '{"reason": "x", "pass": false, "must_fix": [{"problem": []}]}')):
+            Path("work.md").write_text(f"version {n}", encoding="utf-8")
+            os.environ["FAKE_REPLY"] = reply
+            self.assertEqual(self.review(to="codex")[0], 2, reply)
+        for answers, code in (([None], 2), ([{}], 2), ([{"answer": "yes"}], 2), ([{"task": 1, "answer": "  ", "stuck": ""}], 2), ([{"task": 1, "answer": [], "stuck": False}], 2),
+                              ([{"task": 1, "answer": 42}], 0), ([{"task": 1, "answer": 0}, {"task": 2, "answer": ["a", "b"], "stuck": False}], 0)):
+            os.environ["FAKE_REPLY"] = json.dumps({"reason": "clear", "answers": answers, "must_fix": [], "pass": True})
+            Path("work.md").write_text(str(answers), encoding="utf-8")
+            got, out = self.review(to="codex", kind="reader")
+            self.assertEqual(got, code, answers)
+            self.assertNotIn("getting stuck", out)
+        os.environ["FAKE_REPLY"] = json.dumps({"reason": "clear", "answers": [{"task": 1, "stuck": "a little"}], "must_fix": [], "pass": True})
+        self.assertIn("1 answers mention getting stuck", self.review("--deep", to="codex", kind="reader")[1])
+
+    def test_every_source_is_sent_and_the_work_is_sent_as_it_is(self):
+        os.environ["FAKE_REPLY"] = GOOD
+        for name, text in (("a.md", "first fact"), ("b.md", "second fact"), ("c.md", "third fact"), ("work.md", "    print(1)")):
+            Path(name).write_text(text, encoding="utf-8")
+        self.review("--source", "a.md", "b.md", "--source", "c.md", to="codex")
+        for part in ("first fact", "second fact", "third fact", "<WORK>\n    print(1)"):
+            self.assertIn(part, self.sent()[0]["text"])
+
+    def test_similar_names_do_not_share_rounds(self):
+        os.environ["FAKE_REPLY"] = GOOD
+        for name in ("report A", "report_A"):
+            self.assertIn("Round 1,", self.run_it("review", name, "--to", "codex", "--task", "task.md", "--file", "work.md")[1])
+
+    def test_a_reply_cannot_overwrite_who_said_it(self):
+        os.environ["FAKE_REPLY"] = json.dumps({**json.loads(GOOD), "peer": "claude", "state": "failed", "fault": "x", "seconds": 999})
+        code, out = self.review(to="codex")
+        self.assertEqual(code, 0)
+        self.assertIn("passed by codex", out)
+        self.assertNotIn("999", out)
+
+    def test_empty_or_missing_material_is_not_sent(self):
+        Path("empty.md").write_text(" \n", encoding="utf-8")
+        for argv in (["--task", "empty.md", "--file", "work.md"], ["--task", "task.md", "--file", "empty.md"], ["--task", "task.md", "--file", "work.md", "--source", "empty.md"],
+                     ["--task", "task.md", "--file", "work.md", "--kind", "overall"]):
+            with self.assertRaises(collab.Refused):
+                self.run_it("review", "the report", "--to", "codex", *argv)
+        self.assertEqual(self.sent(), [])
+
+    def test_a_file_that_is_not_text_is_named(self):
+        Path("report.docx").write_bytes(b"PK\x03\x04\x87\xa4")
+        for argv in (["ask", "report.docx", "--to", "codex"],
+                     ["review", "the report", "--to", "codex", "--task", "task.md", "--file", "work.md", "--source", "old.md", "report.docx"]):
+            with self.assertRaisesRegex(collab.Refused, "report.docx is not UTF-8 text"):
+                self.run_it(*argv)
+        self.assertEqual(self.sent(), [])
+
+    def test_two_reviews_at_once_keep_both_results(self):
+        os.environ["FAKE_REPLY"] = GOOD
+        self.review(to="codex")
+        folder = next(Path(".collab/reviews").iterdir())
+        saved, collab.send_all = collab.send_all, lambda *a: (folder / "r2.json").write_text((folder / "r1.json").read_text(encoding="utf-8"), encoding="utf-8") and saved(*a)
+        self.addCleanup(setattr, collab, "send_all", saved)
+        self.review(to="claude")
+        self.assertEqual(sorted(p.name for p in folder.glob("r[0-9]*.json")), ["r1.json", "r2.json", "r3.json"])
+        busy = {"pid": os.getpid(), "until": time.time() + 60, "peers": {"codex": {"state": "running"}}}
+        (folder / "progress-1.json").write_text(json.dumps(busy), encoding="utf-8")
+        Path("work.md").write_text("another version", encoding="utf-8")
+        with self.assertRaises(collab.Refused):  # the same name is still being reviewed
+            self.review(to="codex")
+        asleep = {"pid": os.getpid(), "until": 0, "peers": {"codex": {"state": "running", "pid": os.getpgrp()}}}
+        (folder / "progress-1.json").write_text(json.dumps(asleep), encoding="utf-8")
+        with self.assertRaises(collab.Refused):  # still going after the laptop slept past the deadline
+            self.review(to="codex")
+        (folder / "r3.json").write_text('{"call": 3,', encoding="utf-8")  # half a record does not block the others
+        self.assertEqual(self.run_it("review", "the report", "--show")[1].count("Result: passed"), 2)
+
+    def test_same_content_and_too_many_rounds_are_blocked(self):
+        os.environ["FAKE_REPLY"] = BAD
+        self.review()
+        with self.assertRaises(collab.Refused):
+            self.review()
+        for n in range(2, 6):
+            Path("work.md").write_text(f"version {n}", encoding="utf-8")
+            out = self.review()[1]
+        self.assertIn("Ask the user", out)
+        Path("work.md").write_text("version 6", encoding="utf-8")
+        with self.assertRaises(collab.Refused):
+            self.review()
+        self.assertEqual(self.review("--more")[0], 1)
+        self.assertEqual(self.run_it("review", "the report", "--show")[1].count("Round 1,"), 1)
+
+    def test_compare_maps_hidden_labels_back(self):
+        os.environ["FAKE_REPLY"] = "PICK_NEW"
+        code, out = self.review("--old", "old.md", kind="compare")
+        self.assertEqual(code, 0)
+        self.assertIn("new 3, old 0", out)
+        self.assertIn("A was new and B was old", out)
+        first = {"NEWTEXT" in x["text"].split("<A>")[1].split("<B>")[0] for x in self.sent()}
+        self.assertEqual(first, {True, False})  # not everyone saw the same version first
+        self.assertTrue(all("new" not in x["text"].split("<A>")[1] and "old" not in x["text"].split("<A>")[1] for x in self.sent()))
+        with self.assertRaises(collab.Refused):
+            self.review(kind="compare")
+
+    def test_compare_survives_a_null_list_and_hides_file_names(self):
+        os.environ["FAKE_REPLY"] = '{"reason": "close", "pick": "tie", "worse_at": null}'
+        Path("old-facts.md").write_text("a fact", encoding="utf-8")
+        code, out = self.review("--old", "old.md", "--source", "old-facts.md", kind="compare")
+        self.assertEqual((code, "tie 3" in out), (1, True))
+        self.assertNotIn("old-facts", self.sent()[0]["text"])
+        self.assertIn("tie 3", self.run_it("review", "the report", "--show")[1])
+        with self.assertRaises(collab.Refused):
+            self.review("--old", "old.md", "--source", "old.md", kind="compare")
+        with self.assertRaises(collab.Refused):
+            self.review("--old", "work.md", kind="compare")
+        Path("indented.md").write_text("    " + Path("work.md").read_text(encoding="utf-8"), encoding="utf-8")
+        self.assertEqual(self.review("--old", "indented.md", kind="compare")[0], 1)  # a space at the start can matter
+
+    def test_nothing_sent_has_its_own_exit_code_and_no_prompt(self):
+        Path("empty.md").write_text("", encoding="utf-8")
+        for argv in (["ask", "empty.md"], ["ask", "missing.md"], ["ask", "q.md", "--to", "gpt"], ["ask"], ["review", "x"], ["nonsense"]):
+            p = subprocess.run([sys.executable, str(SCRIPT), *argv], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=20)
+            self.assertEqual((p.returncode, p.stdout), (4, ""), argv)
+            self.assertIn("Not sent", p.stderr)
+        self.assertEqual(self.sent(), [])
+
+    def test_an_answer_that_cannot_be_saved_is_printed_not_lost(self):
+        os.environ["FAKE_RM"] = str(Path(".collab").resolve())
+        code, out = self.run_it("ask", "q.md", "--to", "codex")
+        self.assertEqual((code, json.loads(out)["reply"]), (0, "answer from codex"))
+
+    def test_an_answer_survives_a_failed_cleanup_and_half_an_emoji(self):
+        real = tempfile.TemporaryDirectory.cleanup
+
+        def fails(folder):
+            real(folder)
+            raise OSError("Directory not empty")
+
+        os.environ["FAKE_REPLY"] = "HALF_AN_EMOJI"
+        with mock.patch.object(tempfile.TemporaryDirectory, "cleanup", fails):
+            code, out = self.run_it("ask", "q.md", "--to", "claude")
+        self.assertEqual((code, Path(json.loads(out)["file"]).read_text(encoding="utf-8")), (0, "done ?\n"))
+
+    def test_a_crash_after_sending_is_not_exit_code_1_or_4(self):
+        code = f"import runpy, sys; sys.argv=['collab.py','ask','q.md','--to','codex']; import json; real=json.dumps; " \
+               f"json.dumps=lambda o,**k: 1/0 if isinstance(o,dict) and 'reply' not in o and o.get('state')=='completed' and 'file' in o and 'peer' in o else real(o,**k); runpy.run_path({str(SCRIPT)!r}, run_name='__main__')"
+        p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=20)
+        self.assertEqual((p.returncode, len(self.sent())), (2, 1), p.stderr)
+        self.assertIn("Already sent", p.stderr)
+
+    def test_a_peer_cannot_pass_the_question_on(self):
+        self.run_it("ask", "q.md", "--to", "codex")
+        self.assertIn(collab.NESTED, self.sent()[0]["env"])
+        os.environ[collab.NESTED] = "1"
+        with self.assertRaises(collab.Refused):
+            self.run_it("ask", "q.md", "--to", "claude")
+        self.assertEqual(len(self.sent()), 1)
+
+    def test_status_says_when_older_calls_are_left_out(self):
+        self.assertEqual(self.run_it("status")[0], 4)  # nothing was sent from this folder, which is not the same as all done
+        self.run_it("ask", "q.md", "--to", "codex")
+        self.run_it("ask", "q.md", "--to", "claude")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code, out = self.run_it("status", "--last", "1")
+        self.assertEqual((code, len(out.splitlines())), (0, 1))
+        self.assertIn("last 1 of 2", err.getvalue())
+
+    def test_one_vendor_is_never_called_a_cross_check(self):
+        os.environ["FAKE_REPLY"] = GOOD
+        self.assertIn("Only one vendor", self.review(to="claude,claude")[1])
+        self.assertEqual(len(self.sent()), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

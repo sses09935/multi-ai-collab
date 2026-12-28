@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multi-AI collaboration"
+  short_description: "Have Claude, Codex and Gemini split work, check each other or review a finished piece"
+  default_prompt: "Use $multi-ai-collab to get a second opinion on this from the other two AIs."

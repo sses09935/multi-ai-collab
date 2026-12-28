@@ -1,0 +1,40 @@
+{
+  "checked": "2026-12-28",
+  "peers": {
+    "claude": {
+      "name": "Claude Code",
+      "model": "opus",
+      "effort": "high",
+      "deep": "max",
+      "find": [
+        "claude",
+        "~/.local/bin/claude",
+        "~/Library/Application Support/Claude/claude-code/*/*/claude.app/Contents/MacOS/claude"
+      ],
+      "login": "claude auth login"
+    },
+    "codex": {
+      "name": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "deep": "max",
+      "find": [
+        "codex",
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
+      ],
+      "login": "codex login"
+    },
+    "gemini": {
+      "name": "Antigravity CLI",
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "deep": "xhigh",
+      "find": [
+        "agy",
+        "~/.local/bin/agy",
+        "/Applications/Gemini.app/Contents/Helpers/agy"
+      ],
+      "login": "agy login"
+    }
+  }
+}
