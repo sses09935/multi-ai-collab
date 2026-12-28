@@ -305,14 +305,21 @@ class Offline(unittest.TestCase):
 
     def test_common_keys_and_passwords_are_caught_and_plain_text_is_not(self):
         body = "a1B2c3D4e5F6g7H8i9J0k1L2"  # each one is put together here so that no scanner takes this file for a leak
-        for start in ("sk-", "sk_" + "live_", "ghp" + "_", "glpat" + "-", "xoxb" + "-", "hf" + "_", "npm" + "_", "AIza", "password: ", "密碼：", "金鑰="):
+        for start in ("sk-", "sk_" + "live_", "ghp" + "_", "glpat" + "-", "xoxb" + "-", "hf" + "_", "npm" + "_", "AIza", "password: ", "密碼：", "金鑰=",
+                      "DB_PASSWORD=", "AWS_SECRET_ACCESS_KEY=", 'API_TOKEN="', "Authorization: Bearer ", "The password is ", "密碼是 "):
             with self.assertRaises(collab.Refused, msg=start):
                 collab.guard(f"note\n{start}{body}\nend")
-        for whole in ("AKIA" + "IOSFODNN7EXAMPLE", "eyJ" + "hbGciOiJI" + ".eyJ" + "zdWIiOiIxMjM0", "-----BEGIN " + "PRIVATE KEY-----"):
+        for whole in ("AKIA" + "IOSFODNN7EXAMPLE", "eyJ" + "hbGciOiJI" + ".eyJ" + "zdWIiOiIxMjM0", "-----BEGIN " + "PRIVATE KEY-----", "postgres://amy:" + "Hunter2@db.example.com",
+                      'secret = "' + 'only-letters-here"'):
             with self.assertRaises(collab.Refused, msg=whole):
                 collab.guard(whole)
-        for plain in ("The password must be at least 8 characters.", "password: ********", "忘記密碼：請洽櫃台人員協助辦理", "密碼至少 8 個字", "Secret: how it grew"):
+        for plain in ("The password must be at least 8 characters.", "password: ********", "忘記密碼：請洽櫃台人員協助辦理", "密碼：至少 8 個字", "Secret: how it grew", "Password: required",
+                      "He kept the secret: everything was gone.", 'password = os.environ["DB_PASSWORD"]', "password: ${DB_PASSWORD_1}", "PWD=/home/user1/project2", "Access token: https://example.com/v2"):
             collab.guard(plain)
+        start = time.perf_counter()
+        for slow in ("password" + " " * 150_000, "password: " + "a" * 150_000, "://a:" * 30_000):  # none of these may keep the user waiting
+            collab.guard(slow)
+        self.assertLess(time.perf_counter() - start, 5)
 
     def test_an_existing_gitignore_is_left_alone(self):
         Path(".collab").mkdir()
@@ -522,7 +529,10 @@ class Offline(unittest.TestCase):
         os.environ["FAKE_REPLY"] = "HALF_AN_EMOJI"
         with mock.patch.object(tempfile.TemporaryDirectory, "cleanup", fails):
             code, out = self.run_it("ask", "q.md", "--to", "claude")
+            os.environ["FAKE_FAIL"] = "claude"
+            failed = self.run_it("ask", "q.md", "--to", "claude")[1]
         self.assertEqual((code, Path(json.loads(out)["file"]).read_text(encoding="utf-8")), (0, "done ?\n"))
+        self.assertIn("not logged in", failed)  # the reason that matters, not the folder that could not be deleted
 
     def test_a_crash_after_sending_is_not_exit_code_1_or_4(self):
         code = f"import runpy, sys; sys.argv=['collab.py','ask','q.md','--to','codex']; import json; real=json.dumps; " \

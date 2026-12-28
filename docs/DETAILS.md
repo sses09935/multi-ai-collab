@@ -33,7 +33,7 @@ The other AIs never edit your files. If that is what you need, look at [agent-ca
 - **Once a plan runs out,** Claude and ChatGPT go on only if you have turned on paid extra usage with them, and then you pay for it. The script tells the Antigravity CLI not to spend paid AI credits.
 - **Everyone needs their own accounts.** Anthropic and OpenAI do not allow sharing a sign-in, and the plans are meant for one person's ordinary use. Do not run this as a service for other people on your own plan.
 - Each command line tool may also send some context of its own, such as the email address you signed in with, or your global rules, the standing instructions you saved for that tool. See [what reviewers can see](../skills/multi-ai-collab/references/review.md#what-reviewers-can-see).
-- The skill keeps its records on your computer, in a `.collab/` folder inside the folder you are working in. The Antigravity CLI also keeps its own copy of every question and answer on your computer, and has no setting to stop it. You can [delete both](../skills/multi-ai-collab/references/troubleshooting.md#records) whenever you like.
+- The skill keeps its records on your computer, in a `.collab/` folder inside the folder you are working in. If that folder syncs to a cloud drive such as iCloud or OneDrive, the records go there too. The Antigravity CLI also keeps its own copy of every question and answer on your computer, and has no setting to stop it. You can [delete both](../skills/multi-ai-collab/references/troubleshooting.md#records) whenever you like.
 - It only calls the three official command line tools and never touches sign-in credentials. Antigravity's terms explicitly permit calling it from another tool and using headless mode, which means running it without a window.
 
 ## Accounts and tools
@@ -44,9 +44,9 @@ You need Python 3.9 or later and at least two of these command line tools, insta
 | --- | --- | --- |
 | Claude | Claude Code | Claude Pro or higher, or a Console account |
 | GPT | Codex | ChatGPT Plus or higher, or an API key |
-| Gemini | Antigravity CLI | Google AI Pro or higher for the default model, or a free account if you ask your AI to switch the Gemini model to `gemini-helium` |
+| Gemini | Antigravity CLI | Paid Google AI Pro or higher for the default model. Free, Google AI Plus and trial accounts work if you ask your AI to switch the Gemini model to `gemini-helium` |
 
-If you sign in with a Console account or an API key, every question is billed. [Install and sign in](../skills/multi-ai-collab/references/troubleshooting.md#the-three-command-line-tools) has the commands.
+If you sign in with a Console account or an API key, or have switched the Antigravity CLI to a Gemini API key, every question is billed. [Install and sign in](../skills/multi-ai-collab/references/troubleshooting.md#the-three-command-line-tools) has the commands.
 
 ## Installing by hand
 

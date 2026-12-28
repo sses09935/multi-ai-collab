@@ -42,7 +42,7 @@ You need at least two:
 | --- | --- | --- | --- |
 | Claude | Claude Pro or higher | [Claude for desktop](https://claude.com/download) | Code, at the top of the sidebar |
 | GPT (ChatGPT) | ChatGPT Plus or higher | [ChatGPT for desktop](https://chatgpt.com/download/) | Codex, in the sidebar menu |
-| Gemini | Google AI Pro or higher. A free account works too, but only with a lighter model | [Antigravity](https://antigravity.google/download) | Nothing to switch |
+| Gemini | Paid Google AI Pro or higher. Other accounts (free, Plus or a trial) work too, but only with a lighter model | [Antigravity](https://antigravity.google/download) | Nothing to switch |
 
 Pick one app that you have an account for, install it and sign in. That's all you need to go on. Your AI will help you set up the other one in the next step.
 
@@ -50,7 +50,7 @@ This has been used for real on a Mac. On Windows and Linux only the automated te
 
 ### 2. Paste this in
 
-Switch to the place in the last column, then start a new conversation there. Don't use the ordinary chat window. If the app asks for a folder, make a new empty one for it. The questions you ask and the answers you get will be kept in that folder.
+Switch to the place in the last column, then start a new conversation there. Don't use the ordinary chat window. If the app asks where to run, choose this computer (Local), not Cloud. If it asks for a folder, make a new empty one for it. The answers from the other AIs will be kept in that folder.
 
 ```text
 Install this skill: https://github.com/sses09935/multi-ai-collab
@@ -59,9 +59,9 @@ If Python 3.9+ or a tool I need is missing, ask me before installing it
 and walk me through signing in.
 ```
 
-Paste it exactly as it is. You don't need to open the link or have a GitHub account. If your Google account is a free one, add: "My Google account is free, so use a lighter Gemini model."
+Paste it exactly as it is. You don't need to open the link or have a GitHub account. If you don't pay for Google AI Pro, add: "I don't have a paid Google AI Pro account, so use a lighter Gemini model."
 
-Your AI looks at what your computer is missing and asks before it installs anything else. It may mention Python, which is a free program the skill needs in order to run. You sign in to the other company's account yourself, and your AI never needs the password.
+Your AI looks at what your computer is missing and asks before it installs anything else. The app will also ask before it runs a command. If you don't understand one, ask your AI what it does before you allow it. It may mention Python, which is a free program the skill needs in order to run. You sign in to the other company's account yourself, and your AI never needs the password.
 
 ### 3. Try it
 
@@ -89,7 +89,7 @@ To start from a different app instead, do step 2 again in that app. The skill do
 
 In the app where you installed it, say: "Remove multi-ai-collab from this computer, however it was installed, and keep the old records."
 
-The records are the questions you asked and the answers you got, kept on your computer. If you want those gone too, say: "Delete the records as well, but show me the list first." The apps and Python stay where they are.
+The records are the answers the other AIs gave, kept on your computer. If you want those gone too, say: "Delete the records as well, but show me the list first." The apps and Python stay where they are.
 
 ## If you want to know more
 

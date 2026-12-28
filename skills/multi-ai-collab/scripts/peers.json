@@ -9,6 +9,7 @@
       "find": [
         "claude",
         "~/.local/bin/claude",
+        "~/.local/bin/claude.exe",
         "~/Library/Application Support/Claude/claude-code/*/*/claude.app/Contents/MacOS/claude"
       ],
       "login": "claude auth login"
@@ -20,6 +21,8 @@
       "deep": "max",
       "find": [
         "codex",
+        "~/.local/bin/codex",
+        "~/AppData/Local/Programs/OpenAI/Codex/bin/codex.exe",
         "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
       ],
       "login": "codex login"
@@ -32,6 +35,7 @@
       "find": [
         "agy",
         "~/.local/bin/agy",
+        "~/AppData/Local/agy/bin/agy.exe",
         "/Applications/Gemini.app/Contents/Helpers/agy"
       ],
       "login": "agy login"

@@ -6,13 +6,13 @@
 
 至少需要兩個。桌面 App 和它的命令列工具通常要分開登入，只用聊天網頁不夠。
 
-| 工具 | 帳號 | 在 macOS 或 Linux 安裝 | 登入 | 官方說明 |
-| --- | --- | --- | --- | --- |
-| Claude Code | Claude Pro 以上，或 Console 帳號 | `curl -fsSL https://claude.ai/install.sh \| bash` | `claude auth login` | [安裝](https://code.claude.com/docs/en/setup) |
-| Codex | ChatGPT Plus 以上，或 API 金鑰 | `npm install -g @openai/codex` | `codex login` | [命令列](https://learn.chatgpt.com/docs/codex/cli) |
-| Antigravity CLI | 預設型號要 Google AI Pro 以上。免費帳號可以用 `gemini-helium`，改 `scripts/peers.json` 裡的 `model` | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `agy login` | [Headless 模式](https://antigravity.google/docs/cli/headless/) |
+| 工具 | 帳號 | 在 macOS 或 Linux 安裝 | 在 Windows 的 PowerShell 安裝 | 登入 | 官方說明 |
+| --- | --- | --- | --- | --- | --- |
+| Claude Code | Claude Pro 以上，或 Console 帳號 | `curl -fsSL https://claude.ai/install.sh \| bash` | `irm https://claude.ai/install.ps1 \| iex` | `claude auth login` | [安裝](https://code.claude.com/docs/en/setup) |
+| Codex | ChatGPT Plus 以上，或 API 金鑰 | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` | `powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 \| iex"` | `codex login` | [命令列](https://learn.chatgpt.com/docs/codex/cli) |
+| Antigravity CLI | 預設型號要付費的 Google AI Pro 以上。免費、Google AI Plus 和試用中的帳號可以用 `gemini-helium`，改 `scripts/peers.json` 裡的 `model` | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `irm https://antigravity.google/cli/install.ps1 \| iex` | `agy login` | [開始使用](https://antigravity.google/docs/getting-started/) |
 
-在 Windows 上，照官方說明頁的指令安裝。
+這些是各家自己的安裝程式，2026-12-28 查過。指令不能用時，改用官方說明頁上的。
 
 由使用者自己安裝和登入，或先明確同意。不要代替使用者登入，也不要把登入資訊搬到別的程式。
 
@@ -28,7 +28,7 @@
 | `check` 顯示 `"signed_in": null` | 查不出有沒有登入。使用者同意後，送一題短的試試看。Antigravity 命令列 1.5.27 以前的版本沒有 `agy login`，例如有些 Gemini App 裡附的那份，用上面的指令安裝新版 |
 | `failed`，訊息提到 login、auth 或 401 | 登入過期。請使用者執行訊息最後列的指令 |
 | `failed`，訊息提到上限、額度或 429 | 那一家的方案額度暫時用完了。告訴使用者，訊息裡有重置時間就一起說。先用其他家繼續，或等它重置。會另外收費的做法先問。`agy usage` 可以查 Antigravity 還剩多少，不會用掉額度 |
-| `failed`，訊息提到模型或等級 | 改名了、不支援，或使用者的方案沒有。看[更新這份表](models.md#更新這份表)，再改 `peers.json` |
+| `failed`，訊息提到模型或等級 | 改名了、不支援，或使用者的方案沒有。看[更新這份表](models.md#更新這份表)，再改 `peers.json`。GPT-6.3 Astra 還在分批開放，方案裡還沒有的可以用 `gpt-6.2-sol` |
 | `failed`，`stopped after … seconds` | 對方已經停掉，不再用額度。用 `--wait` 加長時間再送，或把問題縮小 |
 | `Not sent: …` | 什麼都沒送出，訊息裡有原因。只是長得像密碼或金鑰的文字，改寫那一段。成品和上次一樣時，先改成品，或用 `--source` 補證據 |
 | `status` 顯示 `running` | 等原來的指令結束，不要重送 |
@@ -37,9 +37,18 @@
 
 使用者指名的那一家一直不能用時，先做不需要它的部分，並說明少了什麼。改送別家前先問。
 
+## 移除這份技能
+
+先把準備刪除的東西列給使用者看，問過再刪。
+
+- 用 `npx skills` 裝的，執行 `npx skills remove multi-ai-collab -g`。
+- 不是的話，刪掉 `~/.claude/skills` 和 `~/.agents/skills` 裡的 `multi-ai-collab` 資料夾。
+
+紀錄留著，除非使用者也要刪。命令列工具、App 和 Python 都不動，因為別的東西可能要用。
+
 ## 紀錄
 
-答案和各輪評核都在目前資料夾的 `.collab/`，裡面有成品的片段。程式會在裡面放一份 `.gitignore`，讓它們不會進到 Git 提交。想刪掉整個資料夾，隨時都可以。
+答案和各輪評核都在目前資料夾的 `.collab/`，裡面有成品的片段。程式會在裡面放一份 `.gitignore`，讓它們不會進到 Git 提交。你工作的資料夾如果會同步到雲端硬碟，紀錄也會跟著上去。想刪掉整個資料夾，隨時都可以。
 
 Antigravity 命令列還會在使用者的電腦裡自己多留一份題目和答案，每份大約 0.5 MB，沒有設定可以關掉。Claude Code 和 Codex 已經要求不留。
 

@@ -108,5 +108,5 @@ python3 <技能>/scripts/collab.py ask 問題.md --to gemini --model gemini=gemi
 
 1. 用 `codex debug models` 和 `agy models` 列出現在的模型和等級。Claude 的 `opus`、`sonnet`、`haiku` 別名會自動跟到最新版。
 2. 看 Codex 清單裡的 `multi_agent_reasoning_effort`，確認 `ultra` 現在送出什麼。
-3. 讀三家新的 system card。第三方結果優先，設定不同的分數不要比。
+3. 讀 [Anthropic](https://www.anthropic.com/system-cards)、[OpenAI](https://deploymentsafety.openai.com/) 和 [Google](https://deepmind.google/models/model-cards/) 新的 system card。第三方結果優先，設定不同的分數不要比。
 4. 更新 `scripts/peers.json`、這裡的表、evidence.md 和日期。

@@ -36,6 +36,23 @@ On 2026-12-28 every file here was compared with 4,959 text files from the projec
 
 [anthropics/skills](https://github.com/anthropics/skills), [openai/skills](https://github.com/openai/skills), [blader/humanizer](https://github.com/blader/humanizer), [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill), [janestreet/agent_skills](https://github.com/janestreet/agent_skills), [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model), [WenyuChiou/agent-collab-skills](https://github.com/WenyuChiou/agent-collab-skills), [team-attention/agent-council](https://github.com/team-attention/agent-council), [yogirk/agent-council](https://github.com/yogirk/agent-council), [cathrynlavery/codex-skill](https://github.com/cathrynlavery/codex-skill), [ngmeyer/council-review](https://github.com/ngmeyer/council-review), [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council), [timharris707/skills](https://github.com/timharris707/skills), [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files).
 
+What 22 repositories and 239 skills had in common:
+
+- The frontmatter is nearly always just `name` and `description`. A few add `license` or `metadata`.
+- The median length of the main file is mostly between 40 and 200 lines. Few go past 400.
+- The median description is mostly between 80 and 500 characters. It says when to use the skill, in the words a user would say.
+- Many stars do not mean there are tests. The ones with tests and automatic checks are mostly those that call other programs.
+
+## What was adopted
+
+1. **The main file holds the judgement, and a script does the fixed steps.** Sending, waiting, timeouts, collecting answers and counting rounds are all in `collab.py`, so the main file does not teach the AI to put commands together itself.
+2. **Write down your own answer before reading anyone else's.**
+3. **Every step has a condition that shows it is finished.**
+4. **There is one default way,** and options only for changing it.
+5. **The offline tests use fake command line tools,** so anyone can run them without using quota.
+6. **The trigger questions** include 11 that should select the skill and 9 near misses that should not.
+7. **The README starts with what to say.**
+
 ## Left out on purpose
 
 | Approach | Why not |

@@ -33,7 +33,7 @@
 - **方案的額度用完後，** 你在 Claude 或 ChatGPT 開了加購額度才會繼續，而且要另外付錢。Antigravity 命令列的付費點數，程式會叫它不要用。
 - **每個人用自己的帳號。** Anthropic 和 OpenAI 都不准共用登入，方案也是給一個人平常使用的。不要拿自己的方案幫別人開成服務。
 - 各家的命令列工具也可能自己帶入一些資訊，例如你登入用的信箱，或你的全域規則，也就是你存在那個工具裡、每次都適用的指示，見[評核者看得到什麼](references/review.md#評核者看得到什麼)。
-- 這份技能的紀錄存在你的電腦，放在你工作的那個資料夾裡的 `.collab/`。Antigravity 命令列還會在你的電腦裡自己多留一份題目和答案，沒有設定可以關掉。[兩種都能刪](references/troubleshooting.md#紀錄)，隨時都可以。
+- 這份技能的紀錄存在你的電腦，放在你工作的那個資料夾裡的 `.collab/`。那個資料夾如果會同步到 iCloud、OneDrive 這類雲端硬碟，紀錄也會跟著上去。Antigravity 命令列還會在你的電腦裡自己多留一份題目和答案，沒有設定可以關掉。[兩種都能刪](references/troubleshooting.md#紀錄)，隨時都可以。
 - 只呼叫三家官方的命令列工具，不碰你的登入資料。Antigravity 的條款明文允許從別的工具呼叫它，也允許 headless 模式，也就是不開視窗、在背景執行。
 
 ## 帳號和工具
@@ -44,9 +44,9 @@
 | --- | --- | --- |
 | Claude | Claude Code | Claude Pro 以上，或 Console 帳號 |
 | GPT | Codex | ChatGPT Plus 以上，或 API 金鑰 |
-| Gemini | Antigravity CLI | 預設型號要 Google AI Pro 以上，免費帳號可以請你的 AI 把 Gemini 的型號改成 `gemini-helium` |
+| Gemini | Antigravity CLI | 預設型號要付費的 Google AI Pro 以上。免費、Google AI Plus 和試用中的帳號，可以請你的 AI 把 Gemini 的型號改成 `gemini-helium` |
 
-用 Console 帳號或 API 金鑰登入的話，每一題都要另外付錢。指令寫在[安裝和登入](references/troubleshooting.md#三個命令列工具)。
+用 Console 帳號或 API 金鑰登入，或把 Antigravity 命令列改成用 Gemini API 金鑰的話，每一題都要另外付錢。指令寫在[安裝和登入](references/troubleshooting.md#三個命令列工具)。
 
 ## 自己動手安裝
 
