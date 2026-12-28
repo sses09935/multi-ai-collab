@@ -128,6 +128,16 @@ python3 -m unittest discover tests
 
 They run offline with fake command line tools and use no quota. The trigger questions are in [tests/triggers.json](tests/triggers.json).
 
+## Contributors
+
+| Who | What they did |
+| --- | --- |
+| [Claude](https://github.com/claude) | Wrote the text and code and ran the tests. New sessions of it also reviewed every round |
+| [Codex](https://github.com/codex) | Reviewed the text and code in every round and raised most of the problems |
+| [Antigravity](https://github.com/google-antigravity) | Reviewed the text and code in every round and led some of the test runs |
+
+[@sses09935](https://github.com/sses09935) set the goals and made the decisions. All three AIs are co-authors of every commit. GitHub's own Contributors page lists only those with a GitHub account, and Antigravity does not have one.
+
 ## Credits and license
 
 [docs/CREDITS.md](docs/CREDITS.md) lists the repositories that shaped the design and what was learned from each. The text and code here are original.

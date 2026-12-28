@@ -128,6 +128,16 @@ python3 -m unittest discover tests
 
 離線執行，用假的命令列工具代替三家，不用額度。觸發題庫在 [tests/triggers.json](tests/triggers.json)。
 
+## 參與者
+
+| 誰 | 做了什麼 |
+| --- | --- |
+| [Claude](https://github.com/claude) | 寫文字和程式、執行測試，另外每一輪都開新對話參加評核 |
+| [Codex](https://github.com/codex) | 每一輪都評核文字和程式，多數問題是它提出的 |
+| [Antigravity](https://github.com/google-antigravity) | 每一輪都評核文字和程式，也主導過幾次實測 |
+
+目標和決定由 [@sses09935](https://github.com/sses09935) 負責。三個 AI 都是每一次提交的共同作者。GitHub 自己的 Contributors 頁只列有 GitHub 帳號的，Antigravity 沒有帳號，所以不在那一頁。
+
 ## 參考與授權
 
 寫法參考了哪些儲存庫、各學到什麼，寫在 [docs/CREDITS.md](docs/CREDITS.md)（[中文](docs/zh-TW/CREDITS.md)）。文字和程式都是自己寫的。
