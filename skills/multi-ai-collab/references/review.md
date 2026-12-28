@@ -29,11 +29,11 @@ python3 <skill>/scripts/collab.py review "report content chapter 2" --to codex,g
 python3 <skill>/scripts/collab.py review "report content chapter 2" --show
 ```
 
-- **Reviewers** are the peers the request covers, as set out under "Who may receive it" in SKILL.md. Name them with `--to`. A new session of your own vendor can be one of them, because it has not seen this conversation. At least one should come from another vendor, because models can miss mistakes made by their own vendor's models ([why](models.md#independent-review)). Add `--deep` for a closer look. For research design or very long documents, add `--model gemini=gemini-4-carbon --effort gemini=high`.
+- **Reviewers** are the peers the request covers, as set out under "Who may receive it" in SKILL.md. Name them with `--to`. A new session of your own vendor can be one of them, because it has not seen this conversation. At least one should come from another vendor, because models can miss mistakes made by their own vendor's models ([why](models.md#independent-review)). Add `--deep` for a closer look. For research design or very long documents, if Gemini is one of them, add `--model gemini=gemini-4-carbon --effort gemini=high`.
 - **`--task`** says who the work is for, what it must do and what counts as good. Without a task brief, a few lines are enough. The script adds the review instructions itself.
-- **Name** the review "work, pass, part". Use the same name each round, because rounds are counted by name.
+- **Name** the review "work, pass, part". Reviewers see the name, so leave people and clients out of it. Use the same name each round, because rounds are counted by name.
 - **Format** must be plain text. Convert Word, PDF and slides first. Review long work by chapter and check numbers that cross chapters yourself.
-- **Exit codes:** 0 means everyone passed it or the new version won, 1 means it needs work, 2 means someone did not answer and the round does not count, 4 means nothing was sent and the message says why.
+- **Exit codes:** 0 means everyone passed it or the new version won, 1 means it needs work or the new version did not win, 2 means someone did not answer and the round does not count, 4 means nothing was sent and the message says why. `--show` always returns 0.
 
 ## Before sending
 
@@ -41,7 +41,7 @@ python3 <skill>/scripts/collab.py review "report content chapter 2" --show
 - **Text that must not leave** cannot be reviewed by others. Go through it again yourself and tell the user there was no outside review.
 - **The sources:** list the facts one by one, with what was checked and the result. Every number in the work should be traceable, or reviewers will mark correct content as wrong.
 - **Work with a right answer to find,** such as calculations: before the `content` pass, `ask` each reviewer the question with the raw material only, without your results. Then review once per vendor, so that nobody sees another one's answer: `--to codex --source facts.md codex-answer.md`, with the vendor at the end of the review name. The round is complete when every one of them has answered, and passed when all of them pass it. Skip this for editing, layout and code changes.
-- **The question sheet for `reader`:** use the reader's own words, not sentences from the work. Include one or two questions the work may not answer. Do not send the task brief here, because it gives the answers away.
+- **The question sheet for `reader`:** start with one line on who the reader is. Use the reader's own words, not sentences from the work. Include one or two questions the work may not answer. Do not send the task brief here, because it gives the answers away.
 
 ## After the replies
 
@@ -65,7 +65,7 @@ For a single run, report and stop. Run it again only if a reviewer did not answe
 | The new version did not win | Keep the old one. The points that hold up are the next round's work. If none hold up, or after two losses in a row, stay with the old version and tell the user why |
 | A named reviewer did not answer | The round does not count. If it stays unreachable, say who is missing and never write that all of them passed it |
 | No available vendor is independent of a part, for example because the only peer wrote it | Let that vendor review it in a new session and check it against the source yourself. Report that part as not independently reviewed |
-| You checked the remaining points and none hold up | Do not change the work, and do not pass it yourself. For `content`, add the evidence to `--source` and review again. For `reader` and `compare`, evidence would give the answer away, so do not run that pass again. Go on to the next one, and report the points as unresolved with your reasons |
+| You checked the remaining points and none hold up | Do not change the work, and do not pass it yourself. For `overall` and `content`, add the evidence to `--source` and review again. For `reader` and `compare`, evidence would give the answer away, so do not run that pass again. Go on to the next one, and report the points as unresolved with your reasons |
 | Five rounds without passing, or the same problem keeps returning | Ask the user whether to go on, then add `--more`. Do not continue under a new name |
 
 ## What reviewers can see

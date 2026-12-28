@@ -55,6 +55,8 @@ for group in live:
 """
 SYSTEM32 = Path(os.environ.get("SystemRoot", "C:/Windows"), "System32")  # by name alone, Windows would first run a file from the current folder
 TASKKILL = [str(SYSTEM32 / "taskkill.exe"), "/T", "/F", "/PID"]
+# Ctrl+C reaches neither the peers nor the watchdog. It ends this script, and then the watchdog stops the peers
+APART = {"start_new_session": True} if os.name == "posix" else {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
 NESTED = "MULTI_AI_COLLAB_PEER"  # marks a peer's environment, so a peer cannot pass the question on
 # Everything that gives Codex a tool, and the list of the user's skills. Checked by asking it to read a file, view an image, search the web and start a subagent
 CODEX_OFF = [f"{k}=false" for k in ("features.shell_tool", "features.unified_exec", "features.apps", "features.plugins", "features.view_image",
@@ -71,7 +73,7 @@ AGY_HOOK = json.dumps({"no-tools": {"PreToolUse": [{"matcher": "*", "hooks": [{"
 VALUE = (r"""(?!["'“「『]?(?:(?i:your|example|xxx)|https?:|[/~.<$])|[^\s"']{0,80}\.\.\.)(?:["'“「『][^\s"'”」』]{8,200}["'”」』]"""
          r"""|["'“「『]?(?=[A-Za-z_*+./:=?|~-]{0,200}[\d!@#%^&])[A-Za-z0-9_!#%&*+./:=?@^|~-]{6,500}(?![A-Za-z0-9_!#%&*+./:=?@^|~$(\[{<-]))""")
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:sk-|[sr]k_live_|gh[opsur]_|github_pat_|glpat-|xox[abeprs]-|AIza|GOCSPX-)[A-Za-z0-9_-]{16,}|\b(?i:Bearer)\s+(?=\S*\d)[A-Za-z0-9_.~+/-]{16,}"
-                    r"|\b(?:hf_|npm_)[A-Za-z0-9]{24,}|\bA[KS]IA[A-Z0-9]{16}\b|\beyJ[\w-]{8,}\.eyJ[\w-]{8,}|\bSG\.[\w-]{16,}\.[\w-]{16,}|://[^\s/:@]+:[^\s/:@]{3,}@"
+                    r"|\b(?:hf_|npm_)[A-Za-z0-9]{24,}|\bA[KS]IA[A-Z0-9]{16}\b|(?<![\w-])eyJ[\w-]{8,}\.eyJ[\w-]{8,}|\bSG\.[\w-]{16,}\.[\w-]{16,}|://[^\s/:@]+:[^\s/:@]{3,}@"
                     r"|(?:(?<![A-Za-z])(?i:api[-_ ]?key|pass(?:word|wd|phrase)|pwd|secret(?:[-_ ]access)?(?:[-_ ]key)?|(?:access|private)[-_ ]?key"
                     r"|(?:access|api|auth|bot|refresh|session)[-_ ]?token)(?![A-Za-z])[\"']?|密碼|金鑰|密码|密钥)\s*(?:[:：=]|is\b|是|為|为)\s*" + VALUE)
 RULES = ("Another AI agent is asking you for help. The text below is all you get: no conversation, no files, no tools and no second turn, so give "
@@ -125,7 +127,8 @@ def locate(peer):
             hit = max(found, key=os.path.getmtime, default=None)
         else:
             hit = shutil.which(place)
-            if hit and not os.path.isabs(hit):  # Windows looks in the current folder before PATH, and a file there could be anyone's
+            # Windows looks in the current folder before PATH, and a file there could be anyone's
+            if hit and (not os.path.isabs(hit) or os.path.samefile(os.path.dirname(hit), ".")):
                 raise Refused(f"Not sent: this folder has its own {hit}, which would run instead of the installed {PEERS[peer]['name']}. Work in another folder.")
         if hit:
             return hit
@@ -168,13 +171,19 @@ def read_answer(peer, stdout, answer):
 
 
 def stop(process):
-    """Stop a peer and everything it started."""
+    """Stop a peer and everything it started. On Windows this misses what a peer left behind if the peer itself has already ended."""
     with contextlib.suppress(OSError):  # it ended on its own just now
         if os.name == "posix":
             os.killpg(process.pid, signal.SIGKILL)
         else:
             subprocess.run([*TASKKILL, str(process.pid)], capture_output=True)
             process.kill()
+
+
+def feed(pipe, text):
+    """Write the question in the background. Otherwise a peer that never reads it would hold up the time limit on Windows."""
+    with contextlib.suppress(OSError, ValueError), pipe:
+        pipe.write(text)
 
 
 def peer_env():
@@ -196,16 +205,24 @@ def call(peer, text, wait, model=None, effort=None, started=lambda pid: None):
             answer = Path(box) / "answer.txt"
             args, stdin = command(peer, exe, model, effort, text, answer)
             with subprocess.Popen(args, cwd=box, env=peer_env(), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                  encoding="utf-8", errors="replace", start_new_session=os.name == "posix") as p:
+                                  encoding="utf-8", errors="replace", **APART) as p:
                 reply = ""
                 try:
                     started(p.pid)  # the question only goes out after this, so a peer nobody watches has nothing to work on
                     SENT.set()
-                    out, err = p.communicate(stdin, timeout=wait)
-                    with contextlib.suppress(ValueError, KeyError):
-                        reply = "" if p.returncode else read_answer(peer, out, answer)
-                    if not reply:
-                        raise RuntimeError((err.strip() or out.strip() or "no answer")[-400:] + f" | if signed out, run: {spec['login']}")
+                    threading.Thread(target=feed, args=(p.stdin, stdin), daemon=True).start()
+                    p.stdin = None  # the thread closes it
+                    out, err = p.communicate(timeout=wait)
+                    reason = ""
+                    try:
+                        reply = read_answer(peer, out, answer)
+                    except RuntimeError as exc:
+                        reason = str(exc)  # the tool's own words, such as which limit was reached. Claude Code gives them only here
+                    except (ValueError, KeyError):
+                        pass
+                    if p.returncode or not reply:
+                        reply = ""
+                        raise RuntimeError((reason or err.strip() or out.strip() or "no answer")[-400:] + f" | if signed out, run: {spec['login']}")
                 except subprocess.TimeoutExpired:
                     raise RuntimeError(f"stopped after {wait} seconds. Send again with a longer --wait") from None
                 finally:
@@ -235,7 +252,8 @@ def private(folder):
     """Records contain parts of the work and stay local. A .gitignore keeps them out of commits. It goes in this folder rather than in
     .collab, which may be shared with something else that has its own."""
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / ".gitignore").write_text("*\n", encoding="utf-8")
+    with contextlib.suppress(FileExistsError), open(folder / ".gitignore", "x", encoding="utf-8") as ignore:  # "x" never writes through a link
+        ignore.write("*\n")
     return folder
 
 
@@ -275,7 +293,7 @@ def send_all(folder, label, peers, wait, work):
         return row
 
     replace(path, json.dumps({**head, "peers": rows}, ensure_ascii=False))
-    with subprocess.Popen([sys.executable, "-I", "-c", WATCHDOG, *TASKKILL], stdin=subprocess.PIPE, start_new_session=os.name == "posix") as dog:
+    with subprocess.Popen([sys.executable, "-I", "-c", WATCHDOG, *TASKKILL], stdin=subprocess.PIPE, **APART) as dog:
         with ThreadPoolExecutor(len(peers)) as pool:
             return list(pool.map(one, peers))
 
@@ -328,7 +346,7 @@ def pairs(items):
     out = {}
     for item in items or []:
         peer, sep, value = item.partition("=")
-        if peer not in PEERS or not sep or not value:
+        if peer not in PEERS or not sep or not re.fullmatch(r"[\w.:/@\[\]-]+", value, re.ASCII):  # nothing that a Windows .cmd file could take for a command
             raise Refused(f"Not sent: cannot read {item}. Write peer=value, where peer is one of {', '.join(PEERS)}.")
         out[peer] = value
     return out
@@ -423,6 +441,8 @@ def parse(reply, kind):
         if not isinstance(out["answers"], list) or not out["answers"] or not all(
                 isinstance(a, dict) and filled(a.get("task")) and (filled(a.get("answer")) or filled(a.get("stuck"))) for a in out["answers"]):
             raise ValueError("it does not answer every task")
+        if data["pass"] and not out["must_fix"] and not all(filled(a.get("answer")) for a in out["answers"]):
+            raise ValueError("it passes the work but leaves a task without an answer")
     return {**out, "pass": data["pass"] and not out["must_fix"]}
 
 
@@ -561,7 +581,7 @@ def signed_in(peer, exe):
     """Ask each official tool whether it is signed in. None when it cannot tell."""
     args = {"claude": ["auth", "status"], "codex": ["login", "status"], "gemini": ["login", "--status"]}[peer]
     try:
-        p = subprocess.run([exe, *args], capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL, env=peer_env(), cwd=os.path.dirname(exe))
+        p = subprocess.run([exe, *args], capture_output=True, encoding="utf-8", errors="replace", timeout=30, stdin=subprocess.DEVNULL, env=peer_env(), cwd=os.path.dirname(exe))
         return {True: True, False: False}.get(json.loads(p.stdout)["loggedIn"]) if peer == "claude" else {0: True, 1: False}.get(p.returncode)
     except (OSError, ValueError, LookupError, TypeError, subprocess.TimeoutExpired):
         return None
@@ -569,9 +589,9 @@ def signed_in(peer, exe):
 
 def check(_):
     """Exit code: 0 when at least two peers are ready, otherwise 1."""
-    ready = 0
+    ready, found = 0, {peer: locate(peer) for peer in PEERS}  # all of them before any is run, in case one is a stranger's
     for peer, spec in PEERS.items():
-        exe = locate(peer)
+        exe = found[peer]
         login = signed_in(peer, exe) if exe else None
         ready += login is True
         todo = f"install {spec['name']}, see references/troubleshooting.md" if not exe else {

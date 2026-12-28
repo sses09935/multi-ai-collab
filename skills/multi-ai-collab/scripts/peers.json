@@ -8,8 +8,8 @@
       "deep": "max",
       "find": [
         "claude",
-        "~/.local/bin/claude",
         "~/.local/bin/claude.exe",
+        "~/.local/bin/claude",
         "~/Library/Application Support/Claude/claude-code/*/*/claude.app/Contents/MacOS/claude"
       ],
       "login": "claude auth login"

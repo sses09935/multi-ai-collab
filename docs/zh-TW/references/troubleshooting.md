@@ -6,11 +6,17 @@
 
 至少需要兩個。桌面 App 和它的命令列工具通常要分開登入，只用聊天網頁不夠。
 
-| 工具 | 帳號 | 在 macOS 或 Linux 安裝 | 在 Windows 的 PowerShell 安裝 | 登入 | 官方說明 |
-| --- | --- | --- | --- | --- | --- |
-| Claude Code | Claude Pro 以上，或 Console 帳號 | `curl -fsSL https://claude.ai/install.sh \| bash` | `irm https://claude.ai/install.ps1 \| iex` | `claude auth login` | [安裝](https://code.claude.com/docs/en/setup) |
-| Codex | ChatGPT Plus 以上，或 API 金鑰 | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` | `powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 \| iex"` | `codex login` | [命令列](https://learn.chatgpt.com/docs/codex/cli) |
-| Antigravity CLI | 預設型號要付費的 Google AI Pro 以上。免費、Google AI Plus 和試用中的帳號可以用 `gemini-helium`，改 `scripts/peers.json` 裡的 `model` | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `irm https://antigravity.google/cli/install.ps1 \| iex` | `agy login` | [開始使用](https://antigravity.google/docs/getting-started/) |
+| 工具 | 帳號 | 登入 | 官方說明 |
+| --- | --- | --- | --- |
+| Claude Code | Claude Pro 以上，或 Console 帳號 | `claude auth login` | [安裝](https://code.claude.com/docs/en/setup) |
+| Codex | ChatGPT Plus 以上，或 API 金鑰 | `codex login` | [命令列](https://learn.chatgpt.com/docs/codex/cli) |
+| Antigravity CLI | 預設型號要付費的 Google AI Pro 以上。免費、Google AI Plus 和試用中的帳號可以用 `gemini-helium`，改 `scripts/peers.json` 裡的 `model` | `agy login` | [開始使用](https://antigravity.google/docs/getting-started/) |
+
+| 要安裝 | 在 macOS 或 Linux | 在 Windows 的 PowerShell |
+| --- | --- | --- |
+| Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | `irm https://claude.ai/install.ps1 \| iex` |
+| Codex | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` | `powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 \| iex"` |
+| Antigravity CLI | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `irm https://antigravity.google/cli/install.ps1 \| iex` |
 
 這些是各家自己的安裝程式，2026-12-28 查過。指令不能用時，改用官方說明頁上的。
 
@@ -20,19 +26,19 @@
 
 ## 出錯時
 
-照訊息寫的做，也照 `check` 和 `status` 印出的 `next` 做。
+照訊息寫的做，也照 `check` 和 `status` 印出的 `next` 做。每一則失敗訊息最後都有 `if signed out, run: …`，那一段是固定加上的，要看它前面寫什麼。
 
 | 看到什麼 | 怎麼做 |
 | --- | --- |
 | `check` 顯示 `"found": false` | 工具沒有安裝、不在 `PATH`，或被沙箱擋住。先在沙箱外執行 `check`。裝在別的位置時，把路徑加進 `scripts/peers.json` 的 `find` |
 | `check` 顯示 `"signed_in": null` | 查不出有沒有登入。使用者同意後，送一題短的試試看。Antigravity 命令列 1.5.27 以前的版本沒有 `agy login`，例如有些 Gemini App 裡附的那份，用上面的指令安裝新版 |
-| `failed`，訊息提到 login、auth 或 401 | 登入過期。請使用者執行訊息最後列的指令 |
+| `failed`，訊息說沒有登入或出現 401 | 登入過期。請使用者執行訊息最後列的指令 |
 | `failed`，訊息提到上限、額度或 429 | 那一家的方案額度暫時用完了。告訴使用者，訊息裡有重置時間就一起說。先用其他家繼續，或等它重置。會另外收費的做法先問。`agy usage` 可以查 Antigravity 還剩多少，不會用掉額度 |
 | `failed`，訊息提到模型或等級 | 改名了、不支援，或使用者的方案沒有。看[更新這份表](models.md#更新這份表)，再改 `peers.json`。GPT-6.3 Astra 還在分批開放，方案裡還沒有的可以用 `gpt-6.2-sol` |
-| `failed`，`stopped after … seconds` | 對方已經停掉，不再用額度。用 `--wait` 加長時間再送，或把問題縮小 |
+| `failed`，`stopped after … seconds` | 對方已經停掉。用 `--wait` 加長時間再送，或把問題縮小 |
 | `Not sent: …` | 什麼都沒送出，訊息裡有原因。只是長得像密碼或金鑰的文字，改寫那一段。成品和上次一樣時，先改成品，或用 `--source` 補證據 |
 | `status` 顯示 `running` | 等原來的指令結束，不要重送 |
-| `status` 顯示 `interrupted` 或 `abandoned` | 指令中途斷掉，沒有答案。照它的 `next` 做，再重送一次，放在背景執行 |
+| `status` 顯示 `interrupted` 或 `abandoned` | 指令中途斷掉。先看它印出了什麼，答案可能已經在裡面。沒有的話，照它的 `next` 做，再重送一次，放在背景執行 |
 | 沒有網路，或連線被拒 | 多半是沙箱擋住。用你那個 App 的核准流程，在沙箱外執行同一個指令 |
 
 使用者指名的那一家一直不能用時，先做不需要它的部分，並說明少了什麼。改送別家前先問。
@@ -48,7 +54,7 @@
 
 ## 紀錄
 
-答案和各輪評核都在目前資料夾的 `.collab/`，裡面有成品的片段。程式會在裡面放一份 `.gitignore`，讓它們不會進到 Git 提交。你工作的資料夾如果會同步到雲端硬碟，紀錄也會跟著上去。想刪掉整個資料夾，隨時都可以。
+答案在目前資料夾的 `.collab/ask-…`，各輪評核在 `.collab/reviews/`，裡面有成品的片段。每個資料夾都會放一份 `.gitignore`，讓它們不會進到 Git 提交。你工作的資料夾如果會同步到雲端硬碟，紀錄也會跟著上去。這些隨時都可以刪，先把清單給使用者看。
 
 Antigravity 命令列還會在使用者的電腦裡自己多留一份題目和答案，每份大約 0.5 MB，沒有設定可以關掉。Claude Code 和 Codex 已經要求不留。
 

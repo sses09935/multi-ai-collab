@@ -30,6 +30,8 @@ me, args = os.path.splitext(os.path.basename(sys.argv[0]))[0], sys.argv[1:]
 if "status" in args or "--status" in args:
     out = os.environ.get("FAKE_OUT") == me
     print("???" if os.environ.get("FAKE_ODD") == me else json.dumps({"loggedIn": not out})); sys.exit(1 if out and me != "claude" else 0)
+if os.environ.get("FAKE_DEAF") == me:
+    time.sleep(60)
 text = sys.stdin.read()
 if me == "agy":
     text = json.loads(text)["message"]["content"]
@@ -64,8 +66,11 @@ if reply == "PICK_NEW":
     reply = json.dumps({"reason": "clearer", "pick": "A" if "NEWTEXT" in first else "B", "worse_at": ["one table fewer"]})
 if me == "codex":
     open(args[args.index("-o") + 1], "w", encoding="utf-8").write(reply)
+    sys.exit(3 if os.environ.get("FAKE_CODE") == me else 0)
 elif me == "claude":
-    print(json.dumps({"type": "result", "subtype": "success", "is_error": os.environ.get("FAKE_ERROR") == me, "result": reply}))
+    bad = os.environ.get("FAKE_ERROR") == me  # the real one ends with 1, explains why in "result" and prints a lot after it
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": bad, "result": reply, "usage": "x" * 600}))
+    sys.exit(bad)
 else:
     print(json.dumps({"event": "init", "init": {"tools": []}}))
     print(json.dumps({"event": "result", "result": {"status": "ERROR" if os.environ.get("FAKE_ERROR") == me else "SUCCESS", "response": reply, "error": "bad model"}}))
@@ -181,17 +186,24 @@ class Offline(unittest.TestCase):
         self.run_it("ask", "q.md", "--to", "codex", "--model", "codex=gpt-x", "--effort", "codex=xhigh")
         self.assertIn("gpt-x", self.sent()[0]["args"])
         self.assertIn('model_reasoning_effort="xhigh"', self.sent()[0]["args"])
-        for odd in (["--effort", "xhigh"], ["--effort", "claude=low"], ["--wait", "0"], ["--wait=-5"]):  # not a pair, a peer that is not asked, no time
+        for odd in (["--effort", "xhigh"], ["--effort", "claude=low"], ["--wait", "0"], ["--wait=-5"], ["--model", "codex=x&calc"], ["--effort", 'codex=high" -c x="y']):  # not a pair, a peer that is not asked, no time
             with self.assertRaises(collab.Refused):
                 self.run_it("ask", "q.md", "--to", "codex", *odd)
 
     def test_failures_are_reported_not_hidden(self):
-        for key, me, words in (("FAKE_FAIL", "codex", "not logged in"), ("FAKE_ERROR", "claude", "answer"), ("FAKE_ERROR", "agy", "bad model")):
+        for key, me, words in (("FAKE_FAIL", "codex", "not logged in"), ("FAKE_CODE", "codex", "no answer"), ("FAKE_ERROR", "claude", "answer"), ("FAKE_ERROR", "agy", "bad model")):
             os.environ[key] = me
             code, out = self.run_it("ask", "q.md", "--to", {"agy": "gemini"}.get(me, me))
             os.environ.pop(key)
             self.assertEqual(code, 2)
-            self.assertIn(words, out)
+            self.assertIn(words, json.loads(out)["error"][:60])
+
+    def test_a_peer_that_never_reads_the_question_is_still_stopped_in_time(self):
+        os.environ["FAKE_DEAF"] = "claude"
+        Path("q.md").write_text("long question " * 12_000, encoding="utf-8")  # more than a pipe holds
+        start = time.monotonic()
+        self.assertIn("stopped after 1 seconds", self.run_it("ask", "q.md", "--to", "claude", "--wait", "1")[1])
+        self.assertLess(time.monotonic() - start, 30)
 
     def test_an_answer_that_is_not_text_is_a_failure(self):
         os.environ["FAKE_OBJECT"] = "1"
@@ -318,7 +330,7 @@ class Offline(unittest.TestCase):
                       'export API_KEY="your-api-key-1"', "password = get_password(user1)", "(password: optional)[1]", "password: sk-..."):
             collab.guard(plain)
         start = time.perf_counter()
-        for slow in ("password" + " " * 50_000, "password: " + "a" * 50_000, "password:" * 6_000, "pwd:1" * 10_000, "password:「" * 5_000, "://a:" * 10_000):
+        for slow in ("password" + " " * 50_000, "password: " + "a" * 50_000, "password:" * 6_000, "pwd:1" * 10_000, "password:「" * 5_000, "://a:" * 10_000, "eyJ-" * 12_000):
             with contextlib.suppress(collab.Refused):  # sent or not, none of these may keep the user waiting
                 collab.guard(slow)
         self.assertLess(time.perf_counter() - start, 5)
@@ -330,6 +342,15 @@ class Offline(unittest.TestCase):
         os.environ["FAKE_REPLY"] = GOOD
         self.review(to="codex")
         self.assertEqual(Path(".collab/.gitignore").read_text(encoding="utf-8"), "!*\n")  # not ours to change
+        if os.name == "posix":  # a link left in the folder must not lead our writing elsewhere
+            link = next(Path(".collab/reviews").iterdir()) / ".gitignore"
+            link.unlink()
+            link.symlink_to(Path("work.md").resolve())
+            Path("task.md").write_text("another task", encoding="utf-8")
+            self.review(to="codex")
+            self.assertEqual(Path("work.md").read_text(encoding="utf-8"), "work NEWTEXT")
+            link.unlink()
+            link.write_text("*\n", encoding="utf-8")
         for record in [p for p in Path(".collab").rglob("*") if p.is_file() and p.name != ".gitignore"]:
             self.assertEqual(record.with_name(".gitignore").read_text(encoding="utf-8"), "*\n", record)
 
@@ -348,6 +369,9 @@ class Offline(unittest.TestCase):
         for argv in (["check"], ["ask", "q.md", "--to", "claude"]):
             with self.assertRaisesRegex(collab.Refused, "this folder has its own"):
                 self.run_it(*argv)
+        os.environ["PATH"] = os.getcwd() + os.pathsep + os.environ["PATH"].split(os.pathsep, 1)[1]  # the same folder, spelled out
+        with self.assertRaisesRegex(collab.Refused, "this folder has its own"):
+            self.run_it("check")
 
     def test_only_the_records_folder_is_added_and_nothing_else_changes(self):
         Path("sub").mkdir()
@@ -412,8 +436,11 @@ class Offline(unittest.TestCase):
             got, out = self.review(to="codex", kind="reader")
             self.assertEqual(got, code, answers)
             self.assertNotIn("getting stuck", out)
-        os.environ["FAKE_REPLY"] = json.dumps({"reason": "clear", "answers": [{"task": 1, "stuck": "a little"}], "must_fix": [], "pass": True})
+        os.environ["FAKE_REPLY"] = json.dumps({"reason": "clear", "answers": [{"task": 1, "answer": "yes", "stuck": "a little"}], "must_fix": [], "pass": True})
         self.assertIn("1 answers mention getting stuck", self.review("--deep", to="codex", kind="reader")[1])
+        os.environ["FAKE_REPLY"] = json.dumps({"reason": "clear", "answers": [{"task": 1, "stuck": "could not find it"}], "must_fix": [], "pass": True})
+        Path("work.md").write_text("no answer in here", encoding="utf-8")
+        self.assertEqual(self.review(to="codex", kind="reader")[0], 2)  # not a pass while a task has no answer
 
     def test_every_source_is_sent_and_the_work_is_sent_as_it_is(self):
         os.environ["FAKE_REPLY"] = GOOD

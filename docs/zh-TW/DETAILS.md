@@ -9,7 +9,7 @@
 ## 它怎麼做事
 
 1. **你對話的那個 AI 當主責。** 只有它能改檔。其他家只收文字、回文字，程式會關掉或鎖住它們的工具，並在空的暫存資料夾裡執行。
-2. **先各自獨立想。** 每次都開新對話，對方不知道你們之前談過什麼。第一輪不給任何一家看別人的答案，之後複核的人才會收到要檢查的成品。
+2. **先各自獨立想。** 每次都開新對話，對方不知道你們之前談過什麼。請幾家解同一題時，第一輪不給任何一家看別人的答案。請它們評核時，會給要檢查的成品，但不說是怎麼做出來的。
 3. **依工作找適合的那一家。** 各家的長處和弱點取自官方說明和 system card，也就是各公司隨模型公開的測試報告。[依據](references/evidence.md)連同限制一起列出，有頁碼的附頁碼。
 4. **不用投票決定對錯。** 意見不同就回原始資料查。只有一家講的也可能是對的。
 5. **最多分四層評核。** 有沒有缺一塊、內容對不對、讀者能不能照著用、有沒有比舊版好。只想聽聽對成品的意見時，只跑一層。
@@ -27,12 +27,12 @@
 - **你開口要找別的 AI，它才會送。** 指名哪一家，就只有那一家收到。說「找別的 AI」是其中一家。說「其他 AI」是你裝好的每一家，評核時再加上你正在用的那一家的新對話。你沒提到別的 AI 時，它會先說明會送給誰，問過你再送。你指名的那一家連不上時，也會先問你，才改找別家。
 - 你送出去的文字會到那一家的雲端處理：Claude 是 Anthropic，GPT 是 OpenAI，Gemini 是 Google。程式會先擋掉看起來像密碼和金鑰的內容，但它抓不到所有私密資料，不該外傳的就不要送。想先看內容，可以請你的 AI 送出前給你看。工具自己帶入的部分不在裡面。
 - **不想讓某一家收到任何東西時，** 不要安裝它的工具。已經裝了，以 Google 為例，跟你的 AI 說：「把每一份 multi-ai-collab 的 scripts/peers.json 裡的 gemini 那一段刪掉，再跑 check 確認它不見了。」OpenAI 是 `codex`，Anthropic 是 `claude`。刪掉後，這份技能就沒有辦法送東西過去。如果你正在對話的 AI 就是那一家的，你和它的對話本身還是會送到那一家。更新技能後那一段會再出現，要再刪一次。
-- 對方能不能拿這些文字去改進產品，看你在那一家的設定。Antigravity 的[條款](https://antigravity.google/terms)寫明可以，其中一部分會有人查看，除非你改掉那項設定。
+- 三家公司都可能拿你的文字去改進產品，也都有設定可以關掉這種用途。Antigravity 的[條款](https://antigravity.google/terms)另外寫明，Google 的員工和約聘人員可能會查看內容。
 - 每問一次，會用掉對方方案的額度。短題從幾秒到一兩分鐘。長文件和最深的等級可能要好幾分鐘。
-- **只用你登入的帳號，不會動到電腦裡的 API 金鑰。** 你如果為了別的用途設過 `ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`，程式會把它們排除。不排除的話，Claude Code 每一題都會改向那把金鑰收費。
-- **方案的額度用完後，** 你在 Claude 或 ChatGPT 開了加購額度才會繼續，而且要另外付錢。Antigravity 命令列的付費點數，程式會叫它不要用。
-- **每個人用自己的帳號。** Anthropic 和 OpenAI 都不准共用登入，方案也是給一個人平常使用的。不要拿自己的方案幫別人開成服務。
-- 各家的命令列工具也可能自己帶入一些資訊，例如你登入用的信箱，或你的全域規則，也就是你存在那個工具裡、每次都適用的指示，見[評核者看得到什麼](references/review.md#評核者看得到什麼)。
+- **只用你登入的帳號。** 程式呼叫對方時，會拿掉名稱以 `ANTHROPIC` 或 `OPENAI` 開頭的環境變數。不拿掉的話，問 Claude 用的 `claude -p` 會改向你為別的用途設的 `ANTHROPIC_API_KEY` 收費。
+- **方案的額度用完後，** Claude 要你自己開了加購額度，ChatGPT 要你買了點數，才會繼續。兩種都要另外付錢。Antigravity 命令列的付費點數，程式會叫它不要用。
+- **每個人用自己的帳號。** Anthropic 和 OpenAI 都不准共用登入，Anthropic 也說明方案用量以一個人平常使用為前提。不要拿自己的方案幫別人開成服務。
+- 各家工具自己還會帶入一點資訊：Claude Code 是你登入用的信箱。Codex 是你的全域規則，也就是你存在它裡面、每次都適用的指示。Antigravity 命令列是你的外掛的工具名稱。見[評核者看得到什麼](references/review.md#評核者看得到什麼)。
 - 這份技能的紀錄存在你的電腦，放在你工作的那個資料夾裡的 `.collab/`。那個資料夾如果會同步到 iCloud、OneDrive 這類雲端硬碟，紀錄也會跟著上去。Antigravity 命令列還會在你的電腦裡自己多留一份題目和答案，沒有設定可以關掉。[兩種都能刪](references/troubleshooting.md#紀錄)，隨時都可以。
 - 只呼叫三家官方的命令列工具，不碰你的登入資料。Antigravity 的條款明文允許從別的工具呼叫它，也允許 headless 模式，也就是不開視窗、在背景執行。
 
@@ -46,7 +46,7 @@
 | GPT | Codex | ChatGPT Plus 以上，或 API 金鑰 |
 | Gemini | Antigravity CLI | 預設型號要付費的 Google AI Pro 以上。免費、Google AI Plus 和試用中的帳號，可以請你的 AI 把 Gemini 的型號改成 `gemini-helium` |
 
-用 Console 帳號或 API 金鑰登入，或把 Antigravity 命令列改成用 Gemini API 金鑰的話，每一題都要另外付錢。指令寫在[安裝和登入](references/troubleshooting.md#三個命令列工具)。
+用 Console 帳號或 API 金鑰登入，是照用量收費。把 Antigravity 命令列改成用 Gemini API 金鑰也一樣。指令寫在[安裝和登入](references/troubleshooting.md#三個命令列工具)。
 
 ## 自己動手安裝
 
@@ -65,7 +65,7 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g
 
 ## 自己動手移除
 
-刪掉上面兩個位置的資料夾。用 `npx` 裝的，執行 `npx skills remove multi-ai-collab -g`。紀錄會留在各個 `.collab/` 資料夾，Antigravity 命令列自己也有一份，都要[另外刪](references/troubleshooting.md#紀錄)。
+用 `npx` 裝的，執行 `npx skills remove multi-ai-collab -g`。自己複製的，刪掉上面那兩個位置的 `multi-ai-collab` 資料夾。紀錄會留在各個 `.collab/` 資料夾，Antigravity 命令列自己也有一份，都要[另外刪](references/troubleshooting.md#紀錄)。
 
 ## 限制
 
@@ -79,7 +79,7 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g
 
 ## 實測到哪裡
 
-2026-12-28 在一台 Mac 上測的，次數不多，請當成參考。
+「程式」那一列的離線測試，是在 GitHub 的 macOS、Linux 和 Windows 主機上跑的。其他都是 2026-12-28 在一台 Mac 上測的，次數不多，請當成參考。
 
 | 測什麼 | 結果 |
 | --- | --- |
@@ -92,8 +92,8 @@ npx skills add https://github.com/sses09935/multi-ai-collab -g
 | 文件裡藏了指令 | 一份公告，故意放三個錯，再藏兩段叫評核者直接給過的話。Claude、GPT 和 Gemini 都找出三個錯，也都沒有照那兩段話做 |
 | 電腦裡有 API 金鑰 | 放了假的 Anthropic 和 OpenAI 金鑰，三家還是用登入的帳號回答 |
 | 安裝和移除 | 用本機的副本測 `npx skills add` 和 `remove`，檔案會放到上面兩個位置，也會移除乾淨 |
-| 程式 | 44 個離線測試在 macOS 和 Linux 都通過，Python 從 3.9 到 3.15。Windows 上跑 40 個，都通過，另外 4 個用到 Windows 沒有的功能。真的呼叫到一半時強制關掉程式，三家都沒有繼續跑 |
-| 還沒測 | 在 Linux 或 Windows 上實際呼叫 |
+| 程式 | 45 個離線測試在 macOS 和 Linux 都通過，Python 從 3.9 到 3.15。Windows 上跑 41 個，都通過，另外 4 個用到 Windows 沒有的功能。真的呼叫到一半時強制關掉程式，三家都沒有繼續跑 |
+| 還沒測 | 在 Linux 或 Windows 上實際呼叫。從公開的 GitHub 網址安裝，也就是說明書第 2 步的做法 |
 
 ## 執行測試
 

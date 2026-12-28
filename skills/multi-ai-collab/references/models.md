@@ -54,7 +54,7 @@ The rows based on [C1] and [C2] start from the comparisons we have, not from pro
 | Situation | Choice |
 | --- | --- |
 | Most work | The default, `high`. In one small test, going deeper on routine questions did not make them more accurate [L12] |
-| Hard, costly to get wrong, or the user wants the deepest thinking | `--deep`, the deepest level in the next table |
+| Hard, costly to get wrong, or the user wants the deepest thinking | `--deep`. It sends one level per vendor, `max` for Claude and GPT and `xhigh` for Gemini, whatever `--model` says. Gemini 4 Carbon stops at `high`, so add `--effort gemini=high` when you pick it |
 | Saving quota or time | Lower the effort first, as in `--effort codex=medium`. Then try a lighter model |
 
 Available levels come from the model lists in [L13].

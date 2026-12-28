@@ -4,7 +4,7 @@ Please report a security problem privately: open the Security tab of this reposi
 
 These count as security problems:
 
-- text goes to an AI the user did not name
+- text goes to an AI that the user's request did not cover
 - an AI that is asked gets a tool, or can read or change a file
 - records or sign-in details leave the computer in a way the documentation does not describe
 - a question is billed to anything other than the account the user signed in with
