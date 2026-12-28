@@ -20,7 +20,6 @@ spec = importlib.util.spec_from_file_location("collab", SCRIPT)
 collab = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(collab)
 
-LATE = 2 if os.name == "posix" else 10  # seconds before something left behind shows itself; programs start slowly on Windows
 posix_only = unittest.skipUnless(os.name == "posix", "uses fork, process groups or /bin/sh")
 
 FAKE = """#!%s
@@ -32,6 +31,8 @@ if "status" in args or "--status" in args:
     print("???" if os.environ.get("FAKE_ODD") == me else json.dumps({"loggedIn": not out})); sys.exit(1 if out and me != "claude" else 0)
 if os.environ.get("FAKE_DEAF") == me:
     time.sleep(60)
+def child(pid):  # so that a test can ask whether this very process is still there
+    open(os.environ["FAKE_LOG"] + ".child", "w").write(str(pid))
 text = sys.stdin.read()
 if me == "agy":
     text = json.loads(text)["message"]["content"]
@@ -42,16 +43,16 @@ with open(note + ".part", "w", encoding="utf-8") as f:
                         "hook": json.load(open(".agents/hooks.json", encoding="utf-8"))["no-tools"]["PreToolUse"] if os.path.isdir(".agents") else ""}))
 os.replace(note + ".part", note)
 if os.environ.get("FAKE_SLEEP") == me:
-    subprocess.Popen([sys.executable, "-c", "import os, time; time.sleep(%d); open(os.environ['FAKE_LOG'] + '.late', 'w').close()"])
-    time.sleep(60)
+    child(subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"]).pid)
+    time.sleep(120)
 if os.environ.get("FAKE_LEAK") == me and os.fork():
     os._exit(0)  # the peer itself ends, but something it started keeps the output open
 if os.environ.get("FAKE_LEAK") == me:
-    time.sleep(2); open(os.environ["FAKE_LOG"] + ".late", "w").close(); time.sleep(30)
+    child(os.getpid()); time.sleep(120)
 if os.environ.get("FAKE_QUIET") == me:  # ends well but without an answer, and leaves something behind that holds no output open
     if os.fork():
         os._exit(0)
-    [os.close(n) for n in (0, 1, 2)]; time.sleep(1.5); open(os.environ["FAKE_LOG"] + ".late", "w").close(); os._exit(0)
+    child(os.getpid()); [os.close(n) for n in (0, 1, 2)]; time.sleep(120); os._exit(0)
 if os.environ.get("FAKE_RM"):
     shutil.rmtree(os.environ["FAKE_RM"])
 if os.environ.get("FAKE_FAIL") == me:
@@ -74,7 +75,7 @@ elif me == "claude":
 else:
     print(json.dumps({"event": "init", "init": {"tools": []}}))
     print(json.dumps({"event": "result", "result": {"status": "ERROR" if os.environ.get("FAKE_ERROR") == me else "SUCCESS", "response": reply, "error": "bad model"}}))
-""" % (sys.executable, LATE)
+""" % sys.executable
 GOOD = json.dumps({"reason": "all correct", "must_fix": [], "suggestions": [], "cannot_see": [], "pass": True})
 ALL = "claude,codex,gemini"
 BAD = json.dumps({"reason": "one error", "must_fix": [{"where": "line one", "problem": "wrong number", "fix": "change it to 3"}], "suggestions": [], "cannot_see": [], "pass": True})
@@ -127,11 +128,35 @@ class Offline(unittest.TestCase):
         code = f"import sys, runpy; g=runpy.run_path({str(SCRIPT)!r}); [s.update(find=[f for f in s['find'] if '/' not in f]) for s in g['PEERS'].values()]; g['main']({list(argv)!r})"
         p = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.DEVNULL)
         self.addCleanup(p.wait)
-        for _ in range(100):
-            if len(self.sent()) == 2 and self.run_it("status")[1].count('"completed"') == 1:
+        end = time.monotonic() + 60  # a busy computer needs a while
+        while time.monotonic() < end:
+            if len(self.sent()) == 2 and self.child_pid() and self.run_it("status")[1].count('"completed"') == 1:
                 return p
             time.sleep(0.05)
         self.fail("the peers were not reached")
+
+    def child_pid(self):
+        """The process a fake peer started, or 0 when it has not got that far."""
+        file = Path(f"{self.log}.child")
+        return int(file.read_text() or 0) if file.exists() else 0
+
+    def run_out_of_time(self):
+        """Ask with a time limit that runs out. On a busy computer one second can be over before the peer has started anything, so try longer ones."""
+        for wait in ("1", "5", "25"):
+            code, out = self.run_it("ask", "q.md", "--to", "claude", "--wait", wait)
+            self.assertEqual(code, 2)
+            self.assertIn(f"stopped after {wait} seconds", out)
+            if self.child_pid():
+                return
+        self.fail("the peer never started anything")
+
+    def assert_nothing_left(self, note=None):
+        """What the peer started has to end as well. Asking about that process is quicker and surer than waiting to see what it does."""
+        pid, end = self.child_pid(), time.monotonic() + 15
+        self.assertTrue(pid, "the peer had not started anything yet, so this proves nothing")
+        while collab.alive(pid) and time.monotonic() < end:
+            time.sleep(0.05)
+        self.assertFalse(collab.alive(pid), note)
 
     def test_ask_all_saves_each_answer(self):
         code, out = self.run_it("ask", "q.md", "--to", ALL)
@@ -211,25 +236,20 @@ class Offline(unittest.TestCase):
 
     def test_timeout_stops_the_whole_process_group(self):
         os.environ["FAKE_SLEEP"] = "claude"
-        code, out = self.run_it("ask", "q.md", "--to", "claude", "--wait", "1")
-        self.assertEqual(code, 2)
-        self.assertIn("stopped after 1 seconds", out)
-        time.sleep(LATE + 0.5)
-        self.assertFalse(Path(str(self.log) + ".late").exists())
+        self.run_out_of_time()
+        self.assert_nothing_left()
 
     @posix_only
     def test_timeout_also_stops_what_a_finished_peer_left_running(self):
         os.environ["FAKE_LEAK"] = "claude"
-        self.assertEqual(self.run_it("ask", "q.md", "--to", "claude", "--wait", "1")[0], 2)
-        time.sleep(2)
-        self.assertFalse(Path(str(self.log) + ".late").exists())
+        self.run_out_of_time()
+        self.assert_nothing_left()
 
     @posix_only
     def test_a_peer_without_an_answer_leaves_nothing_running(self):
         os.environ["FAKE_QUIET"] = "claude"
         self.assertEqual(self.run_it("ask", "q.md", "--to", "claude")[0], 2)
-        time.sleep(1.8)
-        self.assertFalse(Path(str(self.log) + ".late").exists())
+        self.assert_nothing_left()
 
     def test_without_a_watchdog_the_question_does_not_go_out(self):
         collab.SENT.clear()
@@ -242,14 +262,17 @@ class Offline(unittest.TestCase):
         os.environ["FAKE_SLEEP"] = "claude"
         for how in ("terminate", "kill"):
             shutil.rmtree(".collab", ignore_errors=True)
-            [p.unlink() for p in self.log.parent.glob("log-*")]
+            [p.unlink() for p in self.log.parent.glob("log[-.]*")]
             p = self.start("ask", "q.md", "--to", "claude,codex")
             self.assertEqual(self.run_it("status")[0], 3)
             getattr(p, how)()
             p.wait(10)
-            time.sleep(LATE + 0.3)
-            self.assertFalse(Path(str(self.log) + ".late").exists(), how)
+            self.assert_nothing_left(how)
+            end = time.monotonic() + 15
             code, out = self.run_it("status")
+            while '"abandoned"' in out and time.monotonic() < end:  # the system may need a moment to clear away what was just stopped
+                time.sleep(0.05)
+                code, out = self.run_it("status")
             self.assertEqual((code, out.count('"interrupted"'), out.count('"completed"')), (2, 1, 1), how)
 
     @posix_only
