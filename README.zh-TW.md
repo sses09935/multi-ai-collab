@@ -45,7 +45,10 @@
 把這句話貼給你正在用的 AI：
 
 ```text
-請安裝這個技能，並執行它的 check 看哪幾家能用。兩家就夠。缺 Python 3.9 以上或需要的工具時，先問我要不要裝，再帶我一步一步裝好和登入：https://github.com/sses09935/multi-ai-collab
+請安裝這個技能：https://github.com/sses09935/multi-ai-collab
+裝好後執行它的 check，看哪幾家能用。兩家就夠。
+缺 Python 3.9 以上或需要的工具時，先問我要不要裝，
+再帶我一步一步裝好和登入。
 ```
 
 電腦有 Node.js 22.20 以上時，也可以執行 `npx skills add https://github.com/sses09935/multi-ai-collab -g`。

@@ -45,7 +45,10 @@ Using Claude, ChatGPT or Gemini in the browser is not enough. [Install and sign 
 Paste this to the AI you are using:
 
 ```text
-Install this skill, then run its check command to see which AIs are available. Two are enough. If Python 3.9+ or a tool I need is missing, ask me before installing it and walk me through signing in: https://github.com/sses09935/multi-ai-collab
+Install this skill: https://github.com/sses09935/multi-ai-collab
+Then run its check command to see which AIs are available. Two are enough.
+If Python 3.9+ or a tool I need is missing, ask me before installing it
+and walk me through signing in.
 ```
 
 With Node.js 22.20 or later, `npx skills add https://github.com/sses09935/multi-ai-collab -g` also works.
