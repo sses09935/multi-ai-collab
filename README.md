@@ -114,7 +114,7 @@ Run on one Mac on 2026-12-28, in small numbers, so treat these as a guide.
 | Long text and `--deep` | Claude and Codex read 282,132 bytes to the end. The Antigravity CLI dropped everything after 192,000 bytes without a warning, so the script now stops at 190,000, which Gemini read to the end. All three accepted their deepest level |
 | Peers have no tools | Pushed to use every tool they had, Claude Code 2.1, Codex 0.180 and the Antigravity CLI 1.6.4 and 1.5.27 could not read a file, view an image, search the web, start a subagent or get data from an installed plugin |
 | Install and uninstall | `npx skills add` and `remove`, from a local copy, put the files in the two places above and took them away again |
-| Script | 40 offline tests pass on Python 3.9, 3.14 and 3.15. Killed in the middle of real calls, it left none of the three peers running |
+| Script | 40 offline tests pass on macOS and Linux, from Python 3.9 to 3.15. Killed in the middle of real calls, it left none of the three peers running |
 | Not tested | Real calls on Linux or Windows |
 
 ## Tests
